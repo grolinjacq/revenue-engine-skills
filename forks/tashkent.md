@@ -6,6 +6,7 @@
 fork: tashkent-2026-11
 date: 2026-11-18
 session_start: 10:00
+timezone: Asia/Tashkent (UTC+5)   # the event's local time; online events: the time zone attendees are told
 session_end: 11:15   # hands-on ends 11:05; the skill hands over files at a step boundary about 10 minutes before
 event: GTM Outbound Sprint, From 0 to Calls Booked. PAIA Bootcamp 4, Plug and Play + IT Park Uzbekistan, Tashkent, 18 Nov 2026
 host: Plug and Play Tech Center Uzbekistan

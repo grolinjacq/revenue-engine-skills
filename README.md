@@ -26,11 +26,11 @@ While it runs, three things are worth remembering (`help` shows them, plus the c
 
 Everything else, say in your own words and your own language ("email only", "change the persona", "resume" after uploading your files in a new chat). Three exact phrases change lemlist: `go, create paused, 24 leads` creates the campaign, paused, `go, add 6 leads` adds missing leads to your paused campaign, each with the number it shows you, and `go, update M3` puts a booking link you paste later into your paused campaign. `next`, `yes` or `ok` never create a campaign, and a bare `go` at the create step just shows the preview again. In the workshop you never deal with Clay credits: the run is sized to fit them: about 20 companies searched, every one enriched and scored, up to 10 kept (only strong matches, scoring 5, then 4; fewer if fewer match), 2 people at each (about 20 people), and up to two top-ups (each searches and scores 10 more companies and keeps at most 5 strong matches) if fewer than 15 people come back with an email.
 
-In the workshop room the goal is your paused campaign, through all seven campaign steps; whatever doesn't fit, you finish at home. Typing `start` again asks whether to restart (your old files kept as `-v1`) or continue. Each playbook names its files with its own prefix (`expansion-leads.csv`), so switching never overwrites another playbook's work, and a switch waits until a campaign the assistant created reads paused or draft.
+In the workshop, today's goal is the one in `event.md` (`goal`; in Tashkent the paused campaign, in the online Abu Dhabi session your scored prospect list and outreach plan, with the paused campaign for fast teams); the assistant keeps going through the campaign steps while time allows, and whatever doesn't fit, you finish at home. Typing `start` again asks whether to restart (your old files kept as `-v1`) or continue. Each playbook names its files with its own prefix (`expansion-leads.csv`), so switching never overwrites another playbook's work, and a switch waits until a campaign the assistant created reads paused or draft.
 
 ## For hosts: test the workspace in safe mode (no accounts)
 
-Attendees get no demo: the host runs it live in the room, and `start` goes straight from the questions about you into the campaign. To test the workspace yourself, open the folder in Claude Code or Codex and type `safe mode`: the loop runs on the sample startup Karvon AI and the sample files in `samples/`, with no credits and nothing sent, and its files land in `out/safe/` (`samples/README.md` lists what a correct run produces).
+Attendees get no demo: the host runs it live in the session, and `start` goes straight from the questions about you into the campaign. To test the workspace yourself, open the folder in Claude Code or Codex and type `safe mode`: the loop runs on the sample startup Karvon AI and the sample files in `samples/`, with no credits and nothing sent, and its files land in `out/safe/` (`samples/README.md` lists what a correct run produces).
 
 ## Claude Code or Codex
 
@@ -51,9 +51,9 @@ Plain ChatGPT chat (without Codex) can't open this folder or run the skills: use
 - **A laptop**: macOS 13+, Windows 10/11, or Linux. No admin rights needed.
 - **One copy of the folder per laptop.** Don't share it through Google Drive, Dropbox or OneDrive: two laptops writing the same files will overwrite each other's setup. On Windows, unzip it to a plain folder such as `C:\revenue-engine`, not Desktop or Documents (often synced to OneDrive), and open a new PowerShell window after installing Claude Code.
 
-## In the workshop room
+## In the workshop (in the room or online)
 
-Nothing is needed before the session: everything is handed out in the room. In the workshop, use the claude.ai route on the access card: it needs no install, and installs on shared venue wifi are slow. Follow `event.md` for lemlist: sign up through the workshop's link (on your access card) to start the 14-day trial; the code for the free month is added later, when you are ready to launch.
+Nothing is needed before the session: everything is handed out in the session, on the workshop's guide page (the access card). In the workshop, use the claude.ai route on that page: it needs no install, and installs on shared wifi or during a short online session are slow. The workshop's date, hours, time zone and goal are in `event.md`; the assistant reads them to know when to hand over your files. Follow `event.md` for lemlist: sign up through the workshop's link (on your access card) to start the 14-day trial; the code for the free month is added later, when you are ready to launch.
 
 ## Start (about 5 minutes)
 
@@ -121,7 +121,7 @@ Working on your company's real CRM? Your own CRM is always read-only here, and i
 
 - `SKILLS.md`: every skill you can use, grouped by tool.
 - `USAGE.md`: when to call which skill, the flow for the session, and fixes when something breaks.
-- `event.md`: this workshop's settings (links, trials, default stack). Each workshop's settings file is kept in `forks/`; `FORKING.md` explains how to make one.
+- `event.md`: this workshop's settings (links, trials, default stack). Each workshop's settings file is kept in `forks/` (today `tashkent.md` and `abu-dhabi-2026-12.md`, the current one); `FORKING.md` explains how to make one.
 - `samples/`: the made-up data safe mode runs on, with the expected results in `samples/README.md`.
 - `scripts/build-claudeai.py` builds the claude.ai ZIP (`dist/gtm-start.zip`); `scripts/build-codex.py` rebuilds the Codex copy (`AGENTS.md`, `.agents/skills/`). `.github/workflows/` checks the Codex copy on every push; the ZIP release workflow runs only when started by hand from the Actions tab, with a tag.
 - `RULES.md`, `CLAUDE.md`, `AGENTS.md`: rules the assistant follows all day (nothing is sent without your go, everything is logged to `out/`).

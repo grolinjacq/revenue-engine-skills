@@ -75,7 +75,7 @@ Who at those companies feels the problem and can say yes to a call?
 ```
 
 Prompt: For this ICP, define the buyer persona:
-- the first job title to contact and 2 backup titles, in English and in the local languages people use on LinkedIn (for Uzbekistan: Russian and Uzbek too)
+- the first job title to contact and 2 backup titles, in English and in the local languages people use on LinkedIn (for example Russian and Uzbek for Uzbekistan, Arabic for the Gulf)
 - how senior they are (VP, manager or individual contributor)
 - their main pain that we solve, in their own words, and what a good result looks like for them
 - what makes them say yes to a 15-minute call

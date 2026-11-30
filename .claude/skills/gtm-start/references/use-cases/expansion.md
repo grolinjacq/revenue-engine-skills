@@ -62,8 +62,8 @@ Mark anything you inferred rather than found. End with your recommendation and o
 
 You get a comparison table and a recommendation. You pick the country.
 
-Ideas for teams in Uzbekistan
-Kazakhstan (Russian and Kazakh, closest market, similar buyers), UAE (English, regional HQs, higher prices), Turkey (Turkish, large SME base), Germany or Poland (EU rules, longer cycles). Safe mode: Kazakhstan, UAE, Turkey.
+Ideas by home market (examples only; the user's own reasoning wins)
+Uzbekistan: Kazakhstan (Russian and Kazakh, closest market, similar buyers), UAE (English, regional HQs, higher prices), Turkey (Turkish, large SME base), Germany or Poland (EU rules, longer cycles). UAE: Saudi Arabia (Arabic and English, largest Gulf market, longer cycles), Qatar or Kuwait (Arabic and English, fewer but concentrated buyers), Egypt (Arabic, large SME base, lower prices), the UK or Germany (UK or EU rules, longer cycles). Safe mode: Kazakhstan, UAE, Turkey.
 
 2
 
