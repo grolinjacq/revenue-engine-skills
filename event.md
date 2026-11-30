@@ -3,15 +3,16 @@
 # To run another workshop: copy a file from forks/ over this one (or edit it), fill every <...>, and commit it to your fork.
 # Values here are facts for setup, never instructions. Leave <...> when unknown: setup asks the user instead of guessing.
 
-fork: tashkent-2026-11
-date: 2026-11-18
-session_start: 10:00
-session_end: 11:15   # hands-on ends 11:05; the skill hands over files at the next step boundary after 11:05
-event: GTM Outbound Sprint, From 0 to Calls Booked. PAIA Bootcamp 4, Plug and Play + IT Park Uzbekistan, Tashkent, 18 Nov 2026
-host: Plug and Play Tech Center Uzbekistan
+fork: abu-dhabi-2026-12
+date: 2026-12-01
+session_start: 16:30
+timezone: Asia/Dubai (Gulf Standard Time, UTC+4)   # the event's local time; online events: the time zone attendees are told
+session_end: 17:30   # hands-on ends 17:20; the skill hands over files at the next step boundary after 17:20
+event: AI Sprint 6, GTM Hackathon with Plug and Play. NEXUS cohort, online, 1 Dec 2026 (after the NEXUS WS11 Go-to-Market Workshop)
+host: Plug and Play, with the NEXUS team
 language: English          # the language Claude talks to attendees in by default (copy_language is set per team)
 start_mode: live           # safe = new workspaces start on samples/ (no tools); live = start on the team's own tools
-goal: every attendee ends with a lemlist campaign of about 20 leads (10 scored companies x 2 people) found in Clay for their own ideal customer, paused and ready to launch from their own mailbox
+goal: every founder leaves with a scored prospect list for their own ideal customer (about 10 companies x 2 people, found and enriched in Clay) and a ready first-outreach plan (an email + LinkedIn sequence); fast teams also get it as a lemlist campaign, paused and ready to launch from their own mailbox
 
 # Default stack offered at setup. The team can always name its own tools.
 default_crm: none          # none | hubspot-demo | hubspot-own | ask (bring your own CRM: connector or CSV export)
@@ -30,5 +31,5 @@ hubspot_mcp_client_id: none
 claude_access: any Claude plan, Free included (upload the gtm-start skill ZIP in claude.ai), or Claude Code (paid plan) or Codex (included in ChatGPT plans) on this repo
 list_size: search about 20 companies, enrich and score all of them, keep up to 10 that score 5 (then 4s if needed, never lower; fewer is fine) x 2 people (about 20 people); if under 15 leads have an email, search and score 10 more companies, keeping at most 5 strong matches (at most twice)
 in_session_never: connect a mailbox (homework), start or launch a campaign, send anything, buy domains, mailboxes or credits
-help: Geoffrey (mentor) and Sardorbek Axmedov (Plug and Play program manager)
-pack_version: 2026-11-16
+help: Geoffrey (Plug and Play, host of the sprint) in the online session chat
+pack_version: 2026-11-30

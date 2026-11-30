@@ -7,7 +7,7 @@ The pack has two layers:
 
 ## Make a fork
 
-1. Copy the closest file in `forks/` (today `tashkent.md`) to `forks/<place>-<yyyy-mm>.md` and edit it. Leave a value as `<...>` when you don't know it yet: setup asks the attendee instead of guessing. Codes and promo links never go in this public repo: they are shown to attendees on the access card, so put them there and point the field to it.
+1. Copy the closest file in `forks/` (today `tashkent.md` for an in-person workshop, `abu-dhabi-2026-12.md` for an online one) to `forks/<place>-<yyyy-mm>.md` and edit it. Leave a value as `<...>` when you don't know it yet: setup asks the attendee instead of guessing. Codes and promo links never go in this public repo: they are shown to attendees on the access card, so put them there and point the field to it.
 2. Copy it over `event.md`.
 3. Run `python3 scripts/build-codex.py --check` (it should say up to date).
 4. Run safe mode once in Claude Code and once in Codex, and compare with `samples/README.md`.
@@ -20,9 +20,10 @@ The pack has two layers:
 | `start_mode` | `safe` for beginners (no accounts on arrival), `live` when attendees set up tools beforehand |
 | `default_crm` | `none` (bring your own), `hubspot-demo` when a partner gives portals |
 | `clay_signup_url`, `clay_credits` | the partner's promo link |
-| `date`, `session_start`, `session_end` | the workshop day and hours, local time (on that day the skill reads the time to hand over files before the end; the demo runs only when asked) |
+| `date`, `session_start`, `session_end`, `timezone` | the workshop day, hours and time zone (for an online session, the zone attendees are told) (on that day the skill reads the time to hand over files before the end; the demo runs only when asked) |
 | `lemlist_trial`, `lemlist_trial_code` | trial rules or a partner code |
 | `language` | the language the assistant talks to attendees in |
+| `goal` | what counts as done today (the skill still runs every campaign step it has time for) |
 
 Decks, briefs and use-case pages are tailored per workshop and live outside this repo.
 
