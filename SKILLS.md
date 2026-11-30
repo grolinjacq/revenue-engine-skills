@@ -50,6 +50,10 @@ The HubSpot official skills come from HubSpot's own `hubspot-sales` plugin (Apac
 | Skill | What it does | Source |
 |---|---|---|
 | `clay-build-list` | ICP to enriched lead CSV, in the format the next steps read | this pack |
+| `clay-account-research` | Research 1 to 25 named accounts: what they do, news, funding, hiring, who to contact, one sourced reason to reach out now | this pack |
+| `clay-lookalikes` | Companies that look like your 3 to 5 best customers, scored on similarity | this pack |
+| `clay-signals` | ICP companies with a fresh, dated buying signal (hiring, funding, new leader, growth, news); weekly routine | this pack |
+| `clay-enrich-list` | Fill the gaps in a list you already have: emails, LinkedIn, who still works there, firmographics | this pack |
 | `clay` | Clay's own guide to everything it can do | Clay plugin |
 | `searches` | Find companies and people in Clay's database | Clay plugin |
 | `routines` | Run a saved Clay function (for example a work-email finder) | Clay plugin |
