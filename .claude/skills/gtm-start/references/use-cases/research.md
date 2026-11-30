@@ -89,7 +89,7 @@ Safe mode
 Paste the sample accounts (below). Ask: "Here are the accounts Clay would have returned. Show them as a table and flag any row that needs cleaning."
 
 Skills that run this step
-crm to check the list against your CRM. clay-build-list and the Clay plugin skill searches for a company search.
+crm to check the list against your CRM. clay-account-research does the per-account research (why now, contact); clay-build-list and the Clay plugin skill searches for a company search.
 You get a list of 10 to 20 accounts, clean of customers and opt-outs. In safe mode, the removal row and the order-giving row are caught here.
 
 3
