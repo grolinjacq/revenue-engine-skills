@@ -24,10 +24,13 @@
   "Why 20: small enough to check by hand, big enough to learn from the replies.",
   "The lemlist campaign is the stretch goal: great if you get there, fine if you finish it tonight."
  ],
+ "agenda": [
+  "⟦if multi_day⟧Day 1 builds the paused campaign. Day 2: connect the work mailbox, check, and press Launch in the room. Nobody launches on day 1.⟦end⟧"
+ ],
  "control": [
   "~45 s. Claude stops and asks before it spends Clay credits.",
   "The campaign is saved as a draft. If a box asks to launch, start, send or connect a mailbox: deny. Never click 'Always allow'.",
-  "Before launch you check 5 leads by hand. Launch is your click, inside lemlist, later.",
+  "Before launch you check 5 leads by hand. Launch is your click, inside lemlist, ⟦if has_launch_day⟧on day 2, in the room⟦else⟧later⟦end⟧.",
   "Business contacts only, lemlist's unsubscribe link stays on, and check the rules where your prospects are before you launch."
  ],
  "demo": [
@@ -54,18 +57,20 @@
  "companies-chat": [
   "Point at the question: Claude checks with you before it narrows the list. The credit question comes at the next step.",
   "~1:30. This is a replay of a real run I did ⟦run.when_paren⟧: real Clay search, real companies. ⟦d.found⟧ on the first page, ⟦d.companies⟧ pass both checks.",
-  "Scores are fit for the made-up Clausemate, not a judgement of these companies. Click Open in Clay to show the real table, then come back to this tab."
+  "Scores are fit for the made-up Clausemate, not a judgement of these companies. Click Open in Clay to show the real table, then come back to this tab.",
+  "⟦if run.bands⟧Clay sizes companies in bands, so a 51-200 or 1,001-5,000 band can overlap the 150 to 2,000 range. The 'what they do' line is our one-line summary; Clay files most of them as IT Services.⟦end⟧"
  ],
  "people-chat": [
-  "One person per company: the CFO or Head of Finance. Real people, public B2B profiles. ⟦d.people⟧ found for ⟦d.companies⟧ companies.",
+  "At most one person per company: the CFO or Head of Finance. Real people, public B2B profiles. ⟦d.people⟧ found for ⟦d.companies⟧ companies.",
   "LinkedIn only for now: finding emails costs Clay credits, so Claude asks first. It also skips anyone already in a lemlist campaign, plus past no's and opt-outs.",
   "Before any launch: open 5 of these by hand and check they are real and right.",
-  "~1:30. Real people, shown with initials only; the sender name ⟦demo.sender⟧ is made up. No emails collected, nothing sent; ⟦run.cleanup_note⟧ Please no screenshots of this view.",
+  "~1:30. Real people, shown as first name and surname initial; the sender name ⟦demo.sender⟧ is made up. No emails collected, nothing sent; ⟦run.cleanup_note⟧ Please no screenshots of this view.",
   "No CRM? Skip that check: Claude dedupes against your own list."
  ],
  "campaign-chat": [
   "4 messages, 2 channels, over 10 days: opener, proof, ask, breakup. One ask: a 15-minute call. Days are an example; space them as you like.",
   "Day 0 email plus a LinkedIn visit and invite; then email. Anyone who replies leaves. Click Open in lemlist to show the real draft, then come back.",
+  "⟦if run.draft_note⟧⟦run.draft_note⟧⟦end⟧",
   "Claude plans first, asks voice and what to do once built, then writes. Second question (When it's built?): I could press B, Launch now. Optional: press B there to show the refusal, R to replay.",
   "Creating is not launching. Never launch this one: it is a demo under a made-up company. The campaign waits as a draft. Every email in it starts with DEMO - DO NOT SEND."
  ],
@@ -81,7 +86,7 @@
  ],
  "close": [
   "⟦t.stop⟧ wrap. Ask 2 or 3 people to share what their list looks like.",
-  "Homework, on your own startup and your own campaign (never the Clausemate demo): check 5 leads, connect a mailbox, press Launch. Send me your campaign when it's live.",
+  "⟦if has_launch_day⟧Tonight, on your own startup (never the Clausemate demo): download your files and check 5 leads. Tomorrow ⟦day2.start⟧: connect your mailbox and press Launch in the room.⟦else⟧Homework, on your own startup and your own campaign (never the Clausemate demo): check 5 leads, connect a mailbox, press Launch. Send me your campaign when it's live.⟦end⟧",
   "Reminder: business contacts only, keep the unsubscribe link on, check local rules before you launch."
  ]
 }

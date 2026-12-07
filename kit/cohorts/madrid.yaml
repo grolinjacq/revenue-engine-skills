@@ -22,15 +22,14 @@ sessions:                       # one entry per day; the 75-minute in-person for
       - {key: stop, at: "11:05", label: Wrap, flex: 12}
 event:
   title: GTM Outbound Sprint
-
   series: GTM Outbound Sprint
   partner_line: Plug and Play
 contact: {first: <organiser first name...>, audience: the founders}
 links: {}   # guide (and question_board, question_form if any) go in <private>/secrets/madrid.yaml
 release: {tag: <release tag...>}
 engine:
-  event: GTM Outbound Sprint, From 0 to Calls Booked. Plug and Play, Madrid
+  event: GTM Outbound Sprint with Plug and Play, Madrid
   host: Plug and Play
-  goal: every attendee ends with a lemlist campaign of about 20 leads (10 scored companies x 2 people) found in Clay for their own ideal customer, paused and ready to launch from their own mailbox
+  goal: every founder leaves with a scored prospect list for their own ideal customer (about 10 companies x 2 people, found and enriched in Clay) and a ready first-outreach plan (an email + LinkedIn sequence); fast teams also get it as a lemlist campaign, paused and ready to launch from their own mailbox
   help: Geoffrey (Plug and Play, host of the sprint), in the room
   pack_version: 2026-12-07

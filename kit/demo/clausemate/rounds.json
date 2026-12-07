@@ -193,7 +193,7 @@
   ],
   "result": {
    "headline": "⟦d.companies⟧ real B2B tech companies ⟦m.in_region⟧, scored for fit with Clausemate. Top ⟦d.shown_companies⟧ shown.",
-   "tag": "· real Clay data, ⟦run.date_short⟧",
+   "tag": "⟦if run.fictional⟧· FICTIONAL sample data⟦else⟧· real Clay data, ⟦run.date_short⟧⟦end⟧",
    "link": {
     "label": "Open in Clay",
     "url": "⟦run.clay_companies_url⟧"
@@ -245,8 +245,8 @@
    ]
   ],
   "result": {
-   "headline": "⟦d.people⟧ real finance leaders, one per company, ready on LinkedIn. Top ⟦d.shown_people⟧ shown.",
-   "tag": "· real Clay data, ⟦run.date_short⟧",
+   "headline": "⟦d.people⟧ ⟦if run.fictional⟧sample⟦else⟧real⟦end⟧ finance leaders, ⟦d.coverage⟧, ready on LinkedIn. Top ⟦d.shown_people⟧ shown.",
+   "tag": "⟦if run.fictional⟧· FICTIONAL sample data⟦else⟧· real Clay data, ⟦run.date_short⟧⟦end⟧",
    "link": {
     "label": "Open in Clay",
     "url": "⟦run.clay_people_url⟧"

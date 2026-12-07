@@ -32,12 +32,12 @@ demo:
 guide:
   group_word: group
   setup_minutes: 20
-  hands_on_minutes: 35
+  hands_on_default: 35   # used only when the agenda has no setup or stop item (else: setup to stop)
   aim: "a scored list of prospects for your own ideal customer, and your first outreach plan (an email + LinkedIn sequence). Fast teams also get it as a paused lemlist campaign."
 
 deck:
   eyebrow: GTM Outbound Sprint
-  hands_on_minutes: 20
+  hands_on_default: 20   # used only when the agenda has no start_here or stop item (else: start_here to stop)
   goal_note: "Matches the goal for today:"
   thanks_note: "Thank everyone for coming: today we go from ICP to a ready campaign, on your own startup."
 

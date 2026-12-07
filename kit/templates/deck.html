@@ -386,7 +386,15 @@ html body #chat:has(.composer){padding-bottom:3.6rem}
 </div>
 </section></template>
 
-<template data-slide="control"><section class="dark">
+⟦if multi_day⟧<template data-slide="agenda"><section>
+<img class="logo" src="__LOGO_DARK__" alt="⟦brand.alt⟧">
+<p class="eyebrow">⟦event.title⟧ · ⟦city⟧</p>
+<h2>Two days, one launched campaign.</h2>
+<div class="kpis">
+⟦each days⟧<div class="kpi"><p class="v">Day ⟦.n⟧</p><p class="l">⟦.title⟧</p>⟦each .items⟧<p class="l">⟦.at⟧ · ⟦.label⟧</p>⟦endeach⟧</div>
+⟦endeach⟧</div>
+</section></template>
+⟦end⟧<template data-slide="control"><section class="dark">
 <img class="logo" src="__LOGO_LIGHT__" alt="⟦brand.alt⟧">
 <p class="eyebrow">You stay in control</p>
 <h2>Nothing leaves without you.</h2>
@@ -456,8 +464,9 @@ html body #chat:has(.composer){padding-bottom:3.6rem}
 <img class="logo" src="__LOGO_LIGHT__" alt="⟦brand.alt⟧">
 <div class="spacer"></div>
 <div class="bar"></div>
-<h1>Launch your own campaign this week.</h1>
-<p class="lead">Check 5 leads by hand, keep the unsubscribe link on, then press Launch yourself. Questions in the chat, any time.</p>
+⟦if has_launch_day⟧<h1>Tonight: check 5 leads by hand.</h1>
+<p class="lead">Keep your files. ⟦day2.start⟧ tomorrow: you press Launch, in the room. ⟦if online⟧Questions in the chat, any time.⟦else⟧Questions: raise a hand, any time.⟦end⟧</p>⟦else⟧<h1>Launch your own campaign this week.</h1>
+<p class="lead">Check 5 leads by hand, keep the unsubscribe link on, then press Launch yourself. ⟦if online⟧Questions in the chat, any time.⟦else⟧Questions: raise a hand, any time.⟦end⟧</p>⟦end⟧
 <div class="spacer"></div>
 <div class="meta"><p>⟦host.name⟧ · ⟦host.org⟧</p><p class="muted">⟦event.partner_line⟧ · ⟦event.series⟧</p></div>
 </section></template>
@@ -469,7 +478,7 @@ html body #chat:has(.composer){padding-bottom:3.6rem}
   var GUIDE_URL="__GUIDE_URL__";
 
   // ---------- running order ----------
-  var STOPS=["cover","about","bridge","engine","goal","control","demo","clausemate",
+  var STOPS=["cover","about","bridge","engine","goal",⟦if multi_day⟧"agenda",⟦end⟧"control","demo","clausemate",
     "icp-chat","persona-chat","companies-chat","people-chat","campaign-chat","recap","yourturn","close"];
   var ROUNDS=["icp","persona","companies","people","campaign"];
   var LABEL={icp:"1 · ICP",persona:"2 · Persona",companies:"3 · Companies",people:"4 · People",campaign:"5 · Campaign"};

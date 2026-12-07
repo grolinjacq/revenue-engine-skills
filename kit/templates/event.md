@@ -34,3 +34,5 @@ list_size: ⟦engine.list_size⟧
 in_session_never: ⟦engine.in_session_never⟧
 help: ⟦engine.help⟧
 pack_version: ⟦engine.pack_version⟧
+⟦if progress_checkin⟧progress_checkin: ⟦progress_checkin⟧   # host milestone check-in form (public form link, not a code); none = off
+⟦end⟧

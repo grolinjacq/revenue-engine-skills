@@ -2,5 +2,6 @@
 id: spain
 name_the: Spain
 langs_hint: "for Spain: Spanish too"
+dnc_langs: "English, Spanish, Catalan, French, Portuguese, German"   # opt-out examples in the guide's session rules
 ideas: "Portugal (Portuguese, close market, similar buyers), France (French, large SME base, longer cycles), Mexico or Colombia (Spanish, fast-growing software markets, time-zone gap), the UK or Germany (larger budgets, longer cycles)."
 anthropic_supported: true   # checked 7 Dec 2026, anthropic.com/supported-countries

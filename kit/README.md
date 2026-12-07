@@ -20,23 +20,30 @@ Promo links and codes, the real demo run (real companies and people) and the hos
 <private>/secrets/<slug>.yaml      clay_signup_url, clay_code, lemlist_signup_url, lemlist_code, wifi (in person), links (guide, question board: the guide holds codes)
 <private>/datasets/<dataset>/      run.yaml, companies.csv, people.csv  (a real Clay + lemlist run)
 <private>/assets/                  host-photo.jpg, brand-logos.json
+<private>/publish.yaml             the permanent artifact URLs every cohort republishes to (see "One set of artifacts")
 ```
 
-The script refuses to write a guide that holds codes inside this repo, and stops if `event.md` would contain one.
+Needs Python 3.9+ and `pip install pyyaml qrcode`. The script refuses any `--out` inside this repo (every output can hold codes or real demo people), and stops if `event.md` or `host-message.md` would contain a code, a promo link or a private link. A strict build checks every output first and writes nothing if anything is unknown.
+
+## One set of artifacts (Geoffrey, 7 Dec 2026)
+
+Keep the portfolio lean: every cohort is published as a **new version of the same artifacts**, never as new ones. `<private>/publish.yaml` lists them; the build report says which file goes to which URL. The guide URL (and so the deck's QR code) stays the same from one cohort to the next. Republish only after the previous cohort no longer needs its version.
 
 ## New workshop in 4 steps
 
-1. `cp kit/cohorts/madrid.yaml kit/cohorts/<city>-<yyyy-mm>.yaml` and change what differs: `slug`, `city`, `home_market`, `online`, `prework`, `venue`, `timezone`, `timezone_label`, `sessions` (one entry per day, each with its agenda), `event`, `contact`, `release.tag`, `engine` (event, host, goal, help). Leave unknowns as `<...>`.
-2. Add `<private>/secrets/<slug>.yaml` (copy an existing one: the Clay and lemlist offers are the same for every cohort) and set `links.guide` there once the guide artifact exists.
-3. Draft: `python3 scripts/build-kit.py kit/cohorts/<slug>.yaml --private <private> --out <private>/out/<slug> --draft`. Unknown values show as `<...>` or `⟪missing⟫`; `build-report.md` lists them.
-4. Final: the same command without `--draft` (it stops on any unknown value), plus `--write-event-md` to update `event.md` and `forks/<slug>.md`. Publish `guide.html` and `deck.html` as private artifacts, cut the release tag (FORKING.md), send `host-message.md`.
+With no cohort argument the script builds Madrid, the default.
 
-Two-day workshops: list both days under `sessions` (day 2 with `kind: launch`). The guide shows one timeline per day (with optional `notes_html` under each), and `event.md` gets a `session_2:` line.
+1. `cp kit/cohorts/madrid.yaml kit/cohorts/<city>-<yyyy-mm>.yaml` and change what differs: `slug`, `city`, `home_market`, `online`, `prework`, `venue`, `timezone`, `timezone_label`, `sessions` (one entry per day, each with its agenda), `event`, `contact`, `release.tag`, `engine` (event, host, goal, help), optionally `progress_checkin` (host check-in form). Leave unknowns as `<...>`. Times may be quoted or not.
+2. Add `<private>/secrets/<slug>.yaml` (copy an existing one: the Clay and lemlist offers are the same for every cohort) and set `links.guide` there (the permanent guide URL from `publish.yaml`). In person, set `wifi`.
+3. Draft: `python3 scripts/build-kit.py kit/cohorts/<slug>.yaml --private <private> --out <private>/out/<slug> --draft`. Unknown values show as `<...>` or `⟪missing⟫`; `build-report.md` lists them. Without `--private` a draft uses the FICTIONAL sample dataset, labelled as such: never present that deck.
+4. Final: the same command without `--draft`. It lists every unknown value at once and writes nothing until they are filled. Add `--write-event-md` to update `event.md` and `forks/<slug>.md` (old copies kept as `.bak`; review with `git diff`). Cut the release tag first (FORKING.md: the guide's download link points to it), then republish `guide.html` and `deck.html` to the artifacts in `publish.yaml`, then send `host-message.md`.
+
+Two-day workshops: list both days under `sessions` (day 2 with `kind: launch`). The guide shows one timeline per day (with optional `notes_html` under each), the launch-day wording replaces "press Launch later" (mailbox and Launch on day 2, in the room), the deck gets an agenda slide for both days and a "tonight / tomorrow" close, and `event.md` gets a `session_2:` line. Hands-on minutes come from day 1's agenda (guide: setup to stop; deck: start here to stop) unless set.
 
 ## The demo
 
-The deck replays a real run for the fictional seller Clausemate. The market (`demo.market`) and the dataset (`demo.dataset`) are independent of the city: by default (Geoffrey, 7 Dec 2026) every cohort replays the GCC run of 30 Nov 2026 (Clay workbook "Clausemate demo · GCC CFOs", lemlist draft "Clausemate · CFO · GCC"). Stats, rows, counts and the "yesterday / on 30 Nov" wording are computed from the dataset, so a new run only needs new CSVs and a `run.yaml`. Before each event, check the Clay tables and the lemlist draft still open (the build warns when the run is over 30 days old).
+The deck replays a real run for the fictional seller Clausemate. The market (`demo.market`) and the dataset (`demo.dataset`) are independent of the city: by default (Geoffrey, 7 Dec 2026) every cohort replays the GCC run of 30 Nov 2026 (Clay workbook "Clausemate demo · GCC CFOs", lemlist draft "Clausemate · CFO · GCC"). Stats, rows, counts and the "yesterday / on 30 Nov" wording are computed from the dataset, so a new run only needs new CSVs and a `run.yaml`. The employee column of the v2 dataset holds Clay's size bands, and the "what they do" line is our summary (Clay files most of them as IT Services): the speaker notes say so. Before each event, open the Clay tables and the lemlist draft from the deck and check they still exist and match (the build warns when the run is over 30 days old). Notes known differences of the real draft come from `draft_note` in the dataset's `run.yaml`.
 
 ## Regression
 
-Building `kit/cohorts/abu-dhabi-2026-12.yaml` with the private folder reproduces the published Abu Dhabi guide, deck and `forks/abu-dhabi-2026-12.md` byte for byte. Re-check this after any template change.
+Building `kit/cohorts/abu-dhabi-2026-12.yaml` with the private folder reproduces the published Abu Dhabi guide and `forks/abu-dhabi-2026-12.md` byte for byte. The deck differs only by the review fixes of 7 Dec 2026 (the LinkedIn QR label, "at most one person per company", "9 of 10 companies", "first name and surname initial"). Re-check after any template change against the baselines kept in the private folder (`<private>/regression/abu-dhabi/`).

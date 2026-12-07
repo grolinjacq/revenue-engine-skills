@@ -3,7 +3,7 @@
 The pack has two layers:
 
 - **Engine** (same everywhere): `RULES.md`, the skills in `.claude/skills/` (mirrored to `.agents/skills/` for Codex), `samples/`, `.mcp.json`, `.codex/config.toml`, `.claude/settings.json`. Change these only to improve the product for every workshop, then rerun `python3 scripts/build-codex.py`.
-- **Workshop settings** (one file): `event.md`. Host, date, language, goal, `start_mode`, default stack, sign-up links, trials and codes, who helps. Nothing else in the pack names a workshop.
+- **Workshop settings** (one file): `event.md`. Host, date, language, goal, `start_mode`, default stack, sign-up links, trials and codes, who helps. Nothing else in the engine names a workshop; the front (guide, deck, organiser note) and `event.md` itself are built from `kit/cohorts/<slug>.yaml` (kit/README.md).
 
 ## Make a fork
 

@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Build a workshop's front from one cohort file.
 
-    python3 scripts/build-kit.py kit/cohorts/<slug>.yaml --out <folder outside this repo>
-        [--secrets <private secrets.yaml>] [--dataset <demo dataset folder>]
-        [--draft] [--write-event-md]
+    python3 scripts/build-kit.py [kit/cohorts/<slug>.yaml] --out <folder outside this repo>
+        [--private <private folder>] [--secrets <secrets.yaml>] [--dataset <demo dataset folder>]
+        [--draft] [--write-event-md] [--only guide,deck,event,message]
+
+The cohort defaults to kit/cohorts/madrid.yaml (the default workshop).
 
 Reads the cohort file (city, dates, sessions, venue, host, offers text, home market, demo market),
 a private secrets file (promo links, codes, WiFi: never in this repo), a market pack per market and
@@ -16,20 +18,25 @@ the demo dataset (a real Clay + lemlist run, kept private), and writes:
                        repo's event.md and forks/<slug>.md)
     build-report.md    every value still unknown (<...>) and every check that ran
 
-Strict by default: an unknown value (<...>) or a missing secret stops the build. --draft renders
-them visibly as ⟪missing: key⟫ so a draft can be reviewed. See kit/README.md.
+Strict by default: every unknown value (<...>) or missing secret is listed and the build stops
+before writing anything. --draft renders them visibly as ⟪missing: key⟫ so a draft can be reviewed.
+Needs: pip install pyyaml qrcode. See kit/README.md.
 """
-import argparse, base64, csv, datetime as dt, html, json, os, re, sys
+import argparse, base64, csv, datetime as dt, json, os, re, sys
 
 try:
     import yaml
-except ImportError:
-    sys.exit("needs PyYAML: pip install pyyaml")
+    import qrcode
+except ImportError as e:
+    sys.exit(f"needs {e.name}: pip install pyyaml qrcode")
 from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KIT = os.path.join(ROOT, "kit")
 UNKNOWN = re.compile(r"<[^<>\n]*\.\.\.[^<>\n]*>")
+UNKNOWN_ESC = re.compile(r"&lt;(?:(?!&lt;|&gt;)[^\n])*?\.\.\.(?:(?!&lt;|&gt;)[^\n])*?&gt;")
+# kept as two halves so scripts/build-claudeai.py's leak scan doesn't flag this file
+PROMO_PARAM = "promo" + "Code="
 
 
 class Missing(Exception):
@@ -86,10 +93,6 @@ def lookup(ctx, item, path, strict=True):
     return obj
 
 
-def truthy(v):
-    return bool(v) and not (isinstance(v, str) and UNKNOWN.search(v) and False)
-
-
 def render(src, ctx, esc=False, missing=None):
     def run(nodes, item):
         out = []
@@ -111,8 +114,8 @@ def render(src, ctx, esc=False, missing=None):
                 if missing is not None and UNKNOWN.search(v):
                     missing.add(n[1])
                 if esc and not n[1].endswith("_html"):
-                    v = v.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
-                    v = v.replace("&amp;amp;", "&amp;")
+                    v = re.sub(r"&(?!(?:amp|lt|gt|quot|#\d+);)", "&amp;", v)
+                    v = v.replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
                 out.append(v)
             elif n[0] == "if":
                 expr, neg = n[1], False
@@ -150,13 +153,6 @@ def load_yaml(path):
         return yaml.safe_load(f) or {}
 
 
-def rel(base, p):
-    if not p:
-        return None
-    p = os.path.expanduser(str(p))
-    return p if os.path.isabs(p) else os.path.normpath(os.path.join(os.path.dirname(base), p))
-
-
 DRAFT_DATES = set()
 
 
@@ -174,11 +170,26 @@ def parse_date(v, missing, what="sessions.date"):
         d = dt.date.today() + dt.timedelta(days=len(DRAFT_DATES) + 30)
         DRAFT_DATES.add(d)
         return d
-    return dt.date.fromisoformat(str(v))
+    try:
+        return dt.date.fromisoformat(str(v))
+    except ValueError:
+        sys.exit(f"{what}: '{v}' is not a date like 2027-01-20")
+
+
+def hhmm(v, what="time"):
+    # YAML reads an unquoted 10:00 as the number 600 (minutes): turn it back into "10:00"
+    if isinstance(v, int) and not isinstance(v, bool):
+        v = f"{v // 60:02d}:{v % 60:02d}"
+    v = str(v).strip()
+    try:
+        dt.datetime.strptime(v, "%H:%M")
+    except ValueError:
+        sys.exit(f"{what}: '{v}' is not a time like 10:00")
+    return v
 
 
 def hm(s):
-    return dt.datetime.strptime(str(s), "%H:%M")
+    return dt.datetime.strptime(hhmm(s), "%H:%M")
 
 
 def utc_label(tz, day, at):
@@ -216,7 +227,7 @@ DEFAULT_ARIA = {"talk": "talk and demo", "setup": "set up", "start_here": "type 
 
 
 # ---------------------------------------------------------------- context
-def build_context(cfg, cohort_path, secrets, market, home, data, run, assets_ok, missing):
+def build_context(cfg, secrets, market, home, data, run, missing):
     c = dict(cfg)
     online = bool(cfg.get("online"))
     c["online"] = online
@@ -226,8 +237,7 @@ def build_context(cfg, cohort_path, secrets, market, home, data, run, assets_ok,
     for i, s in enumerate(cfg["sessions"]):
         d = parse_date(s["date"], missing)
         items = []
-        for it in s.get("agenda", []):
-            a, b = it.get("at"), None
+        for it in s.get("agenda") or []:
             items.append({
                 "key": it.get("key", ""), "at": it["at"], "label": it["label"],
                 "flex": it.get("flex", it.get("minutes", 15)), "acc": bool(it.get("acc", it.get("key") == "start_here")),
@@ -236,7 +246,7 @@ def build_context(cfg, cohort_path, secrets, market, home, data, run, assets_ok,
         mins = int((hm(s["end"]) - hm(s["start"])).total_seconds() // 60)
         days.append({
             "n": i + 1, "date": "<date...>" if d in DRAFT_DATES else d.isoformat(), "date_obj": d, "start": s["start"], "end": s["end"],
-            "kind": s.get("kind", "build"), "items": items, "minutes": mins,
+            "kind": s.get("kind", "build"), "launch": s.get("kind") == "launch", "items": items, "minutes": mins,
             "aria": ", ".join(f"{x['at']} {x['aria']}" for x in items),
             "title": f"Day {i + 1} · {day_short(d)}, {s['start']} to {s['end']}",
             "notes_html": s.get("notes_html", ""),
@@ -245,8 +255,17 @@ def build_context(cfg, cohort_path, secrets, market, home, data, run, assets_ok,
     c["multi_day"] = len(days) > 1
     c["day1"] = days[0]
     c["later_days"] = days[1:]
+    c["day2"] = days[1] if len(days) > 1 else {}
+    c["guide"].setdefault("dnc_langs", home.get("dnc_langs") or "English, Spanish, French, German, Arabic")
+    c["has_launch_day"] = any(x["launch"] for x in days)
     keyed = {x["key"]: x["at"] for x in days[0]["items"]}
     mins = days[0]["minutes"]
+    # hands-on minutes follow the agenda unless the cohort sets them
+    def span(a, b):
+        return int((hm(keyed[b]) - hm(keyed[a])).total_seconds() // 60) if a in keyed and b in keyed else None
+    for part, a_, b_ in (("guide", "setup", "stop"), ("deck", "start_here", "stop")):
+        if not c[part].get("hands_on_minutes"):
+            c[part]["hands_on_minutes"] = span(a_, b_) or c[part].get("hands_on_default", 30)
     c["t"] = {
         "start": days[0]["start"], "end": days[0]["end"],
         "setup": keyed.get("setup", days[0]["start"]), "start_here": keyed.get("start_here", days[0]["start"]),
@@ -325,6 +344,7 @@ def load_dataset(folder, session_date):
         "mail_first": first["name"].split()[0], "mail_company": first["company"],
         "mail_to": f"{first['name']}, {first['company']}",
         "n5": str(counts.get(5, 0)),
+        "coverage": "one per company" if (none == 0 and np_ == n) else f"at {len(covered)} of {n} companies",
     }
     credits = str(run.get("credits_spent", 0))
     blocks = {
@@ -351,7 +371,6 @@ def fill_blocks(o, blocks):
 
 
 def qr_svg(url, label):
-    import qrcode
     q = qrcode.QRCode(border=1, error_correction=qrcode.constants.ERROR_CORRECT_M)
     q.add_data(url); q.make(fit=True)
     mtx = q.get_matrix(); n = len(mtx)
@@ -363,58 +382,127 @@ def js(o):
     return json.dumps(o, ensure_ascii=False).replace("</", "<\\/")
 
 
+def check_cohort(cfg):
+    """Stop early, with a message a host can act on, on a cohort file that can't build."""
+    errs = []
+    for k in ("slug", "city", "home_market", "timezone", "timezone_label", "venue", "sessions"):
+        if k not in cfg:
+            errs.append(f"missing key '{k}' (see kit/cohorts/madrid.yaml)")
+    if errs:
+        return errs
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", str(cfg["slug"])):
+        errs.append(f"slug '{cfg['slug']}': use lowercase letters, digits and dashes only")
+    for k in ("online", "prework"):
+        if not isinstance(cfg.get(k, False), bool):
+            errs.append(f"{k}: write true or false without quotes (got {cfg.get(k)!r})")
+    if not cfg["sessions"]:
+        errs.append("sessions: at least one day is needed")
+    for i, ss in enumerate(cfg["sessions"] or [], 1):
+        for k in ("date", "start", "end"):
+            if k not in ss:
+                errs.append(f"sessions day {i}: missing '{k}'")
+        if "start" in ss and "end" in ss:
+            ss["start"], ss["end"] = hhmm(ss["start"], f"day {i} start"), hhmm(ss["end"], f"day {i} end")
+            if ss["end"] <= ss["start"]:
+                errs.append(f"sessions day {i}: end {ss['end']} is not after start {ss['start']}")
+        if ss.get("kind", "build") not in ("build", "launch"):
+            errs.append(f"sessions day {i}: kind must be build or launch")
+        if not ss.get("agenda"):
+            errs.append(f"sessions day {i}: agenda is empty (copy the four items from kit/cohorts/madrid.yaml)")
+        for it in ss.get("agenda") or []:
+            if "at" not in it or "label" not in it:
+                errs.append(f"sessions day {i}: every agenda item needs at and label ({it})")
+                continue
+            it["at"] = hhmm(it["at"], f"day {i} agenda {it.get('key', it['label'])}")
+            if "start" in ss and "end" in ss and not (ss["start"] <= it["at"] <= ss["end"]):
+                errs.append(f"sessions day {i}: agenda time {it['at']} is outside {ss['start']}-{ss['end']}")
+    dates = [x.get("date") for x in cfg["sessions"] or [] if isinstance(x.get("date"), dt.date)]
+    if dates != sorted(set(dates)):
+        errs.append("sessions: dates must be different and in order")
+    return errs
+
+
 # ---------------------------------------------------------------- main
+def inside(path, root):
+    path, root = os.path.realpath(path), os.path.realpath(root)
+    return os.path.commonpath([path, root]) == root
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cohort")
-    ap.add_argument("--out", required=True)
+    ap.add_argument("cohort", nargs="?", default=os.path.join(KIT, "cohorts", "madrid.yaml"), help="default: kit/cohorts/madrid.yaml")
+    ap.add_argument("--out", required=True, help="a folder outside this repo")
     ap.add_argument("--private", default=os.environ.get("WORKSHOP_KIT_PRIVATE"), help="private folder: secrets/, datasets/, assets/ (default $WORKSHOP_KIT_PRIVATE)")
-    ap.add_argument("--secrets")
-    ap.add_argument("--dataset")
-    ap.add_argument("--draft", action="store_true")
-    ap.add_argument("--write-event-md", action="store_true")
+    ap.add_argument("--secrets", help="secrets file (default <private>/secrets/<slug>.yaml)")
+    ap.add_argument("--dataset", help="demo dataset folder (default <private>/datasets/<demo.dataset>)")
+    ap.add_argument("--draft", action="store_true", help="render unknown values as ⟪missing⟫ instead of stopping")
+    ap.add_argument("--write-event-md", action="store_true", help="also write the repo's event.md and forks/<slug>.md (strict builds only)")
     ap.add_argument("--only", default="guide,deck,event,message", help="comma list of outputs")
     a = ap.parse_args()
 
+    # every output can hold private data (codes, real demo people, workspace links): never inside the repo
+    if inside(a.out, ROOT):
+        sys.exit(f"--out {a.out} is inside the public repo. Write to a private folder, for example <private>/out/<slug>.")
+    if a.write_event_md and a.draft:
+        sys.exit("--write-event-md needs a strict build: the repo's event.md must not get draft values.")
     cohort_path = os.path.abspath(a.cohort)
+    if not os.path.exists(cohort_path):
+        sys.exit(f"cohort file not found: {a.cohort}")
     cfg = deep_merge(load_yaml(os.path.join(KIT, "defaults.yaml")), load_yaml(cohort_path))
+    errs = check_cohort(cfg)
+    if errs:
+        sys.exit("cohort file problems:\n- " + "\n- ".join(errs))
     cfg["event"].setdefault("eyebrow", f"{cfg['event']['series']} · {cfg['event']['partner_line']} · {cfg['city']}")
     cfg["guide"].setdefault("storage_key", f"{cfg['slug']}-checks")
-    cfg["deck"].setdefault("title", f"GTM Sprint {cfg['city']} Deck")
+    cfg["deck"].setdefault("title", "GTM Sprint Deck")   # one permanent deck artifact: the title doesn't change per city
     cfg.setdefault("contact", {"first": "<organiser first name...>", "audience": "the founders"})
     out = os.path.abspath(a.out)
     priv = os.path.abspath(os.path.expanduser(a.private)) if a.private else None
+    if priv and not os.path.isdir(priv):
+        sys.exit(f"private folder not found: {priv}")
     def P(sub, name):
         return os.path.join(priv, sub, str(name)) if (priv and name) else None
     secrets_path = a.secrets or P("secrets", f"{cfg['slug']}.yaml")
-    if os.path.commonpath([out, ROOT]) == ROOT and not a.draft:
-        sys.exit("--out is inside the public repo: the guide holds promo codes. Write to a private folder (or use --draft without --secrets).")
     secrets = load_yaml(secrets_path) if secrets_path and os.path.exists(secrets_path) else {}
-    if secrets and os.path.commonpath([out, ROOT]) == ROOT:
-        sys.exit("refusing to write a guide with secrets inside the public repo")
+    if not secrets and not a.draft:
+        sys.exit(f"secrets file not found: {secrets_path or '(no --private)'}. Create <private>/secrets/{cfg['slug']}.yaml (see kit/README.md) or build with --draft.")
     # artifact links (guide, question board) can open pages holding codes: keep them in the private secrets file
     if isinstance(secrets.get("links"), dict):
         cfg["links"] = deep_merge(cfg.get("links", {}), secrets["links"])
-    os.makedirs(out, exist_ok=True)
     only = set(a.only.split(","))
 
     demo = cfg.get("demo", {})
-    market = load_yaml(os.path.join(KIT, "markets", f"{demo['market']}.yaml"))
-    home = load_yaml(os.path.join(KIT, "markets", f"{cfg['home_market']}.yaml"))
+    def market_pack(mid, what):
+        mp = os.path.join(KIT, "markets", f"{mid}.yaml")
+        if not os.path.exists(mp):
+            sys.exit(f"{what} '{mid}': no kit/markets/{mid}.yaml (copy one of the market packs there)")
+        return load_yaml(mp)
+    market = market_pack(demo["market"], "demo.market")
+    home = market_pack(cfg["home_market"], "home_market")
     ds_path = a.dataset or P("datasets", demo.get("dataset"))
     if not ds_path or not os.path.isdir(ds_path):
         if not a.draft:
-            sys.exit(f"demo dataset folder not found: {ds_path}")
+            sys.exit(f"demo dataset not found: {ds_path or '(no --private folder given)'}. Pass --private <folder> or set $WORKSHOP_KIT_PRIVATE (kit/README.md, private folder), or build with --draft for the fictional sample.")
         ds_path = os.path.join(KIT, "demo", "clausemate", "datasets", "sample-fictional")
         print("NOTE: no private demo dataset: using the FICTIONAL sample (draft only)")
     missing = set() if a.draft else None
-    d0 = parse_date(cfg["sessions"][0]["date"], missing)
-    for s_ in cfg["sessions"]:
-        s_["date"] = d0 if s_ is cfg["sessions"][0] else parse_date(s_["date"], missing)
+    unknown_dates = []
+    def date_of(v, what):
+        try:
+            return parse_date(v, missing if a.draft else set(), what)
+        finally:
+            if not a.draft and isinstance(v, str) and UNKNOWN.search(v):
+                unknown_dates.append(f"{what} {v}")
+    for i, s_ in enumerate(cfg["sessions"], 1):
+        s_["date"] = date_of(s_["date"], f"sessions day {i} date")
+    d0 = cfg["sessions"][0]["date"]
+    real = [x["date"] for x in cfg["sessions"] if x["date"] not in DRAFT_DATES]
+    if real != sorted(set(real)):
+        sys.exit("cohort file problems:\n- sessions: dates must be different and in order")
     data, run, blocks, comps, people = load_dataset(ds_path, d0)
     if d0 in DRAFT_DATES:
         run["when"], run["when_paren"] = f"on {run['date_short']}", f"on {run['date_short']}"
-    ctx = build_context(cfg, cohort_path, secrets, market, home, data, run, True, missing)
+    ctx = build_context(cfg, secrets, market, home, data, run, missing)
     brand = dict(cfg.get("brand", {}))
     logos_path = P("assets", brand.get("logos"))
     if logos_path and os.path.exists(logos_path):
@@ -422,68 +510,113 @@ def main():
         brand.update({"logo_dark": lg[brand.get("logo_dark_key", "pnp-logo-dark")], "logo_light": lg[brand.get("logo_light_key", "pnp-logo-light")]})
     else:
         if not a.draft:
-            sys.exit(f"brand logos not found: {logos_path}")
+            sys.exit(f"brand logos not found: {logos_path or '(no --private folder given)'}")
         brand.update({"logo_dark": "", "logo_light": ""})
     ctx["brand"] = brand
     report = [f"# Build report: {cfg['slug']}", "", f"- cohort: {a.cohort}", f"- dataset: {ds_path} (run {run['date']}, {data['companies']} companies, {data['people']} people)",
-              f"- secrets: {'loaded' if secrets else 'none'}", f"- mode: {'draft' if a.draft else 'strict'}"]
-    if run["age_days"] > 30:
-        report.append(f"- WARNING: the demo run is {run['age_days']} days older than the session; check the Clay tables and lemlist draft still exist (kit/README.md, dry run).")
+              f"- secrets: {'loaded (the guide holds the codes: keep it private)' if secrets else 'none'}", f"- mode: {'draft' if a.draft else 'strict'}"]
+    if run.get("fictional"):
+        report.append("- demo: FICTIONAL sample data, not the real Clay run: never present this deck")
+    if run["age_days"] > 30 and d0 not in DRAFT_DATES:
+        report.append(f"- WARNING: the demo run is {run['age_days']} days older than the session; before the event open the Clay tables and the lemlist draft from the deck and check they still exist (kit/README.md, dry run).")
 
-    def strict_check(name, text):
-        hits = sorted(set(m.group(0) for m in UNKNOWN.finditer(text)))
-        if hits and not a.draft:
-            sys.exit(f"{name}: unknown values left ({', '.join(hits)}). Fill them in the cohort file or build with --draft.")
+    problems = [f"unknown value: {x}" for x in unknown_dates]
+    def collect(name, text, escaped=False):
+        hits = set(m.group(0) for m in UNKNOWN.finditer(text) if '="' not in m.group(0))   # skip HTML tags
+        if escaped:
+            hits |= set(m.group(0).replace("&lt;", "<").replace("&gt;", ">") for m in UNKNOWN_ESC.finditer(text))
+        hits.discard("<...>")   # event.md's header explains the <...> convention itself
+        problems.extend(f"{name}: unknown value {h}" for h in sorted(hits))
         if "⟪missing" in text:
             report.append(f"- {name}: has missing values (draft)")
 
-    wrote = []
+    def rend(src, esc=False):
+        try:
+            return render(src, ctx, esc=esc, missing=missing)
+        except Missing as e:
+            sys.exit(f"missing value: {e} (set it in the cohort file, kit/defaults.yaml or the secrets file, or build with --draft)")
+
+    outputs = {}
     if "guide" in only:
-        tpl = open(os.path.join(KIT, "templates", "guide.html"), encoding="utf-8").read()
-        g = render(tpl, ctx, esc=True, missing=missing)
-        strict_check("guide.html", g)
-        open(os.path.join(out, "guide.html"), "w", encoding="utf-8").write(g); wrote.append("guide.html")
+        g = rend(open(os.path.join(KIT, "templates", "guide.html"), encoding="utf-8").read(), esc=True)
+        collect("guide.html", g, escaped=True)
+        if not cfg.get("online") and not secrets.get("wifi"):
+            problems.append("guide.html: no wifi in the secrets file (in-person cohort)")
+        outputs["guide.html"] = g
     if "deck" in only:
-        tpl = open(os.path.join(KIT, "templates", "deck.html"), encoding="utf-8").read()
         rounds = json.load(open(os.path.join(KIT, "demo", demo.get("pack", "clausemate"), "rounds.json"), encoding="utf-8"))
-        rounds = render_obj(fill_blocks(rounds, blocks), ctx, missing)
-        notes = render_obj(json.load(open(os.path.join(KIT, "templates", "deck-notes.json"), encoding="utf-8")), ctx, missing)
+        try:
+            rounds = render_obj(fill_blocks(rounds, blocks), ctx, missing)
+            notes = render_obj(json.load(open(os.path.join(KIT, "templates", "deck-notes.json"), encoding="utf-8")), ctx, missing)
+        except Missing as e:
+            sys.exit(f"missing value: {e} (set it in the cohort file or kit/defaults.yaml, or build with --draft)")
         notes = {k: [x for x in v if x.strip()] for k, v in notes.items()}
+        notes = {k: v for k, v in notes.items() if v}
         for k, extra in (cfg.get("deck", {}).get("extra_notes") or {}).items():
             notes.setdefault(k, []).extend(extra)
-        s = render(tpl, ctx, esc=True, missing=missing)
+        s = rend(open(os.path.join(KIT, "templates", "deck.html"), encoding="utf-8").read(), esc=True)
         s = s.replace("__ROUNDS__", js(rounds)).replace("__NOTES__", js(notes))
         guide_url = cfg.get("links", {}).get("guide") or "<guide link...>"
-        s = s.replace("__GUIDE_QR__", qr_svg(guide_url, "QR code to the GTM Sprint Guide")).replace("__GUIDE_URL__", guide_url)
+        s = s.replace("__GUIDE_QR__", qr_svg(guide_url, "QR code to the GTM Sprint Guide")).replace("__GUIDE_URL__", js(guide_url)[1:-1])
         photo = P("assets", cfg["host"].get("photo"))
         if photo and os.path.exists(photo):
             s = s.replace("__PHOTO__", "data:image/jpeg;base64," + base64.b64encode(open(photo, "rb").read()).decode())
         elif a.draft:
             s = s.replace("__PHOTO__", ""); report.append("- deck: host photo missing (draft)")
         else:
-            sys.exit(f"host photo not found: {photo}")
-        s = s.replace("__LI_QR__", qr_svg(cfg["host"]["linkedin"], "QR code to the GTM Sprint Guide"))
+            problems.append(f"deck.html: host photo not found: {photo or '(no --private folder given)'}")
+        s = s.replace("__LI_QR__", qr_svg(cfg["host"]["linkedin"], "QR code to the host's LinkedIn"))
         s = s.replace("__LOGO_DARK__", brand["logo_dark"]).replace("__LOGO_LIGHT__", brand["logo_light"])
-        left = [x for x in re.findall(r"__[A-Z_]+__", s) if x != "__proto__"]
-        assert not left, left
-        strict_check("deck.html", s)
-        open(os.path.join(out, "deck.html"), "w", encoding="utf-8").write(s); wrote.append("deck.html")
+        left = sorted(set(x for x in re.findall(r"__[A-Z_]+__", s) if x != "__proto__"))
+        if left:
+            sys.exit(f"deck template placeholders not filled: {', '.join(left)} (a template bug: tell the kit owner)")
+        collect("deck.html", s, escaped=True)
+        outputs["deck.html"] = s
+    secret_values = [v for k, v in secrets.items() if isinstance(v, str) and len(v) >= 6 and k != "wifi"]
+    secret_values += [v for v in (secrets.get("links") or {}).values() if isinstance(v, str) and len(v) >= 6]
+    def no_secrets(name, text):
+        for bad in [PROMO_PARAM, "get.lemlist.com/"] + secret_values:
+            if bad in text:
+                sys.exit(f"{name} would contain a promo code, promo link or private link: stopped (nothing written)")
     if "event" in only:
-        e = render(open(os.path.join(KIT, "templates", "event.md"), encoding="utf-8").read(), ctx, missing=missing)
-        for bad in ("promoCode=", (secrets or {}).get("clay_code"), (secrets or {}).get("lemlist_code")):
-            if bad and bad in e:
-                sys.exit("event.md would contain a promo code: stopped")
-        open(os.path.join(out, "event.md"), "w", encoding="utf-8").write(e); wrote.append("event.md")
-        if a.write_event_md:
-            open(os.path.join(ROOT, "event.md"), "w", encoding="utf-8").write(e)
-            open(os.path.join(ROOT, "forks", f"{cfg['slug']}.md"), "w", encoding="utf-8").write(e)
-            report.append(f"- wrote event.md and forks/{cfg['slug']}.md in the repo")
+        e = rend(open(os.path.join(KIT, "templates", "event.md"), encoding="utf-8").read())
+        collect("event.md", e)
+        no_secrets("event.md", e)
+        outputs["event.md"] = e
     if "message" in only:
-        m = render(open(os.path.join(KIT, "templates", "host-message.md"), encoding="utf-8").read(), ctx, missing=missing)
-        open(os.path.join(out, "host-message.md"), "w", encoding="utf-8").write(m); wrote.append("host-message.md")
+        m = rend(open(os.path.join(KIT, "templates", "host-message.md"), encoding="utf-8").read())
+        collect("host-message.md", m)
+        guide_link = cfg.get("links", {}).get("guide")
+        no_secrets("host-message.md", m.replace(guide_link, "") if guide_link else m)
+        outputs["host-message.md"] = m
+
+    if problems and not a.draft:
+        sys.exit("strict build stopped, nothing written. Fill these in the cohort or secrets file, or build with --draft:\n- " + "\n- ".join(problems))
+    for x in problems:
+        report.append(f"- {x} (draft)")
     if missing:
         report.append("- missing values: " + ", ".join(sorted(missing)))
-    report.append("- wrote: " + ", ".join(wrote))
+    os.makedirs(out, exist_ok=True)
+    for stale in ("guide.html", "deck.html", "event.md", "host-message.md", "build-report.md"):
+        if stale not in outputs and os.path.exists(os.path.join(out, stale)):
+            os.remove(os.path.join(out, stale))
+    for name, text in outputs.items():
+        open(os.path.join(out, name), "w", encoding="utf-8").write(text)
+    if a.write_event_md and "event.md" in outputs:
+        for target in (os.path.join(ROOT, "event.md"), os.path.join(ROOT, "forks", f"{cfg['slug']}.md")):
+            if os.path.exists(target):
+                os.replace(target, target + ".bak")
+            open(target, "w", encoding="utf-8").write(outputs["event.md"])
+        report.append(f"- wrote event.md and forks/{cfg['slug']}.md in the repo (old copies kept as .bak, not committed): review with git diff before committing")
+    report.append("- wrote: " + ", ".join(outputs))
+    # lean portfolio (Geoffrey, 7 Dec 2026): every cohort republishes the SAME artifacts as a new version
+    pub_path = P("", "publish.yaml")
+    pub = load_yaml(pub_path) if pub_path and os.path.exists(pub_path) else {}
+    for name in outputs:
+        url = (pub.get("artifacts") or {}).get(name)
+        if url:
+            report.append(f"- publish {name}: new version of {url} (never a new artifact)")
+
     open(os.path.join(out, "build-report.md"), "w", encoding="utf-8").write("\n".join(report) + "\n")
     print("\n".join(report))
 

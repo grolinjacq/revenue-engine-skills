@@ -10,3 +10,4 @@ clay_companies_url: https://app.clay.com/
 clay_people_url: https://app.clay.com/
 lemlist_url: https://app.lemlist.com/
 cleanup_note: this is a fictional sample, there is no campaign.
+fictional: true   # the deck labels this data as fictional and the build report warns

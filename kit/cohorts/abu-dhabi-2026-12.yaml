@@ -34,6 +34,7 @@ guide:
   group_word: cohort
   setup_minutes: 15
   storage_key: nexus-sprint-checks
+  dnc_langs: "English, Russian, Uzbek, Kazakh, Turkish, German, Arabic"   # as published on 1 Dec (regression)
 deck:
   title: GTM Sprint Abu Dhabi Deck
   eyebrow: AI Sprint 6 · GTM Hackathon
