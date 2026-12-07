@@ -20,15 +20,15 @@
   "A CRM is optional: if you have one (HubSpot or a spreadsheet), replies loop back to it. Check your Clay credit balance in the guide: a full list costs credits."
  ],
  "goal": [
-  "~45 s. ⟦deck.goal_note⟧ a prospect list and a concrete plan for your first outreach.",
+  "~45 s. ⟦deck.goal_note⟧ ⟦if has_launch_day⟧a paused lemlist campaign of about 20 people, launched ⟦ld.on_day2⟧ by your own click.⟦else⟧a prospect list and a concrete plan for your first outreach.⟦end⟧",
   "Why 20: small enough to check by hand, big enough to learn from the replies.",
-  "The lemlist campaign is the stretch goal: great if you get there, fine if you finish it ⟦ld.tonight⟧."
+  "⟦if has_launch_day⟧Not paused by the stop? Download your files: the build finishes at the start of ⟦ld.day2⟧.⟦else⟧The lemlist campaign is the stretch goal: great if you get there, fine if you finish it ⟦ld.tonight⟧.⟦end⟧"
  ],
  "agenda": [
   "⟦if multi_day⟧⟦if has_launch_day⟧⟦ld.Day1⟧ builds the paused campaign. ⟦ld.Day2⟧: connect the work mailbox, check, and press Launch⟦if not online⟧ in the room⟦end⟧. Nobody launches ⟦ld.on_day1⟧.⟦else⟧Walk through the days: what each one adds. Nobody launches in the room.⟦end⟧⟦end⟧"
  ],
  "control": [
-  "~45 s. Claude stops and asks before it spends Clay credits.",
+  "~45 s. The Clay search is sized to fit the free workshop credits: Claude never goes past that size or buys credits.",
   "The campaign is saved as a draft. If a box asks to launch, start, send or connect a mailbox: deny. Never click 'Always allow'.",
   "Before launch you check 5 leads by hand. Launch is your click, inside lemlist, ⟦if has_launch_day⟧⟦ld.on_day2⟧⟦if not online⟧, in the room⟦end⟧⟦else⟧later⟦end⟧.",
   "Business contacts only, lemlist's unsubscribe link stays on, and check the rules where your prospects are before you launch."
@@ -76,7 +76,7 @@
  ],
  "recap": [
   "~30 s. Website in, draft campaign out. Live it takes about 10 minutes of chat, longer with approvals.",
-  "Your target: the prospect list and the sequence. The lemlist campaign if time allows."
+  "⟦if has_launch_day⟧Your target ⟦ld.day1⟧: the campaign paused in lemlist, about 20 people.⟦else⟧Your target: the prospect list and the sequence. The lemlist campaign if time allows.⟦end⟧"
  ],
  "yourturn": [
   "⟦if prework⟧~60 s. Everyone already has the guide (sent before ⟦t.start⟧). Re-post the link ⟦p.share_where⟧ for anyone who missed it.⟦else⟧~60 s. Share the guide link ⟦p.share_where⟧ now, and leave the QR up.⟦end⟧",
@@ -85,7 +85,7 @@
   "⟦p.blockers_note⟧"
  ],
  "close": [
-  "⟦t.stop⟧ wrap. Ask 2 or 3 people to share what their list looks like.",
+  "⟦t.stop⟧ wrap.⟦if not timed⟧ Say: finish your current step, then type stop and download your files.⟦end⟧ Ask 2 or 3 people to share what their list looks like.",
   "⟦if has_launch_day⟧⟦ld.Tonight⟧, on your own startup (never the Clausemate demo): download your files and check 5 leads. ⟦ld.Tomorrow⟧⟦if clock⟧ ⟦day2.start⟧⟦end⟧: connect your mailbox and press Launch⟦if not online⟧ in the room⟦end⟧.⟦else⟧Homework, on your own startup and your own campaign (never the Clausemate demo): check 5 leads, connect a mailbox, press Launch. Send me your campaign when it's live.⟦end⟧",
   "Reminder: business contacts only, keep the unsubscribe link on, check local rules before you launch."
  ],
@@ -101,7 +101,7 @@
  "d2-resume": [
   "⟦if has_launch_day⟧Same chat as ⟦ld.yesterday⟧ if you can. New chat: upload every file from ⟦ld.yesterday⟧, then type resume.⟦end⟧",
   "⟦if has_launch_day⟧No files? The assistant finds your campaign in lemlist and asks you to confirm it's yours.⟦end⟧",
-  "⟦if has_launch_day⟧Catch-up from ⟦ld.day1⟧ happens here: it finishes the build, then goes to the launch steps.⟦end⟧"
+  "⟦if has_launch_day⟧Not finished ⟦ld.yesterday⟧: resume finishes the build, then the launch steps. Missed ⟦ld.day1⟧ entirely: Set up (tab 1), then start here; they build today and launch at home by the date the assistant gives.⟦end⟧"
  ],
  "d2-ready": [
   "⟦if has_launch_day⟧Step 1 mailbox: connect your work email in lemlist yourself. Gmail or a brand-new domain lands in spam: the assistant tells you and you decide.⟦end⟧",
@@ -134,7 +134,7 @@
  "d2-desk": [
   "⟦if has_launch_day⟧Right after the click, about 25 minutes, one item per message. Short of time, cut from the end: the rest goes on the loop card.⟦end⟧",
   "⟦if has_launch_day⟧1 Replies reach you: lemlist's inbox and your own mailbox. 2 A daily slot: 10 minutes in your calendar until day 7. 3 Booking link: book a test slot with yourself. 4 Reply library: five answer templates (interested, objection, referral, not now, stop). 5 Where leads dropped: one line from ⟦ld.yesterdays⟧ files, one change for the NEXT campaign in v2-plan.md.⟦end⟧",
-  "⟦if has_launch_day⟧A real reply during the session comes first. A real opt-out: do-not-contact at once; the assistant offers lemlist's unsubscribe on go, stop 1 lead, and until then later steps can still send.⟦end⟧"
+  "⟦if has_launch_day⟧A real reply during the session comes first. A real opt-out: do-not-contact at once; the assistant offers lemlist's unsubscribe (go, unsubscribe <name>), and until then later steps can still send.⟦end⟧"
  ],
  "d2-loop": [
   "⟦if has_launch_day⟧Every day after launch: new chat, upload your files, type daily check. Order: opt-outs and bounces, interested replies, questions, not now, out of office, referrals.⟦end⟧",

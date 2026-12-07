@@ -17,7 +17,7 @@ sessions:
     minutes: 90
     agenda:
       - {offset: 0, label: "Recap. In your assistant: upload your files, type resume", short: Recap, flex: 5}
-      - {offset: 5, label: "Final checks and one practice reply: mailbox, clean list, three previews, a neighbour's PRACTICE reply (session-1 catch-up in parallel)", short: Final checks, flex: 30}
+      - {offset: 5, label: "Final checks and one practice reply: mailbox, clean list, three previews, a neighbour's PRACTICE reply", short: Final checks, flex: 30}
       - {offset: 35, label: "Your decision rule: what day 7 will change", short: Decision rule, flex: 5}
       - {offset: 40, label: "Launch: you press Launch in lemlist", short: Launch, flex: 5}
       - {offset: 45, label: "Reply desk: replies reach you, a daily slot, booking link, reply library, where leads dropped", short: Reply desk, flex: 30}
