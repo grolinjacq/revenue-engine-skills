@@ -119,7 +119,7 @@ Working on your company's real CRM? Your own CRM is always read-only here, and i
 
 ## For hosts: see which startup is at which stage
 
-Set `progress_checkin` in `event.md` to your check-in form URL (`none` turns it off). At each workshop gate (setup done, ICP and persona, list scored, leads found, sequence ready, campaign paused, and on a launch day ready and launched) the assistant adds one optional line with a link; the attendee taps it and presses Send. It shares only the startup name, website, the step and a count (companies or leads), never people's names, emails or prospect data, and the assistant never calls the link itself. A `Needs a hand` check-in appears when someone is stuck. Your host dashboard reads the form's submissions. Rules: `.claude/skills/gtm-start/references/progress-checkin.md`.
+Set `progress_checkin` in `event.md` to your check-in form's `https://tally.so/r/...` link (`none`, a missing line or any other address turns it off). At five gates of the first campaign (setup done, ICP and persona, lead list ready, campaign paused, and launched, in the room or later at home) and whenever someone is stuck ("Needs a hand"), the assistant adds one optional line with a link; the attendee taps it and presses Send. It shares only the startup name, website, the step and a lead count, never people's names, emails or prospect data, and the assistant never calls the link itself. Check-ins are self-reported. Your host dashboard reads the form's submissions. Rules: `.claude/skills/gtm-start/references/progress-checkin.md`.
 
 ## What's inside
 

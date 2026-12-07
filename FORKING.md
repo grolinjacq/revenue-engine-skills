@@ -24,7 +24,7 @@ The pack has two layers:
 | `lemlist_trial`, `lemlist_trial_code` | trial rules or a partner code |
 | `language` | the language the assistant talks to attendees in |
 | `goal` | what counts as done today (the skill still runs every campaign step it has time for) |
-| `progress_checkin` | `none`, or the host's check-in form URL: at each workshop gate (setup, ICP, list, leads, sequence, paused, and launch steps) attendees get an optional one-tap link that tells the host where their startup is; the host's dashboard reads the form. One form serves every cohort (the cohort is sent from `fork`). See `.claude/skills/gtm-start/references/progress-checkin.md` |
+| `progress_checkin` | `none` (or no line), or the host's check-in form link `https://tally.so/r/<id>` (only that host is accepted): at five gates (setup, ICP, lead list, paused, launched) and when someone is stuck, attendees get an optional one-tap link that tells the host where their startup is; the host's dashboard reads the form. One form serves every cohort (the cohort is sent from `fork`). See `.claude/skills/gtm-start/references/progress-checkin.md` |
 
 Decks, briefs and use-case pages are tailored per workshop and live outside this repo.
 

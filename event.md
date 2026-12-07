@@ -31,6 +31,6 @@ hubspot_mcp_client_id: none
 claude_access: any Claude plan, Free included (upload the gtm-start skill ZIP in claude.ai), or Claude Code (paid plan) or Codex (included in ChatGPT plans) on this repo
 list_size: search about 20 companies, enrich and score all of them, keep up to 10 that score 5 (then 4s if needed, never lower; fewer is fine) x 2 people (about 20 people); if under 15 leads have an email, search and score 10 more companies, keeping at most 5 strong matches (at most twice)
 in_session_never: connect a mailbox (homework), start or launch a campaign, send anything, buy domains, mailboxes or credits
-progress_checkin: none   # optional: the host's check-in form URL (a public form link, never a code); each gate then offers the attendee a one-tap "tell your host where you are" link (gtm-start references/progress-checkin.md); none = off
+progress_checkin: none   # optional: the host's check-in form link, https://tally.so/r/<id> only (a public form link, never a code); attendees then get a one-tap "tell your host where you are" line at five workshop gates (gtm-start references/progress-checkin.md); none = off
 help: Geoffrey (Plug and Play, host of the sprint) in the online session chat
 pack_version: 2026-11-30
