@@ -1,4 +1,4 @@
-Subject: ⟦event.title⟧ (⟦when.guide⟧)
+Subject: ⟦event.title⟧⟦if show.when⟧ (⟦when.guide⟧)⟦end⟧
 
 Hi⟦if contact.first⟧ ⟦contact.first⟧⟦end⟧,
 

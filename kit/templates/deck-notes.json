@@ -35,7 +35,7 @@
  ],
  "demo": [
   "~20 s. Same 5 prompts you'll use. This is a scripted simulation inside the slides: nothing is live, no risk of a stall. If I press B, it carries on with A and says so.",
-  "Clausemate is made up. The companies and people are real: I ran this in Clay and lemlist ⟦run.when_paren⟧, and the buttons open the real table and campaign."
+  "Clausemate is made up. The companies and people are real: I ran this in Clay and lemlist⟦if show.when⟧ ⟦run.when_paren⟧⟦end⟧, and the buttons open the real table and campaign."
  ],
  "clausemate": [
   "~40 s. Clausemate: AI contract review. A contract waits 6 days in the legal queue; Clausemate does the first review in 10 minutes, and their lawyer approves.",
@@ -56,7 +56,7 @@
  ],
  "companies-chat": [
   "Point at the question: Claude checks with you before it narrows the list. The credit question comes at the next step.",
-  "~1:30. This is a replay of a real run I did ⟦run.when_paren⟧: real Clay search, real companies. ⟦d.found⟧ on the first page, ⟦d.companies⟧ pass both checks.",
+  "~1:30. This is a replay of a real run I did⟦if show.when⟧ ⟦run.when_paren⟧⟦end⟧: real Clay search, real companies. ⟦d.found⟧ on the first page, ⟦d.companies⟧ pass both checks.",
   "Scores are fit for the made-up Clausemate, not a judgement of these companies. Click Open in Clay to show the real table, then come back to this tab.",
   "⟦if run.bands⟧Clay sizes companies in bands, so a 51-200 or 1,001-5,000 band can overlap the 150 to 2,000 range. The 'what they do' line is our one-line summary; Clay files most of them as IT Services.⟦end⟧"
  ],
@@ -86,7 +86,7 @@
  ],
  "close": [
   "⟦t.stop⟧ wrap. Ask 2 or 3 people to share what their list looks like.",
-  "⟦if has_launch_day⟧Tonight, on your own startup (never the Clausemate demo): download your files and check 5 leads. Tomorrow⟦if timed⟧ ⟦day2.start⟧⟦end⟧: connect your mailbox and press Launch in the room.⟦else⟧Homework, on your own startup and your own campaign (never the Clausemate demo): check 5 leads, connect a mailbox, press Launch. Send me your campaign when it's live.⟦end⟧",
+  "⟦if has_launch_day⟧Tonight, on your own startup (never the Clausemate demo): download your files and check 5 leads. Tomorrow⟦if clock⟧ ⟦day2.start⟧⟦end⟧: connect your mailbox and press Launch in the room.⟦else⟧Homework, on your own startup and your own campaign (never the Clausemate demo): check 5 leads, connect a mailbox, press Launch. Send me your campaign when it's live.⟦end⟧",
   "Reminder: business contacts only, keep the unsubscribe link on, check local rules before you launch."
  ]
 }

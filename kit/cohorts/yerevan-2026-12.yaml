@@ -3,7 +3,7 @@
 # Times, venue and WiFi are left out on purpose (Geoffrey, 7 Dec 2026: attendees already know them; keep it agnostic).
 slug: yerevan-2026-12
 city: Yerevan
-home_market: armenia
+# home_market: armenia   # optional: adds local languages and ideas; left out to keep the copy agnostic (Geoffrey, 7 Dec 2026)
 online: false
 prework: false
 timezone: Asia/Yerevan

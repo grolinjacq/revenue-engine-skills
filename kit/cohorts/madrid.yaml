@@ -4,7 +4,7 @@
 # Demo: the fictional seller Clausemate replays the real GCC Clay + lemlist run (Geoffrey, 7 Dec 2026).
 slug: madrid
 city: Madrid
-home_market: spain              # kit/markets/<id>.yaml: language hint, expansion ideas, region note for attendees
+# home_market: spain   # optional: adds local languages and ideas to the guide; agnostic without it
 online: false
 prework: false                  # nothing sent before; set-up happens in the room
 timezone: Europe/Madrid

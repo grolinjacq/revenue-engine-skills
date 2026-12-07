@@ -193,7 +193,7 @@
   ],
   "result": {
    "headline": "⟦d.companies⟧ real B2B tech companies ⟦m.in_region⟧, scored for fit with Clausemate. Top ⟦d.shown_companies⟧ shown.",
-   "tag": "⟦if run.fictional⟧· FICTIONAL sample data⟦else⟧· real Clay data, ⟦run.date_short⟧⟦end⟧",
+   "tag": "⟦if run.fictional⟧· FICTIONAL sample data⟦else⟧· real Clay data⟦if show.when⟧, ⟦run.date_short⟧⟦end⟧⟦end⟧",
    "link": {
     "label": "Open in Clay",
     "url": "⟦run.clay_companies_url⟧"
@@ -246,7 +246,7 @@
   ],
   "result": {
    "headline": "⟦d.people⟧ ⟦if run.fictional⟧sample⟦else⟧real⟦end⟧ finance leaders, ⟦d.coverage⟧, ready on LinkedIn. Top ⟦d.shown_people⟧ shown.",
-   "tag": "⟦if run.fictional⟧· FICTIONAL sample data⟦else⟧· real Clay data, ⟦run.date_short⟧⟦end⟧",
+   "tag": "⟦if run.fictional⟧· FICTIONAL sample data⟦else⟧· real Clay data⟦if show.when⟧, ⟦run.date_short⟧⟦end⟧⟦end⟧",
    "link": {
     "label": "Open in Clay",
     "url": "⟦run.clay_people_url⟧"
@@ -340,7 +340,7 @@
   ],
   "result": {
    "headline": "4 messages on email + LinkedIn, saved as a draft in lemlist.",
-   "tag": "· real lemlist campaign, ⟦run.date_short⟧",
+   "tag": "· real lemlist campaign⟦if show.when⟧, ⟦run.date_short⟧⟦end⟧",
    "link": {
     "label": "Open in lemlist",
     "url": "⟦run.lemlist_url⟧"

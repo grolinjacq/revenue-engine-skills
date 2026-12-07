@@ -237,7 +237,8 @@ def build_context(cfg, secrets, market, home, data, run, missing):
     c["p"] = PHRASES[online]
     tz = cfg["timezone"]
     days = []
-    timed = all(x.get("timed") for x in cfg["sessions"])
+    timed = all(x.get("timed") for x in cfg["sessions"])   # real times known (event.md gets them)
+    clock = timed and bool(cfg.get("show", {}).get("when"))   # times shown in published copy
     for i, s in enumerate(cfg["sessions"]):
         d = parse_date(s["date"], missing)
         items = []
@@ -249,20 +250,27 @@ def build_context(cfg, secrets, market, home, data, run, missing):
             })
         mins = s["minutes"]
         start, end = (s["start"], s["end"]) if timed else ("<HH:MM>", "<HH:MM>")
+        if not clock:
+            for x in items:
+                x["at"] = f"min {x['off']}"
+        when_t = day_short(d) + " · " if cfg.get("show", {}).get("when") else ""
         days.append({
             "n": i + 1, "date": "<date...>" if d in DRAFT_DATES else d.isoformat(), "date_obj": d, "start": start, "end": end,
             "kind": s.get("kind", "build"), "launch": s.get("kind") == "launch", "items": items, "minutes": mins,
             "aria": ", ".join(f"{x['at']} {x['aria']}" for x in items),
-            "title": f"Day {i + 1} · {day_short(d)}, {s['start']} to {s['end']}" if timed else f"Day {i + 1} · {day_short(d)} · {mins} min",
+            "title": f"Day {i + 1} · {day_short(d)}, {s['start']} to {s['end']}" if clock else f"Day {i + 1} · {when_t}{mins} min",
             "notes_html": s.get("notes_html", ""),
         })
     c["timed"] = timed
+    c["clock"] = clock
     c["days"] = days
     c["multi_day"] = len(days) > 1
     c["day1"] = days[0]
     c["later_days"] = days[1:]
     c["day2"] = days[1] if len(days) > 1 else {}
     c["guide"].setdefault("dnc_langs", home.get("dnc_langs") or "English, Spanish, French, German, Arabic")
+    c["guide"].setdefault("example_country", "your target country")
+    c["guide"].setdefault("mixed_lang_example", "a country with two business languages: titles in both")
     c["has_launch_day"] = any(x["launch"] for x in days)
     keyed = {x["key"]: x for x in days[0]["items"]}
     mins = days[0]["minutes"]
@@ -273,36 +281,36 @@ def build_context(cfg, secrets, market, home, data, run, missing):
         if not c[part].get("hands_on_minutes"):
             c[part]["hands_on_minutes"] = span(a_, b_) or c[part].get("hands_on_default", 30)
     def mark(key, fallback):
-        if timed:
+        if clock:
             return keyed[key]["at"] if key in keyed else fallback
         return f"minute {keyed[key]['off']}" if key in keyed else fallback
     c["t"] = {
-        "start": days[0]["start"] if timed else "the start", "end": days[0]["end"] if timed else "the end",
-        "setup": mark("setup", days[0]["start"] if timed else "the start"),
-        "start_here": mark("start_here", days[0]["start"] if timed else "the start"),
-        "stop": mark("stop", days[0]["end"] if timed else "the end"),
+        "start": days[0]["start"] if clock else "the start", "end": days[0]["end"] if clock else "the end",
+        "setup": mark("setup", days[0]["start"] if clock else "the start"),
+        "start_here": mark("start_here", days[0]["start"] if clock else "the start"),
+        "stop": mark("stop", days[0]["end"] if clock else "the end"),
         "length_words": "one-hour" if mins == 60 else f"{mins}-minute",
     }
     d0 = days[0]["date_obj"]
     utc = utc_label(tz, d0, days[0]["start"] if timed else "12:00")
     hint = ""
-    if online and timed and cfg.get("timezone_compare"):
+    if online and clock and cfg.get("timezone_compare"):
         base = dt.datetime.combine(d0, hm(c["t"]["start_here"]).time()).replace(tzinfo=ZoneInfo(tz))
         parts = [f"{base.astimezone(ZoneInfo(z)):%H:%M} in {city_of(z)}" for z in cfg["timezone_compare"]]
         hint = f"{c['t']['start_here']} {cfg['timezone_label']} is " + ", ".join(parts)
     c["tz"] = {"label": cfg["timezone_label"], "utc": utc, "hint": hint,
-               "suffix": (" " + cfg["timezone_label"]) if (online and timed) else ""}
+               "suffix": (" " + cfg["timezone_label"]) if (online and clock) else ""}
     def when_day(x):
-        return f"{day_short(x['date_obj'])}, {x['start']} to {x['end']}" if timed else f"{day_short(x['date_obj'])}, {x['minutes']} min"
+        return f"{day_short(x['date_obj'])}, {x['start']} to {x['end']}" if clock else f"{day_short(x['date_obj'])}, {x['minutes']} min"
     guide_when = " and ".join(when_day(x) for x in days)
     if len(days) == 1:
         deck_when = day_short(d0) + ("" if d0 in DRAFT_DATES else f" {d0.year}")
     else:
         deck_when = " and ".join(day_short(x["date_obj"]) for x in days) + ("" if d0 in DRAFT_DATES else f" {d0.year}")
-    if online and timed:
+    if online and clock:
         guide_when += f" {cfg['timezone_label']} ({utc})"
     c["when"] = {"guide": guide_when, "deck": deck_when}
-    c["venue"] = {"guide": cfg.get("venue") or "", "deck": cfg.get("venue_deck") or ("Online" if online else cfg["city"])}
+    c["venue"] = {"guide": cfg.get("venue") or "", "deck": cfg.get("venue_deck") or ("Online" if online else cfg.get("city") or "In person")}
     c["secret"] = secrets
     c["m"] = dict(market)
     if cfg.get("demo", {}).get("deck_note"):
@@ -439,7 +447,7 @@ def apply_format(cfg):
 def check_cohort(cfg):
     """Stop early, with a message a host can act on, on a cohort file that can't build."""
     errs = []
-    for k in ("slug", "city", "home_market", "timezone", "timezone_label", "sessions"):
+    for k in ("slug", "timezone", "timezone_label", "sessions"):
         if k not in cfg:
             errs.append(f"missing key '{k}' (see kit/cohorts/madrid.yaml)")
     if errs:
@@ -540,7 +548,10 @@ def main():
     errs = apply_format(cfg) or check_cohort(cfg)
     if errs:
         sys.exit("cohort file problems:\n- " + "\n- ".join(errs))
-    cfg["event"].setdefault("eyebrow", f"{cfg['event']['series']} · {cfg['event']['partner_line']} · {cfg['city']}")
+    # agnostic by default (Geoffrey, 7 Dec 2026): no city, date or time in published copy unless show.where / show.when
+    show = cfg.setdefault("show", {})
+    show.setdefault("when", False); show.setdefault("where", False)
+    cfg["event"].setdefault("eyebrow", f"{cfg['event']['series']} · {cfg['event']['partner_line']}" + (f" · {cfg['city']}" if show["where"] and cfg.get("city") else ""))
     cfg["guide"].setdefault("storage_key", f"{cfg['slug']}-checks")
     cfg["deck"].setdefault("title", "GTM Sprint Deck")   # one permanent deck artifact: the title doesn't change per city
     cfg.setdefault("contact", {"audience": "the founders"})   # contact.first is optional: "Hi," without it
@@ -591,7 +602,7 @@ def main():
             sys.exit(f"{what} '{mid}': no kit/markets/{mid}.yaml (copy one of the market packs there)")
         return load_yaml(mp)
     market = market_pack(demo["market"], "demo.market")
-    home = market_pack(cfg["home_market"], "home_market")
+    home = market_pack(cfg["home_market"], "home_market") if cfg.get("home_market") else {}
     ds_path = a.dataset or P("datasets", demo.get("dataset"))
     if not ds_path or not os.path.isdir(ds_path):
         if not a.draft:
