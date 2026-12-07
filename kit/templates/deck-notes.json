@@ -22,15 +22,15 @@
  "goal": [
   "~45 s. ⟦deck.goal_note⟧ a prospect list and a concrete plan for your first outreach.",
   "Why 20: small enough to check by hand, big enough to learn from the replies.",
-  "The lemlist campaign is the stretch goal: great if you get there, fine if you finish it tonight."
+  "The lemlist campaign is the stretch goal: great if you get there, fine if you finish it ⟦ld.tonight⟧."
  ],
  "agenda": [
-  "⟦if multi_day⟧⟦if has_launch_day⟧Day 1 builds the paused campaign. Day 2: connect the work mailbox, check, and press Launch⟦if not online⟧ in the room⟦end⟧. Nobody launches on day 1.⟦else⟧Walk through the days: what each one adds. Nobody launches in the room.⟦end⟧⟦end⟧"
+  "⟦if multi_day⟧⟦if has_launch_day⟧⟦ld.Day1⟧ builds the paused campaign. ⟦ld.Day2⟧: connect the work mailbox, check, and press Launch⟦if not online⟧ in the room⟦end⟧. Nobody launches ⟦ld.on_day1⟧.⟦else⟧Walk through the days: what each one adds. Nobody launches in the room.⟦end⟧⟦end⟧"
  ],
  "control": [
   "~45 s. Claude stops and asks before it spends Clay credits.",
   "The campaign is saved as a draft. If a box asks to launch, start, send or connect a mailbox: deny. Never click 'Always allow'.",
-  "Before launch you check 5 leads by hand. Launch is your click, inside lemlist, ⟦if has_launch_day⟧on day 2⟦if not online⟧, in the room⟦end⟧⟦else⟧later⟦end⟧.",
+  "Before launch you check 5 leads by hand. Launch is your click, inside lemlist, ⟦if has_launch_day⟧⟦ld.on_day2⟧⟦if not online⟧, in the room⟦end⟧⟦else⟧later⟦end⟧.",
   "Business contacts only, lemlist's unsubscribe link stays on, and check the rules where your prospects are before you launch."
  ],
  "demo": [
@@ -101,30 +101,30 @@
  "d2-resume": [
   "⟦if has_launch_day⟧Same chat as ⟦ld.yesterday⟧ if you can. New chat: upload every file from ⟦ld.yesterday⟧, then type resume.⟦end⟧",
   "⟦if has_launch_day⟧No files? The assistant finds your campaign in lemlist and asks you to confirm it's yours.⟦end⟧",
-  "⟦if has_launch_day⟧Day-1 catch-up happens here: it finishes the build, then goes to the launch steps.⟦end⟧"
+  "⟦if has_launch_day⟧Catch-up from ⟦ld.day1⟧ happens here: it finishes the build, then goes to the launch steps.⟦end⟧"
  ],
  "d2-ready": [
   "⟦if has_launch_day⟧Step 1 mailbox: connect your work email in lemlist yourself. Gmail or a brand-new domain lands in spam: the assistant tells you and you decide.⟦end⟧",
   "⟦if has_launch_day⟧Step 2 clean list: wrong leads, opt-outs, bounces removed, by name, on your go.⟦end⟧",
   "⟦if has_launch_day⟧Step 3 preview: three real emails. Step 4: lemlist's readiness check must pass.⟦end⟧",
   "⟦if has_launch_day⟧Admin approval stuck after about 8 minutes? ⟦p.Ask⟧. Worst case you launch at home.⟦end⟧",
-  "⟦if has_launch_day⟧The readiness step also gives your lemlist trial end date.⟦end⟧"
+  "⟦if has_launch_day⟧On the lemlist trial, the readiness step also gives the trial end date.⟦end⟧"
  ],
  "d2-practice": [
-  "⟦if has_launch_day⟧Right after the three previews. Your neighbour reads your first email on your screen and types one reply in their own words, starting with PRACTICE: an interested question or an objection.⟦end⟧",
-  "⟦if has_launch_day⟧No neighbour: use the sample on screen. It names no lead. Or type the reply you fear most.⟦end⟧",
-  "⟦if has_launch_day⟧Claude drafts the answer with your booking link and shows the booked-call step. The answer is saved as a template in reply-library.md. Practice text is never a real lead's words.⟦end⟧"
+  "⟦if has_launch_day⟧Right after the three previews. Your neighbour reads your first email on your screen and types one reply in your chat, in their own words, starting with PRACTICE: an interested question or an objection.⟦end⟧",
+  "⟦if has_launch_day⟧No neighbour: type the sample on screen, word for word. Or type the reply you fear most.⟦end⟧",
+  "⟦if has_launch_day⟧Claude drafts the answer with your booking link and shows the booked-call step. Practice stays in the chat: never a real lead's words, never logged against a lead; the answer is saved as a template in reply-library.md.⟦end⟧"
  ],
  "d2-rule": [
-  "⟦if has_launch_day⟧One question: at day 7, what result makes you change something? A under 2 replies: change the list, not the copy. B replies but no calls: change the ask. C your own rule.⟦end⟧",
+  "⟦if has_launch_day⟧One question: at day 7 after launch, what result makes you change something? A under 2 replies: change the list, not the copy. B replies but no calls: change the ask. C your own rule.⟦end⟧",
   "⟦if has_launch_day⟧About 20 leads never settle an A/B test, so day 7 reads your numbers against this rule, and calls small numbers small.⟦end⟧",
-  "⟦if has_launch_day⟧⟦if ab_test⟧Room test: first names A to M keep version A; N to Z switch that one step to B on the paused campaign after typing go, use B. Never lemlist's A/B setting on a campaign with leads. (https://help.lemlist.com/en/articles/4494106-how-to-a-b-test-a-sequence-step)⟦end⟧⟦end⟧"
+  "⟦if has_launch_day⟧⟦if ab_test⟧Room test: split the room yourself, for example left half group A, right half group B, or by table. The assistant asks which group you gave them. Group A changes nothing; group B switches that one step to B on the paused campaign after typing go, use B. Never lemlist's own A/B setting on a campaign with leads. Results are a direction, not a winner.⟦end⟧⟦end⟧"
  ],
  "d2-launch": [
   "⟦if has_launch_day⟧This is the one thing Claude will never do for you. If it asks to approve a launch, press No.⟦end⟧",
   "⟦if has_launch_day⟧In lemlist: open the campaign, press Launch. Then type launched so the assistant records it and never pauses it.⟦end⟧",
   "⟦if has_launch_day⟧Not ready today? Fine: the assistant gives you a launch-by date.⟦end⟧",
-  "⟦if has_launch_day⟧Around minute 40, call 'launch time'. Anyone at launch step 4 or later: click now. Earlier: stop there, the assistant hands over the files and the launch plan for home.⟦end⟧"
+  "⟦if has_launch_day⟧Around minute 40, call 'launch time'. Anyone whose readiness check has passed: click now. Anyone earlier: stop there; the assistant hands over the files and a launch-by plan, then the practice reply and the reply desk if they stay.⟦end⟧"
  ],
  "d2-window": [
   "⟦if has_launch_day⟧That's why we launch at the start: the first hour falls inside this session.⟦end⟧",
@@ -132,15 +132,15 @@
   "⟦if has_launch_day⟧Source: Smartlead, reply timing across 850M emails: https://www.smartlead.ai/benchmarks/how-long-to-wait-for-cold-email-reply⟦end⟧"
  ],
  "d2-desk": [
-  "⟦if has_launch_day⟧Right after the click, one item per message, about 25 minutes. Short of time, cut from the end: the rest goes on the loop card.⟦end⟧",
-  "⟦if has_launch_day⟧1 Replies land in lemlist's inbox and in your own mailbox. 2 Book a test slot with yourself from your link. 3 Five answer templates (interested, objection, referral, not now, stop). 4 Where leads dropped: one line from ⟦ld.yesterdays⟧ files, one change for the NEXT campaign in v2-plan.md. 5 10 minutes a day in your calendar until day 7.⟦end⟧",
-  "⟦if has_launch_day⟧A real reply during the session comes first. A real opt-out: do-not-contact at once; the assistant offers the lemlist unsubscribe on go, stop 1 lead, and until then later steps can still send.⟦end⟧"
+  "⟦if has_launch_day⟧Right after the click, about 25 minutes, one item per message. Short of time, cut from the end: the rest goes on the loop card.⟦end⟧",
+  "⟦if has_launch_day⟧1 Replies reach you: lemlist's inbox and your own mailbox. 2 A daily slot: 10 minutes in your calendar until day 7. 3 Booking link: book a test slot with yourself. 4 Reply library: five answer templates (interested, objection, referral, not now, stop). 5 Where leads dropped: one line from ⟦ld.yesterdays⟧ files, one change for the NEXT campaign in v2-plan.md.⟦end⟧",
+  "⟦if has_launch_day⟧A real reply during the session comes first. A real opt-out: do-not-contact at once; the assistant offers lemlist's unsubscribe on go, stop 1 lead, and until then later steps can still send.⟦end⟧"
  ],
  "d2-loop": [
-  "⟦if has_launch_day⟧Every day: new chat, upload your files, type daily check. Order: opt-outs and bounces, interested replies, questions, not now, out of office, referrals.⟦end⟧",
+  "⟦if has_launch_day⟧Every day after launch: new chat, upload your files, type daily check. Order: opt-outs and bounces, interested replies, questions, not now, out of office, referrals.⟦end⟧",
   "⟦if has_launch_day⟧You send every answer yourself. The running campaign is never changed and gets no new leads.⟦end⟧",
-  "⟦if has_launch_day⟧Day 7: type day 7 review. It reads back your rule, proposes one change for a NEW campaign, and says plainly how small the numbers are.⟦end⟧",
-  "⟦if has_launch_day⟧⟦if progress_checkin⟧Your host sends a one-tap check-in on days 3, 5 and 7.⟦end⟧⟦end⟧"
+  "⟦if has_launch_day⟧7 days after launch: type day 7 review. It reads back your rule, proposes one change for a NEW campaign, and says plainly how small the numbers are.⟦end⟧",
+  "⟦if has_launch_day⟧⟦if checkins⟧Your host sends a one-tap check-in on days 3, 5 and 7 after launch.⟦end⟧⟦end⟧"
  ],
  "d2-close": [
   "⟦if has_launch_day⟧Count of launched campaigns, if you track it.⟦end⟧",
@@ -152,7 +152,7 @@
  ],
  "d2-t-ab": [
   "⟦if has_launch_day⟧Backup. About 1,000 sends per variant and 5-7 days for reply rate: Instantly, https://www.instantly.ai/blog/email-sequence-a-b-testing-a-guide-to-statistically-valid-experiments/⟦end⟧",
-  "⟦if has_launch_day⟧lemlist: set the A/B before launch, 50/50 split, judge on replies: https://help.lemlist.com/en/articles/4494106-how-to-a-b-test-a-sequence-step⟦end⟧"
+  "⟦if has_launch_day⟧lemlist's A/B: set before any leads are in, 50/50 split, judged on replies (https://help.lemlist.com/en/articles/4494106-how-to-a-b-test-a-sequence-step). Our campaigns already have leads, so the room test uses host-assigned groups instead.⟦end⟧"
  ],
  "d2-t-iterate": [
   "⟦if has_launch_day⟧Backup. List, then copy, then ask, then channel. Decision rule written before the results.⟦end⟧"

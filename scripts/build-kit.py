@@ -273,14 +273,16 @@ def build_context(cfg, secrets, market, home, data, run, missing):
     c["guide"].setdefault("mixed_lang_example", "a country with two business languages: titles in both")
     c["has_launch_day"] = any(x["launch"] for x in days)
     # long-one-day: the launch session is after a break on the same date
-    same = bool(cfg.get("same_day")) or (c["multi_day"] and days[0]["date_obj"] not in DRAFT_DATES and days[1]["date_obj"] == days[0]["date_obj"])
+    same = bool(cfg.get("same_day")) and c["multi_day"]   # set by a same_date format (long-one-day) or the cohort itself
     c["same_day"] = same
+    pc = str(cfg.get("progress_checkin") or "").strip()
+    c["checkins"] = bool(pc) and pc.lower() != "none"
     c["ld"] = ({"tonight": "in the break", "Tonight": "In the break", "tomorrow": "after the break", "Tomorrow": "After the break",
                 "yesterday": "before the break", "Yesterday": "Before the break", "last_night": "in the break",
-                "yesterdays": "the first session’s", "Day1": "Session 1", "Day2": "Session 2"} if same else
+                "yesterdays": "the first session’s", "Day1": "Session 1", "Day2": "Session 2", "day1": "session 1", "day2": "session 2", "on_day1": "in session 1", "on_day2": "in session 2"} if same else
                {"tonight": "tonight", "Tonight": "Tonight", "tomorrow": "tomorrow", "Tomorrow": "Tomorrow",
                 "yesterday": "yesterday", "Yesterday": "Yesterday", "last_night": "last night",
-                "yesterdays": "yesterday’s", "Day1": "Day 1", "Day2": "Day 2"})
+                "yesterdays": "yesterday’s", "Day1": "Day 1", "Day2": "Day 2", "day1": "day 1", "day2": "day 2", "on_day1": "on day 1", "on_day2": "on day 2"})
     if same:
         for x in days:
             x["title"] = "Session" + x["title"][3:]
@@ -441,7 +443,9 @@ def apply_format(cfg):
     fy = load_yaml(fp)
     days = fy.get("sessions") or []
     dates = cfg.get("dates") or []
-    if fy.get("same_date") and isinstance(dates, list) and len(dates) == 1:
+    if fy.get("same_date"):
+        if not isinstance(dates, list) or len(dates) != 1:
+            return [f"format {f} runs on one date: give dates as a list of 1 (dates: [yyyy-mm-dd])"]
         dates = dates * len(days)   # e.g. long-one-day: both sessions on the one date
         cfg["same_day"] = True
     starts = cfg.get("starts") or []
@@ -532,6 +536,12 @@ def check_cohort(cfg):
     dates = [x.get("date") for x in cfg["sessions"] or [] if isinstance(x.get("date"), dt.date)]
     if dates != sorted(dates):
         errs.append("sessions: dates must be in order")
+    elif len(dates) != len(set(dates)) and not cfg.get("same_day"):
+        errs.append("sessions: two sessions on the same date: use format: long-one-day, or set same_day: true in the cohort")
+    ss_ = cfg["sessions"] or []
+    for a_, b_ in zip(ss_, ss_[1:]):
+        if a_.get("date") == b_.get("date") and a_.get("end") and b_.get("start") and str(b_["start"]) < str(a_["end"]):
+            errs.append(f"sessions: on {a_.get('date')} the next session starts at {b_['start']}, before the previous one ends at {a_['end']}")
     return errs
 
 

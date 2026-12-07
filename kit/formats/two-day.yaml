@@ -18,6 +18,6 @@ sessions:
       - {offset: 5, label: "Final checks and one practice reply: mailbox, clean list, three previews, a neighbour's PRACTICE reply (day-1 catch-up in parallel)", short: Final checks, flex: 30}
       - {offset: 35, label: "Your decision rule: what day 7 will change", short: Decision rule, flex: 5}
       - {offset: 40, label: "Launch: you press Launch in lemlist", short: Launch, flex: 5}
-      - {offset: 45, label: "Reply desk: replies land, booking link, reply library, where leads dropped, daily slot", short: Reply desk, flex: 30}
+      - {offset: 45, label: "Reply desk: replies reach you, a daily slot, booking link, reply library, where leads dropped", short: Reply desk, flex: 30}
       - {offset: 75, label: "Your 7-day loop: daily check, then day 7 review", short: 7-day loop, flex: 15}
     notes_html: "<p><b>Day 2 launch checklist:</b> 1. Same chat, or a new chat with your files uploaded, then type <code>resume</code>. 2. Your work mailbox connected in lemlist. 3. Wrong leads and opt-outs removed. 4. Three emails previewed. 5. lemlist's readiness check passes. 6. <b>You</b> press Launch in lemlist and type <code>launched</code>. Claude never launches or sends for you. Not ready today? Claude gives you a launch-by date.</p>"
