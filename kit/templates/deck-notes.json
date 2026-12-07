@@ -104,7 +104,7 @@
   "⟦if has_launch_day⟧Not finished ⟦ld.yesterday⟧: resume finishes the build, then the launch steps. Missed ⟦ld.day1⟧ entirely: Set up (tab 1), then start here; they build to the paused campaign, launch today only if time is left, otherwise at home.⟦end⟧"
  ],
  "d2-ready": [
-  "⟦if has_launch_day⟧Step 1 mailbox: connect your work email in lemlist yourself, then make it this campaign's sender (go, add sender, or Settings > Senders in lemlist). Gmail or a brand-new domain lands in spam: the assistant tells you and you decide.⟦end⟧",
+  "⟦if has_launch_day⟧Step 1 mailbox: connect your work email in lemlist yourself, then make it this campaign's sender (go, add sender <mailbox> once they confirm it's theirs, or in lemlist the 'Select senders for your campaign' panel on an email step). Gmail or a brand-new domain lands in spam: the assistant tells you and you decide.⟦end⟧",
   "⟦if has_launch_day⟧Step 2 clean list: wrong leads, opt-outs, bounces removed, by name, on your go.⟦end⟧",
   "⟦if has_launch_day⟧Step 3 preview: three real emails, and lemlist's unsubscribe link in every email step (the founder adds it: + Add > Add unsubscribe link). Step 4: lemlist's readiness check must pass.⟦end⟧",
   "⟦if has_launch_day⟧Admin approval stuck after about 8 minutes? ⟦p.Ask⟧. Worst case you launch at home.⟦end⟧",
