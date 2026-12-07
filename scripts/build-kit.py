@@ -701,12 +701,19 @@ def main():
         # Day 2 replay (two-session formats only): a made-up week of replies for the same demo campaign.
         d2_path = os.path.join(KIT, "demo", demo.get("pack", "clausemate"), "rounds-day2.json")
         ctx["has_d2_replay"] = bool(ctx.get("has_launch_day")) and os.path.exists(d2_path)
+        if ctx.get("has_launch_day") and not ctx["has_d2_replay"]:
+            report.append("- deck.html: no Day 2 replay (this demo pack has no rounds-day2.json)")
         if ctx["has_d2_replay"]:
             d2 = json.load(open(d2_path, encoding="utf-8"))
-            want = str((d2.pop("expects", None) or {}).get("people", data["people"]))
-            if want != data["people"]:
-                msg = f"deck.html: the Day 2 replay is written for {want} leads but the demo dataset has {data['people']} (edit rounds-day2.json or the dataset)"
-                (report if a.draft else problems).append(("- " if a.draft else "") + msg)
+            want = (d2.pop("expects", None) or {}).get("people")
+            if want is None:
+                problems.append("deck.html: rounds-day2.json needs \"expects\": {\"people\": N}, the lead count its story is written for")
+            elif run.get("fictional"):
+                report.append(f"- deck.html: Day 2 replay included; it tells its own made-up story of {want} leads (the fictional sample has {data['people']})")
+            elif str(want) != str(data["people"]):
+                problems.append(f"deck.html: the Day 2 replay is written for {want} leads but the demo dataset has {data['people']}: rewrite the numbers in rounds-day2.json (its stats, paths and the deck notes) or use the matching dataset")
+            else:
+                report.append(f"- deck.html: Day 2 replay included ({want} leads)")
             rounds.update(d2)
         try:
             rounds = render_obj(fill_blocks(rounds, blocks), ctx, missing)
@@ -741,6 +748,9 @@ def main():
         for bad in [PROMO_PARAM, "get.lemlist.com/"] + secret_values:
             if bad in text:
                 sys.exit(f"{name} would contain a promo code, promo link or private link: stopped (nothing written)")
+    if "deck.html" in outputs:
+        _gl = cfg.get("links", {}).get("guide")
+        no_secrets("deck.html", outputs["deck.html"].replace(_gl, "") if _gl else outputs["deck.html"])
     if "event" in only:
         e = rend(open(os.path.join(KIT, "templates", "event.md"), encoding="utf-8").read())
         collect("event.md", e)

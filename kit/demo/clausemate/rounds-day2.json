@@ -9,7 +9,7 @@
    [
     "lemlist",
     "Checking it's your account and your campaign",
-    "⟦run.campaign_name⟧ · running",
+    "running (in this replay)",
     900,
     "get_campaign_details"
    ],
@@ -32,17 +32,23 @@
     "Reading each reply and sorting by what it needs",
     "stop · interested · objection · not now",
     1100
+   ],
+   [
+    "Claude",
+    "Adding the stop to dnc.csv, before anything else",
+    "1 row added",
+    800
    ]
   ],
   "intro": [
-   "4 new replies since yesterday. One asks to stop, so it comes first: that person is on your do-not-contact list now. Until lemlist is told, the next steps could still reach them."
+   "4 new replies since yesterday. One asks to stop, so it comes first: that person is on your do-not-contact list already. Until lemlist is told, the next steps could still reach them."
   ],
   "asks": [
    {
     "q": "Block them in lemlist too?",
-    "a": "Yes, block them now (go, unsubscribe)",
+    "a": "Yes, block them now (go, unsubscribe <name>)",
     "b": "I'll do it in lemlist myself",
-    "ifB": "Fine: do it in lemlist today, before the next step goes out. (This is a replay, so it carries on with answer A.)"
+    "ifB": "Fine: in a real chat nothing is written to lemlist here, and you do it there today. (The replay shows answer A from here.)"
    }
   ],
   "steps2": [
@@ -55,8 +61,8 @@
    ],
    [
     "Claude",
-    "Updating dnc.csv and daily-log.md",
-    "2 files updated",
+    "Updating daily-log.md",
+    "today's row",
     800
    ]
   ],
@@ -68,7 +74,7 @@
   ],
   "result": {
    "headline": "4 replies, sorted by what each one needs.",
-   "tag": "· made-up replies, no real person wrote these",
+   "tag": "· made-up week: no real person wrote these, and a real week brings fewer",
    "stats": [
     [
      "9",
@@ -120,12 +126,12 @@
   }
  },
  "answer": {
-  "hello": "The stop is handled. Three replies wait for an answer.",
-  "prompt": "Draft my answers, the interested one first.",
+  "hello": "Same chat, same daily check. The stop is handled: three replies wait for an answer.",
+  "prompt": "Go on, the interested one first.",
   "steps": [
    [
     "Claude",
-    "Reading the interested reply against your proof",
+    "Reading the interested reply against your own proof",
     "one question: how the 40% is measured",
     1000
    ],
@@ -137,7 +143,7 @@
    ],
    [
     "Claude",
-    "Writing 3 drafts, each under 80 words",
+    "Writing 3 drafts, each under 80 words, only from your files",
     "interested · objection · not now",
     1200
    ]
@@ -147,57 +153,63 @@
   ],
   "asks": [
    {
-    "q": "After your thanks, what happens to the “not now” lead's sequence?",
-    "a": "End it for this lead (go, end)",
+    "q": "After your thanks, what happens to the “not now” lead's sequence? Ending it cannot be undone.",
+    "a": "End it for this lead (go, end <name>)",
     "b": "Let it run",
-    "ifB": "OK, it keeps running: they get the next steps. (This is a replay, so it carries on with answer A.)"
+    "ifB": "OK: in a real chat it keeps running and they get the next steps. (The replay shows answer A from here.)"
    }
   ],
   "steps2": [
    [
     "lemlist",
+    "Showing what ending this lead will do, then your confirm",
+    "1 lead · this campaign only",
+    900
+   ],
+   [
+    "lemlist",
     "Ending the sequence for that one lead",
-    "ended · this campaign only",
+    "ended · no blocklist",
     1000,
     "end_campaign_lead"
    ],
    [
     "Claude",
-    "Saving the answers as templates in reply-library.md",
-    "no prospect text kept",
-    800
+    "Updating daily-log.md",
+    "today's row",
+    700
    ]
   ],
   "after": [
    [
-    "Drafts only. You send each one yourself, from lemlist's inbox or your own mailbox.",
+    "Drafts only. You send each one yourself: lemlist's inbox, your mailbox or LinkedIn. Then download the updated files, dnc.csv and daily-log.md: a new chat keeps nothing.",
     ""
    ]
   ],
   "result": {
    "headline": "Three drafts. You send them yourself.",
-   "tag": "· made-up replies, no real person wrote these",
+   "tag": "· made-up week: no real person wrote these, and a real week brings fewer",
    "cards": [
     {
      "kind": "Interested",
      "cls": "hot",
      "quote": "40% sounds high. How do you measure it? Happy to look.",
-     "draft": "Fair question. We compare what customers paid outside counsel for NDAs and order forms, two quarters before and two after.\n\nQuickest way to judge it: one of your own NDAs, 15 minutes.\n[your booking link]"
+     "draft": "Fair question. It is law-firm spend, compared over two quarters.\n\nQuickest way to judge it: one of your own NDAs, 15 minutes.\n[booking link from your files]"
     },
     {
      "kind": "Objection",
      "cls": "ask",
      "quote": "We already have outside counsel on a retainer.",
-     "draft": "Makes sense, most of our customers kept theirs. Clausemate takes the routine NDAs, so those hours go to the contracts that need a lawyer.\n\nHappy to show it on one of your own NDAs:\n[your booking link]"
+     "draft": "Makes sense, keep them. Clausemate takes the routine NDAs, so their hours go to the contracts that need a lawyer.\n\nHappy to show it on one of your own NDAs:\n[booking link from your files]"
     },
     {
      "kind": "Not now",
      "cls": "later",
      "quote": "Budget is closed until next quarter.",
-     "draft": "Thanks for telling me, that helps. I won't follow up this quarter."
+     "draft": "Thanks for telling me, that helps."
     }
    ],
-   "foot": "The stop gets no draft: a no gets no answer."
+   "foot": "The stop gets no draft: a no gets no answer. Check every fact before you send."
   }
  },
  "review": {
@@ -242,13 +254,13 @@
   ],
   "after": [
    [
-    "9 people is a small number: read this as a direction, not proof.",
+    "9 people is a small number: read this as a direction, not proof. Keep the daily check going while emails still go out.",
     ""
    ]
   ],
   "result": {
-   "headline": "4 replies, no call yet. Most of the silence is too early to read.",
-   "tag": "· made-up replies, no real person wrote these",
+   "headline": "4 replies. Most of the silence is too early to read.",
+   "tag": "· made-up week: no real person wrote these, and a real week brings fewer",
    "stats": [
     [
      "9",
@@ -282,7 +294,7 @@
      "got": "LinkedIn first, then the proof email",
      "replied": 3,
      "silent": 1,
-     "read": "This is where the conversations are."
+     "read": "The conversations are here. They were warmer to begin with."
     },
     {
      "t": "Did not accept · email path",
@@ -296,19 +308,19 @@
    "reads": [
     {
      "k": "Your rule",
-     "t": "Under 2 replies: change who I target. You have 4, so keep the target."
+     "t": "Under 2 replies: change who I target. 4 replies, 3 of them conversations: the target stays."
     },
     {
-     "k": "What worked",
-     "t": "2 of your 3 conversations answered the proof email, the one with the number."
+     "k": "What the replies say",
+     "t": "The number drew a doubt: “How do you measure it?”"
     },
     {
      "k": "One change, next campaign",
-     "t": "Open with the number. New people, same target.",
+     "t": "Say how the number is measured. New people, same target.",
      "pick": true
     }
    ],
-   "foot": "Nothing changes in the running campaign. The change is saved in v2-plan.md."
+   "foot": "The running sequence stays as it is. Read the email path again on day 16."
   }
  }
 }
