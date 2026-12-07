@@ -1,6 +1,6 @@
 # Live outreach tracker (host side)
 
-Real-time view of every lead stage, for every startup and campaign in a cohort, plus a day+7 review with a winner. Teams connect after they launch with the `outreach-tracking` skill ("track my campaign"), which registers one lemlist webhook pointing here. Off by default: nothing happens unless `event.md` sets `tracking_hook_url`.
+Real-time view of every lead stage, for every startup and campaign in a cohort, plus a day+7 review with a winner. Teams connect with the `outreach-tracking` skill, offered right after their paused campaign is created (or "track my campaign" later), which registers one lemlist webhook for that campaign pointing here. Off by default: nothing happens unless `event.md` sets `tracking_hook_url`.
 
 ```
 team's lemlist ──webhook──> lemlist-hook (Supabase edge function) ──> Postgres (counts, companies, stages)
@@ -28,9 +28,9 @@ The review counts each startup's first 7 days from its own first send (`review_d
 
 Everything is set up once: one Supabase project, one webhook receiver, one dashboard artifact (keep its link). A new location is a new cohort, never a new tracker:
 1. One cohort row (step 3 below) with that workshop's `fork`, dates and a new tracking code.
-2. `tracking_hook_url` in the cohort's event.md (the kit writes it from the cohort yaml) and the code on its access card (kept in the kit's private secrets).
+2. `tracking_hook_url` in the cohort's event.md (the workshop kit, `scripts/build-kit.py`, writes it from the cohort file) and the code on its access card (kept in the kit's private secrets).
 3. A day before the workshop, open the dashboard so a free-tier project that paused is awake.
-The dashboard's cohort picker switches between workshops; cohorts never mix, and each is deleted on its own `purge_at`. Founders connect automatically when their paused campaign is created (gtm-start campaign step 7).
+The dashboard's cohort picker switches between workshops; cohorts never mix, and each is deleted on its own `purge_at`. Founders are offered the tracker right after their paused campaign is created (gtm-start campaign step 7, its own `go, track`), so launch day needs no extra step. Cohort names (`fork`) use lowercase letters, digits and dashes only.
 
 ## Set up (steps 1, 2 and 5 once; steps 3 and 4 per cohort)
 

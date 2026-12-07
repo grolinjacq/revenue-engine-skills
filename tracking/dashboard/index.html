@@ -298,7 +298,7 @@ function renderLive(teams, now) {
     ]));
   });
   const head = el("tr", {}, ["#","Startup","Funnel","Leads","Contacted","Replied","Interested","Last event"].map((h, i) => el("th", {text:h, cls: i > 2 ? "n" : ""})));
-  $("ranking").replaceChildren(el("thead", {}, [head]), teams.length ? tb : el("tbody", {}, [el("tr", {}, [el("td", {cls:"empty", text:"No startup has connected yet. Teams connect with “track my campaign” after they launch."})])]));
+  $("ranking").replaceChildren(el("thead", {}, [head]), teams.length ? tb : el("tbody", {}, [el("tr", {}, [el("td", {cls:"empty", text:"No startup has connected yet. Teams connect when their paused campaign is created, or later with “track my campaign”."})])]));
   $("ranking").querySelector(".empty")?.setAttribute("colspan", "8");
   $("legend").replaceChildren(...BAR_STAGES.map(([, l, c]) => el("span", {}, [el("i", {style:"background:" + c}), document.createTextNode(l)])));
   const feed = (snap.feed || []).map(e => el("li", {}, [el("time", {text:hhmm(e.at)}), el("strong", {text:e.team}), el("span", {text:labelEvent(e)})]));

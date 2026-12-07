@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fill the tracker page for one cohort before publishing it as an artifact.
 
-  python3 tracking/dashboard/build.py --project <supabase ref> --fork <event.md fork> \
+  python3 tracking/dashboard/build.py --project <supabase ref> [--fork <cohort shown first>] \
       [--logos <plugify-it assets/logo/logo_data_uris.json>] [--out out/tracker.html]
 
 With no --project the page shows demo data. The project ref is not a secret (reads still need the

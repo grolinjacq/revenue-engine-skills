@@ -33,9 +33,11 @@ Only a go typed after this message, in this step, counts. Anything else: skip, a
 
 ## At campaign creation (from gtm-start campaign step 7)
 
-When `tracking_hook_url` is a URL, the tracker is connected together with the paused campaign, so the founder has nothing to do on launch day and no event is missed. Nothing is sent before launch, so nothing is reported before then.
-- Before the create go: run "Before anything" steps 1 to 3 and 5 (campaign = the one about to be created, option A), and ask for the tracking code in the same message as the campaign preview. Add the agreement lines above to that preview (the address shows `m=<new campaign>`), and say the go also covers the tracker: "go, create paused, N leads" then creates the campaign and connects the tracker to it. A user who answers "go, create paused, N leads, no tracking" gets the campaign without it.
-- After the create call and the paused read-back: run "Connect" steps 2 to 4 with the new campaign's id. If it fails, say so in one line, keep the campaign as it is, and add "type `track my campaign` before you launch" to the homework.
+When `tracking_hook_url` is a URL, the tracker is offered in step 7 right after the paused campaign is created and read back, in the same message as the five checks, so the founder has nothing to do on launch day and no event is missed (nothing is sent before launch). It is its own go, never part of the create go:
+- Run "Before anything" steps 1, 2 and 5 for the new campaign (reuse `team` and `website` from the profile or About you; no new question). Step 5 can only find stale tracker hooks here, never an active one.
+- Add to the step-7 message, in at most 3 lines: who sees what (host only: event type and time, campaign name, prospect's company; never emails, names, phones, LinkedIn or message text), the address with the real campaign id and the code masked (`••••` until given), the ids of any stale tracker hooks it would remove, and: "Paste the tracking code from your access card and type `go, track`, or `skip tracking`."
+- Only `go, track` typed after that message, with the code given, runs "Connect" steps 1 to 4. No code, `skip tracking` or anything else: no webhook; set `tracking: pending` in `team-profile.md`, log it, and add one homework line: "Before you press Launch, type `track my campaign` so the host's tracker counts your results."
+- On a 403 or any other error: the same homework line and `tracking: pending`; never the "or skip" wording below.
 
 ## Connect
 
