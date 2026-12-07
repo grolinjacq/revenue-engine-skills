@@ -48,7 +48,7 @@ In a `where am I` answer, add the line for the latest gate reached, even if show
 
 - `cohort`: event settings `fork`, lowercase; empty when it is missing or `<...>`.
 - `team`: the `team` value in `team-profile.md` (the startup name). Turn a curly apostrophe `’` into `'`, then keep only letters (any alphabet), digits, spaces and `-` `.` `&` `'`, then cut to 40 characters. If nothing is left, use the `site` value; if that is `none` too, show no line.
-- `site`: the website's domain only, lowercase, no `https://`, no `www.`, no path (`acme.com`); `none` when they have no website.
+- `site`: the website's domain only, lowercase, no `https://`, no `www.`, no path (`acme.com`), then keep only `a`-`z`, digits, `.` and `-` (an international domain in its `xn--` form); `none` when they have no website or nothing is left.
 - `gate`, `step`: from the table, in English.
 - `n`: the count from the table, digits only; empty when the table says none.
 - Encoding: leave letters of every alphabet and digits as they are. Write a space as `%20`, `&` as `%26`, `'` as `%27`. After `team` and `site` are cleaned as above, no other character needs encoding.
