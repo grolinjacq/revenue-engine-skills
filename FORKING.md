@@ -25,6 +25,7 @@ The pack has two layers:
 | `language` | the language the assistant talks to attendees in |
 | `goal` | what counts as done today (the skill still runs every campaign step it has time for) |
 | `session_2` (optional) | a second session on another day: `session_2: <YYYY-MM-DD>, <HH:MM>-<HH:MM>, launch`. Day 1 (`date`, `session_start`, `session_end`) builds the paused campaign and hands over the files with tonight's homework; the `launch` day resumes from those files, runs the final checks, and the founder presses Launch in lemlist themselves (the assistant still never launches or sends). Leave it out for a one-session workshop. See gtm-start, "Two-session events" |
+| `progress_checkin` | `none` (or no line), or the host's check-in form link `https://tally.so/r/<id>` (only that host is accepted): at five gates (setup, ICP, lead list, paused, launched) and when someone is stuck, attendees get an optional one-tap link that tells the host where their startup is; the host's dashboard reads the form. One form serves every cohort (the cohort is sent from `fork`). See `.claude/skills/gtm-start/references/progress-checkin.md` |
 
 The guide (access card), the deck with the replayed demo, the organiser note and `event.md` itself are built from one cohort file: copy `kit/cohorts/madrid.yaml`, change what differs, and run `scripts/build-kit.py` (see `kit/README.md`). With `--write-event-md` it writes `event.md` and `forks/<slug>.md` for you, so steps 1 and 2 below become one command. Codes and the real demo data stay in the private folder.
 
