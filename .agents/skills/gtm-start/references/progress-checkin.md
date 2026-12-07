@@ -19,7 +19,7 @@ Gates belong to the first campaign (and its two-session launch day). Other playb
 | `icp` | the first message of campaign step 3, after the persona is saved | ICP and persona ready | none |
 | `list` | the first message of campaign step 6 (the lead count is final: no top-up question is left) | Lead list ready | leads going in |
 | `paused` | the step 7 message right after the campaign is read back paused or draft | Campaign paused | leads in the campaign |
-| `launched` | the first message after the founder says they pressed Launch and a lemlist read shows it running (in the room on a launch day, or later at home) | Launched | leads in the campaign |
+| `launched` | the first message after the founder says they pressed Launch and a lemlist read shows it running: on a two-session event's launch day, Launch step 6's message or the "yes, I launched it" answer when the campaign is found running; or later at home | Launched | leads in the campaign |
 | `help` | every time the user says they are stuck or asks for the host or a mentor; and once per step, without being asked, when the same step has failed twice | Needs a hand | none |
 
 The `help` command (the list of commands) is not a `help` gate. With `list` at 0 leads, skip `list`.

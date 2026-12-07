@@ -80,7 +80,7 @@ Safe mode
 Paste the sample file below as the events Clay would have returned.
 
 Skills that run this step
-The Clay plugin skills signals and searches, and routines for the weekly watch. clay-build-list handles the list.
+clay-signals runs the search, dates and sources each signal, and holds the weekly routine (the Clay plugin skills signals, searches and routines in Claude Code). clay-build-list handles the list.
 You get a table of events by signal type, each with a date and a source link.
 
 3
