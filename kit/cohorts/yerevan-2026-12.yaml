@@ -1,0 +1,47 @@
+# Yerevan: two sessions of 90 minutes, Tue 8 + Wed 9 Dec 2026, in person. Day 1 builds the paused campaign,
+# day 2 the founder launches it by their own click in lemlist (gtm-start "Two-session events").
+# Times are PROVISIONAL (10:00-11:30 both days) until Geoffrey confirms them.
+slug: yerevan-2026-12
+city: Yerevan
+home_market: armenia
+online: false
+prework: false
+venue: <venue name and room...>
+timezone: Asia/Yerevan
+timezone_label: Yerevan time
+sessions:
+  - date: "2026-12-08"
+    start: "10:00"
+    end: "11:30"
+    kind: build
+    agenda:
+      - {key: talk, at: "10:00", label: Talk and demo, flex: 20}
+      - {key: setup, at: "10:20", label: Set up (tab 1), flex: 20}
+      - {key: start_here, at: "10:40", label: "In your assistant, type: start here", flex: 45}
+      - {key: stop, at: "11:20", label: "Stop: download your files, tonight's 10-minute homework", flex: 10}
+    notes_html: "<p><b>Tonight, 10 minutes:</b> open 5 of your leads (LinkedIn or company site) and note any wrong person or company. Optional: connect your work mailbox in lemlist. <b>Don't launch tonight</b>: you launch tomorrow, in the room, by your own click. Keep the files Claude gave you: a new chat keeps nothing.</p>"
+  - date: "2026-12-09"
+    start: "10:00"
+    end: "11:30"
+    kind: launch
+    agenda:
+      - {at: "10:00", label: "Recap. In your assistant: upload your files, type resume", flex: 5}
+      - {at: "10:05", label: "Launch readiness: connect your mailbox and LinkedIn, clean the list, preview, readiness check (day-1 catch-up here)", flex: 35}
+      - {at: "10:40", label: "Launch: you press Launch in lemlist", flex: 20}
+      - {at: "11:00", label: "After launch: the daily 10-minute reply check, opt-outs, the reply skill for home", flex: 20}
+      - {at: "11:20", label: "Keep going: when your free period ends, what the stack costs", flex: 10}
+    notes_html: "<p><b>Day 2 launch checklist:</b> 1. Same chat, or a new chat with your files uploaded, then type <code>resume</code>. 2. Your work mailbox connected in lemlist. 3. Wrong leads and opt-outs removed. 4. Three emails previewed. 5. lemlist's readiness check passes. 6. <b>You</b> press Launch in lemlist and type <code>launched</code>. Claude never launches or sends for you. Not ready today? Claude gives you a launch-by date.</p>"
+event:
+  title: GTM Outbound Sprint
+  series: GTM Outbound Sprint
+  partner_line: Plug and Play
+contact: {first: <organiser first name...>, audience: the founders}
+links: {}
+release: {tag: yerevan-2026-12}
+engine:
+  event: GTM Outbound Sprint, From 0 to Campaign Launched. Plug and Play, Yerevan, in person, 2 sessions of 90 minutes, Tue 8 and Wed 9 Dec 2026
+  host: Plug and Play
+  goal: day 1, every founder ends with a lemlist campaign of about 20 leads (10 scored companies x 2 people) found in Clay for their own ideal customer, paused; day 2, their own mailbox connected, final checks passed and the campaign launched by their own click in lemlist
+  in_session_never: the assistant never connects a mailbox, starts or launches a campaign or sends anything (on day 2 the founder connects their own mailbox and presses Launch in lemlist themselves); nobody buys domains, mailboxes or credits
+  help: Geoffrey (Plug and Play, host of the sprint), in the room
+  pack_version: 2026-12-07

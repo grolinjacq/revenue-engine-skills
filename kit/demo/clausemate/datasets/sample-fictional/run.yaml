@@ -1,0 +1,13 @@
+# FICTIONAL sample dataset: lets anyone build a draft without the private demo run.
+# Never present it as a real run. The real dataset lives in the private folder (kit/README.md).
+date: 2026-11-30
+market: gcc
+found: 12
+credits_spent: 0
+people_label: finance leaders
+campaign_name: "Clausemate · CFO · SAMPLE"
+clay_companies_url: https://app.clay.com/
+clay_people_url: https://app.clay.com/
+lemlist_url: https://app.lemlist.com/
+cleanup_note: this is a fictional sample, there is no campaign.
+fictional: true   # the deck labels this data as fictional and the build report warns

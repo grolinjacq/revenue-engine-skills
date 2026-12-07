@@ -1,0 +1,35 @@
+# Madrid: the default cohort. Copy this file to kit/cohorts/<city>-<yyyy-mm>.yaml for a new workshop
+# and change only what differs (everything else comes from kit/defaults.yaml).
+# Leave a value as <...> while unknown: --draft shows it, a real build stops on it.
+# Demo: the fictional seller Clausemate replays the real GCC Clay + lemlist run (Geoffrey, 7 Dec 2026).
+slug: madrid
+city: Madrid
+home_market: spain              # kit/markets/<id>.yaml: language hint, expansion ideas, region note for attendees
+online: false
+prework: false                  # nothing sent before; set-up happens in the room
+venue: <venue name and room...>
+timezone: Europe/Madrid
+timezone_label: Madrid time
+sessions:                       # one entry per day; the 75-minute in-person format by default (times to confirm)
+  - date: <yyyy-mm-dd...>
+    start: "10:00"
+    end: "11:15"
+    kind: build
+    agenda:
+      - {key: talk, at: "10:00", label: Talk and demo, flex: 20}
+      - {key: setup, at: "10:20", label: Set up (tab 1), flex: 20}
+      - {key: start_here, at: "10:40", label: "In your assistant, type: start here", flex: 25}
+      - {key: stop, at: "11:05", label: Wrap, flex: 12}
+event:
+  title: GTM Outbound Sprint
+  series: GTM Outbound Sprint
+  partner_line: Plug and Play
+contact: {first: <organiser first name...>, audience: the founders}
+links: {}   # guide (and question_board, question_form if any) go in <private>/secrets/madrid.yaml
+release: {tag: <release tag...>}
+engine:
+  event: GTM Outbound Sprint with Plug and Play, Madrid
+  host: Plug and Play
+  goal: every founder leaves with a scored prospect list for their own ideal customer (about 10 companies x 2 people, found and enriched in Clay) and a ready first-outreach plan (an email + LinkedIn sequence); fast teams also get it as a lemlist campaign, paused and ready to launch from their own mailbox
+  help: Geoffrey (Plug and Play, host of the sprint), in the room
+  pack_version: 2026-12-07
