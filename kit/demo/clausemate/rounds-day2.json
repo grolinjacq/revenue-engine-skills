@@ -270,8 +270,8 @@
   "steps2": [
    [
     "Claude",
-    "Writing one change to v2-plan.md",
-    "for a new campaign",
+    "Writing to v2-plan.md",
+    "no change · one note",
     900
    ]
   ],
@@ -331,15 +331,15 @@
    "reads": [
     {
      "k": "Your rule",
-     "t": "Under 2 replies: change who I target. You have 4: not triggered, the target stays."
+     "t": "Under 2 replies: change who I target. You have 4: not triggered. No change, keep it running."
     },
     {
      "k": "What the replies say",
      "t": "One reply doubted the number: “How do you measure it?”"
     },
     {
-     "k": "One change, from a reply · next campaign",
-     "t": "Say how the number is measured. New people, same target.",
+     "k": "One note for the next campaign · your call",
+     "t": "Say how the number is measured. Same target, same ask.",
      "pick": true
     }
    ],
