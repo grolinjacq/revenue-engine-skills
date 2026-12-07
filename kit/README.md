@@ -23,20 +23,20 @@ Promo links and codes, the real demo run (real companies and people) and the hos
 <private>/publish.yaml             the permanent artifact URLs every cohort republishes to (see "One set of artifacts")
 ```
 
-Needs Python 3.9+ and `pip install pyyaml qrcode`. The script refuses any `--out` inside this repo (every output can hold codes or real demo people), and stops if `event.md` or `host-message.md` would contain a code, a promo link or a private link. A strict build checks every output first and writes nothing if anything is unknown.
+Needs Python 3.9+ and `pip install pyyaml qrcode` (on Windows also `tzdata`). The script refuses any `--out` inside this repo (every output can hold codes or real demo people), and stops if `event.md` or `host-message.md` would contain a code, a promo link or a private link. A strict build checks every output first and writes nothing if anything is unknown or a required secret (codes, sign-up links, WiFi in person) is blank.
 
 ## One set of artifacts (Geoffrey, 7 Dec 2026)
 
-Keep the portfolio lean: every cohort is published as a **new version of the same artifacts**, never as new ones. `<private>/publish.yaml` lists them; the build report says which file goes to which URL. The guide URL (and so the deck's QR code) stays the same from one cohort to the next. Republish only after the previous cohort no longer needs its version.
+Keep the portfolio lean: every cohort is published as a **new version of the same artifacts**, never as new ones. `<private>/publish.yaml` lists them; a strict build fills the guide link from it (and stops if the secrets file names another), and its report says which file goes to which URL. Draft and fictional-data builds are marked NOT FOR PUBLISHING. The guide URL (and so the deck's QR code) stays the same from one cohort to the next. Republish only after the previous cohort no longer needs its version.
 
 ## New workshop in 4 steps
 
 With no cohort argument the script builds Madrid, the default.
 
-1. `cp kit/cohorts/madrid.yaml kit/cohorts/<city>-<yyyy-mm>.yaml` and change what differs: `slug`, `city`, `home_market`, `online`, `prework`, `venue`, `timezone`, `timezone_label`, `sessions` (one entry per day, each with its agenda), `event`, `contact`, `release.tag`, `engine` (event, host, goal, help), optionally `progress_checkin` (host check-in form). Leave unknowns as `<...>`. Times may be quoted or not.
+1. `cp kit/cohorts/madrid.yaml kit/cohorts/<city>-<yyyy-mm>.yaml` and change what differs: `slug`, `city`, `home_market`, `online`, `prework`, `venue`, `timezone`, `timezone_label`, `sessions` (one entry per day, each with its agenda), `event`, `contact`, `release.tag`, `engine` (event, host, goal, help), optionally `progress_checkin` (host check-in form) and `tracking_hook_url` (outreach tracking endpoint, once deployed; its tracking code stays in the secrets file). Leave unknowns as `<...>`. Times may be quoted or not.
 2. Add `<private>/secrets/<slug>.yaml` (copy an existing one: the Clay and lemlist offers are the same for every cohort) and set `links.guide` there (the permanent guide URL from `publish.yaml`). In person, set `wifi`.
 3. Draft: `python3 scripts/build-kit.py kit/cohorts/<slug>.yaml --private <private> --out <private>/out/<slug> --draft`. Unknown values show as `<...>` or `⟪missing⟫`; `build-report.md` lists them. Without `--private` a draft uses the FICTIONAL sample dataset, labelled as such: never present that deck.
-4. Final: the same command without `--draft`. It lists every unknown value at once and writes nothing until they are filled. Add `--write-event-md` to update `event.md` and `forks/<slug>.md` (old copies kept as `.bak`; review with `git diff`). Cut the release tag first (FORKING.md: the guide's download link points to it), then republish `guide.html` and `deck.html` to the artifacts in `publish.yaml`, then send `host-message.md`.
+4. Final: the same command without `--draft`. It lists every unknown value at once and writes nothing until they are filled. Add `--write-event-md` to update `event.md` and `forks/<slug>.md` (review with `git diff`; undo with `git checkout -- event.md`). Cut the release tag first (FORKING.md: the guide's download link points to it), then republish `guide.html` and `deck.html` to the artifacts in `publish.yaml`, then send `host-message.md`.
 
 Two-day workshops: list both days under `sessions` (day 2 with `kind: launch`). The guide shows one timeline per day (with optional `notes_html` under each), the launch-day wording replaces "press Launch later" (mailbox and Launch on day 2, in the room), the deck gets an agenda slide for both days and a "tonight / tomorrow" close, and `event.md` gets a `session_2:` line. Hands-on minutes come from day 1's agenda (guide: setup to stop; deck: start here to stop) unless set.
 
@@ -46,4 +46,4 @@ The deck replays a real run for the fictional seller Clausemate. The market (`de
 
 ## Regression
 
-Building `kit/cohorts/abu-dhabi-2026-12.yaml` with the private folder reproduces the published Abu Dhabi guide and `forks/abu-dhabi-2026-12.md` byte for byte. The deck differs only by the review fixes of 7 Dec 2026 (the LinkedIn QR label, "at most one person per company", "9 of 10 companies", "first name and surname initial"). Re-check after any template change against the baselines kept in the private folder (`<private>/regression/abu-dhabi/`).
+Building `kit/cohorts/abu-dhabi-2026-12.yaml` with the private folder reproduces the published Abu Dhabi guide and `forks/abu-dhabi-2026-12.md` byte for byte. The deck differs only by the review fixes of 7 Dec 2026 (the LinkedIn QR label, "at most one person per company", "9 of 10 companies", "first name and surname initial"). Re-check after any template change against the baselines kept in the private folder (`<private>/regression/abu-dhabi/guide-ad.html` and `gtm-sprint-abu-dhabi-deck.html`; `event.md` compares with `forks/abu-dhabi-2026-12.md`).

@@ -30,6 +30,7 @@ demo:
   dataset: clausemate-gcc-2026-11-30-v2   # <private>/datasets/<dataset>/ (v2: employee bands as in the live Clay table)
 
 guide:
+  title: GTM Starter Kit     # the permanent guide artifact's title (Geoffrey, 7 Dec 2026)
   group_word: group
   setup_minutes: 20
   hands_on_default: 35   # used only when the agenda has no setup or stop item (else: setup to stop)

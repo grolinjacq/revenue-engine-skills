@@ -389,7 +389,7 @@ html body #chat:has(.composer){padding-bottom:3.6rem}
 ⟦if multi_day⟧<template data-slide="agenda"><section>
 <img class="logo" src="__LOGO_DARK__" alt="⟦brand.alt⟧">
 <p class="eyebrow">⟦event.title⟧ · ⟦city⟧</p>
-<h2>Two days, one launched campaign.</h2>
+<h2>⟦if has_launch_day⟧Two days, one launched campaign.⟦else⟧Your days, step by step.⟦end⟧</h2>
 <div class="kpis">
 ⟦each days⟧<div class="kpi"><p class="v">Day ⟦.n⟧</p><p class="l">⟦.title⟧</p>⟦each .items⟧<p class="l">⟦.at⟧ · ⟦.label⟧</p>⟦endeach⟧</div>
 ⟦endeach⟧</div>
@@ -449,7 +449,7 @@ html body #chat:has(.composer){padding-bottom:3.6rem}
 <p class="eyebrow">Your turn</p>
 <div style="display:flex;gap:64px;align-items:flex-start">
 <div style="flex:1;min-width:0">
-<h2>Back to your GTM Sprint Guide.</h2>
+<h2>Back to your ⟦guide.title⟧.</h2>
 <div class="go" style="grid-template-columns:1fr;gap:20px;margin-top:48px">
 <div style="flex-direction:row;align-items:center;gap:36px;padding:28px 40px"><b>1</b><span>⟦if prework⟧Open the guide you already have⟦else⟧Open the GTM Sprint Guide⟦end⟧ <small style="display:block;margin-top:6px">⟦if prework⟧sent before the session · or scan⟦else⟧⟦p.guide_where⟧ · or scan⟦end⟧</small></span></div>
 <div style="flex-direction:row;align-items:center;gap:36px;padding:28px 40px"><b>2</b><span>⟦if prework⟧Finish Set up, if needed⟦else⟧Set up⟦end⟧ <small style="display:block;margin-top:6px">⟦t.setup⟧⟦tz.suffix⟧ · tab 1: sign-ups and the ZIP</small></span></div>

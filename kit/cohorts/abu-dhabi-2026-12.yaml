@@ -31,6 +31,7 @@ after_contact: ask Geoffrey through the NEXUS team after the session
 links: {}   # guide, question_board, question_form: in <private>/secrets/abu-dhabi-2026-12.yaml (the guide page holds codes)
 release: {tag: abu-dhabi-2026-12}
 guide:
+  title: GTM Sprint Guide    # as published on 1 Dec (regression)
   group_word: cohort
   setup_minutes: 15
   storage_key: nexus-sprint-checks

@@ -25,7 +25,7 @@
   "The lemlist campaign is the stretch goal: great if you get there, fine if you finish it tonight."
  ],
  "agenda": [
-  "⟦if multi_day⟧Day 1 builds the paused campaign. Day 2: connect the work mailbox, check, and press Launch in the room. Nobody launches on day 1.⟦end⟧"
+  "⟦if multi_day⟧⟦if has_launch_day⟧Day 1 builds the paused campaign. Day 2: connect the work mailbox, check, and press Launch in the room. Nobody launches on day 1.⟦else⟧Walk through the days: what each one adds. Nobody launches in the room.⟦end⟧⟦end⟧"
  ],
  "control": [
   "~45 s. Claude stops and asks before it spends Clay credits.",

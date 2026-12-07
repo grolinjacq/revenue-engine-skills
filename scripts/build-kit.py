@@ -149,8 +149,11 @@ def deep_merge(base, over):
 
 
 def load_yaml(path):
-    with open(path, encoding="utf-8") as f:
-        return yaml.safe_load(f) or {}
+    try:
+        with open(path, encoding="utf-8") as f:
+            return yaml.safe_load(f) or {}
+    except yaml.YAMLError as e:
+        sys.exit(f"{path}: not valid YAML ({str(e).splitlines()[0]}). Check the indentation and quotes near the line it names.")
 
 
 DRAFT_DATES = set()
@@ -167,7 +170,7 @@ def parse_date(v, missing, what="sessions.date"):
         if missing is None:
             sys.exit(f"{what} is unknown ({v}). Set it in the cohort file or build with --draft.")
         missing.add(what)
-        d = dt.date.today() + dt.timedelta(days=len(DRAFT_DATES) + 30)
+        d = dt.date(2099, 1, 5) + dt.timedelta(days=len(DRAFT_DATES))   # far from any real date
         DRAFT_DATES.add(d)
         return d
     try:
@@ -309,10 +312,26 @@ def build_context(cfg, secrets, market, home, data, run, missing):
 
 def load_dataset(folder, session_date):
     run = load_yaml(os.path.join(folder, "run.yaml"))
-    with open(os.path.join(folder, "companies.csv"), encoding="utf-8") as f:
-        comps = list(csv.DictReader(f))
-    with open(os.path.join(folder, "people.csv"), encoding="utf-8") as f:
-        people = list(csv.DictReader(f))
+    def rows(name, cols):
+        path = os.path.join(folder, name)
+        if not os.path.exists(path):
+            sys.exit(f"dataset: {path} is missing")
+        with open(path, encoding="utf-8-sig") as f:   # -sig: CSVs saved by Excel start with a BOM
+            r = list(csv.DictReader(f))
+        if not r:
+            sys.exit(f"dataset: {name} has no rows")
+        miss = [c for c in cols if c not in r[0]]
+        if miss:
+            sys.exit(f"dataset: {name} lacks column(s) {', '.join(miss)}")
+        return r
+    comps = rows("companies.csv", ("company", "city", "employees", "what", "score"))
+    people = rows("people.csv", ("name", "title", "company", "fit_note"))
+    for i, r in enumerate(comps, 2):
+        if not str(r["score"]).strip().isdigit():
+            sys.exit(f"dataset: companies.csv line {i}: score '{r['score']}' is not a whole number")
+    for k in ("date", "found"):
+        if k not in run:
+            sys.exit(f"dataset: run.yaml lacks '{k}'")
     score = {r["company"]: int(r["score"]) for r in comps}
     for p in people:
         if p["company"] not in score:
@@ -390,6 +409,10 @@ def check_cohort(cfg):
             errs.append(f"missing key '{k}' (see kit/cohorts/madrid.yaml)")
     if errs:
         return errs
+    try:
+        ZoneInfo(str(cfg["timezone"]))
+    except Exception:
+        errs.append(f"timezone '{cfg['timezone']}' is unknown: use a name like Europe/Madrid (pip install tzdata on Windows)")
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", str(cfg["slug"])):
         errs.append(f"slug '{cfg['slug']}': use lowercase letters, digits and dashes only")
     for k in ("online", "prework"):
@@ -469,7 +492,33 @@ def main():
     # artifact links (guide, question board) can open pages holding codes: keep them in the private secrets file
     if isinstance(secrets.get("links"), dict):
         cfg["links"] = deep_merge(cfg.get("links", {}), secrets["links"])
-    only = set(a.only.split(","))
+    # lean portfolio (Geoffrey, 7 Dec 2026): one permanent guide and deck, republished per cohort
+    pub_path = P("", "publish.yaml")
+    pub = (load_yaml(pub_path) if pub_path and os.path.exists(pub_path) else {}).get("artifacts") or {}
+    cfg.setdefault("links", {})
+    perm_guide = pub.get("guide.html")
+    early = []
+    if perm_guide:
+        g = cfg["links"].get("guide")
+        if not g or UNKNOWN.search(str(g)):
+            cfg["links"]["guide"] = perm_guide
+        elif g != perm_guide:
+            early.append(f"links.guide in the secrets file ({g}) is not the permanent guide in publish.yaml ({perm_guide})")
+    # required secrets must hold a real value in a strict build (a blank code ships an empty access card)
+    for k in ("clay_signup_url", "clay_code", "lemlist_signup_url", "lemlist_code"):
+        v = secrets.get(k)
+        if v is None or not str(v).strip() or str(v).strip().upper() in ("TBD", "TODO", "XXX", "?"):
+            early.append(f"secret {k} is empty or a placeholder ({v!r})")
+    if not cfg.get("online"):
+        w = secrets.get("wifi")
+        if w is None or not str(w).strip() or str(w).strip().upper() in ("TBD", "TODO", "XXX", "?"):
+            early.append(f"secret wifi is empty or a placeholder ({w!r}) for an in-person cohort")
+    only = set(x.strip() for x in a.only.split(","))
+    bad_only = only - {"guide", "deck", "event", "message"}
+    if bad_only:
+        sys.exit(f"--only: unknown output(s) {', '.join(sorted(bad_only))}; use guide, deck, event, message")
+    if os.path.exists(a.out) and not os.path.isdir(a.out):
+        sys.exit(f"--out {a.out} is a file: give a folder")
 
     demo = cfg.get("demo", {})
     def market_pack(mid, what):
@@ -520,7 +569,7 @@ def main():
     if run["age_days"] > 30 and d0 not in DRAFT_DATES:
         report.append(f"- WARNING: the demo run is {run['age_days']} days older than the session; before the event open the Clay tables and the lemlist draft from the deck and check they still exist (kit/README.md, dry run).")
 
-    problems = [f"unknown value: {x}" for x in unknown_dates]
+    problems = [f"unknown value: {x}" for x in unknown_dates] + early
     def collect(name, text, escaped=False):
         hits = set(m.group(0) for m in UNKNOWN.finditer(text) if '="' not in m.group(0))   # skip HTML tags
         if escaped:
@@ -540,8 +589,6 @@ def main():
     if "guide" in only:
         g = rend(open(os.path.join(KIT, "templates", "guide.html"), encoding="utf-8").read(), esc=True)
         collect("guide.html", g, escaped=True)
-        if not cfg.get("online") and not secrets.get("wifi"):
-            problems.append("guide.html: no wifi in the secrets file (in-person cohort)")
         outputs["guide.html"] = g
     if "deck" in only:
         rounds = json.load(open(os.path.join(KIT, "demo", demo.get("pack", "clausemate"), "rounds.json"), encoding="utf-8"))
@@ -557,7 +604,7 @@ def main():
         s = rend(open(os.path.join(KIT, "templates", "deck.html"), encoding="utf-8").read(), esc=True)
         s = s.replace("__ROUNDS__", js(rounds)).replace("__NOTES__", js(notes))
         guide_url = cfg.get("links", {}).get("guide") or "<guide link...>"
-        s = s.replace("__GUIDE_QR__", qr_svg(guide_url, "QR code to the GTM Sprint Guide")).replace("__GUIDE_URL__", js(guide_url)[1:-1])
+        s = s.replace("__GUIDE_QR__", qr_svg(guide_url, "QR code to the " + cfg["guide"]["title"])).replace("__GUIDE_URL__", js(guide_url)[1:-1])
         photo = P("assets", cfg["host"].get("photo"))
         if photo and os.path.exists(photo):
             s = s.replace("__PHOTO__", "data:image/jpeg;base64," + base64.b64encode(open(photo, "rb").read()).decode())
@@ -597,25 +644,24 @@ def main():
     if missing:
         report.append("- missing values: " + ", ".join(sorted(missing)))
     os.makedirs(out, exist_ok=True)
-    for stale in ("guide.html", "deck.html", "event.md", "host-message.md", "build-report.md"):
-        if stale not in outputs and os.path.exists(os.path.join(out, stale)):
-            os.remove(os.path.join(out, stale))
     for name, text in outputs.items():
         open(os.path.join(out, name), "w", encoding="utf-8").write(text)
     if a.write_event_md and "event.md" in outputs:
+        if not os.path.isdir(os.path.join(ROOT, "forks")):
+            sys.exit("--write-event-md: no forks/ folder in the repo")
+        # git keeps the previous versions: review with git diff, undo with git checkout -- <file>
         for target in (os.path.join(ROOT, "event.md"), os.path.join(ROOT, "forks", f"{cfg['slug']}.md")):
-            if os.path.exists(target):
-                os.replace(target, target + ".bak")
             open(target, "w", encoding="utf-8").write(outputs["event.md"])
-        report.append(f"- wrote event.md and forks/{cfg['slug']}.md in the repo (old copies kept as .bak, not committed): review with git diff before committing")
+        report.append(f"- wrote event.md and forks/{cfg['slug']}.md in the repo: review with git diff (undo: git checkout -- event.md)")
     report.append("- wrote: " + ", ".join(outputs))
-    # lean portfolio (Geoffrey, 7 Dec 2026): every cohort republishes the SAME artifacts as a new version
-    pub_path = P("", "publish.yaml")
-    pub = load_yaml(pub_path) if pub_path and os.path.exists(pub_path) else {}
-    for name in outputs:
-        url = (pub.get("artifacts") or {}).get(name)
-        if url:
-            report.append(f"- publish {name}: new version of {url} (never a new artifact)")
+    if a.draft or run.get("fictional"):
+        report.append("- NOT FOR PUBLISHING: draft build" + (" with fictional demo data" if run.get("fictional") else ""))
+    else:
+        for name in ("guide.html", "deck.html"):
+            if name in outputs:
+                url = pub.get(name)
+                report.append(f"- publish {name}: new version of {url} (never a new artifact), once the previous cohort is over"
+                              if url else f"- WARNING: no permanent artifact for {name} in <private>/publish.yaml: add it before publishing")
 
     open(os.path.join(out, "build-report.md"), "w", encoding="utf-8").write("\n".join(report) + "\n")
     print("\n".join(report))
