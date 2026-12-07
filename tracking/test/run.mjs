@@ -58,7 +58,11 @@ assert.equal(await send(A, acme[8]), "duplicate");
 assert.equal(await send(A, ev("linkedinVisitDone", "tea_A", "l3", ago(1))), "ignored");
 // Wrong code, wrong lemlist team on Acme's URL, bad site, payload without _id.
 assert.equal(await send(A.replace("ARMEN-42", "nope"), ev("emailsSent", "tea_A", "l3", ago(1))), "bad_code");
-assert.equal(await send(A, ev("emailsSent", "tea_EVIL", "x9", ago(1))), "team_mismatch");
+// Someone else's lemlist team posting with Acme's site lands in its own row (flagged), never in Acme's.
+assert.equal(await send(A, ev("emailsSent", "tea_EVIL", "x9", ago(1))), "ok");
+// No lemlist teamId: ignored. Unknown cohort: closed (410 switches off only the caller's hook).
+assert.equal(await send(A, ev("emailsSent", "", "x8", ago(1), { teamId: undefined })), "ignored");
+assert.equal(await send(A.replace("f=test-2026-12", "f=nope"), ev("emailsSent", "tea_A", "l3", ago(1))), "closed");
 assert.equal(await send(`${HOOK}&s=localhost&n=X`, ev("emailsSent", "tea_C", "c1", ago(1))), "bad_team");
 assert.equal(await send(A, { type: "emailsSent" }), "dropped");
 // Events before the cohort opened are ignored.
@@ -71,7 +75,10 @@ for (const e of [ev("emailsSent", "tea_B", "b1", ago(2)), ev("entityUnsubscribed
   assert.equal(await send(B, e), "ok", e.type);
 
 const snap = (await db.query("select tracking_snapshot('test-2026-12') as s")).rows[0].s;
-const acmeT = snap.teams.find((t) => t.site === "acme.am");
+const acmeT = snap.teams.find((t) => t.site === "acme.am" && t.funnel.leads === 3);
+const evilT = snap.teams.find((t) => t.site === "acme.am" && t !== acmeT);
+assert.ok(evilT && evilT.dup_site && acmeT.dup_site, "same site, other lemlist team: separate row, flagged");
+assert.equal(evilT.funnel.contacted, 1);
 const betaT = snap.teams.find((t) => t.site === "beta.io");
 assert.ok(acmeT && betaT, "both teams present, site normalised");
 // Cumulative funnel: a lead counts at every stage up to the deepest it reached.
@@ -90,8 +97,7 @@ assert.equal(acmeT.leads[0].stage, "interested");
 assert.equal(acmeT.leads[0].company, "Co L1");
 assert.deepEqual(betaT.funnel, { leads: 2, contacted: 2, opened: 0, engaged: 0, replied: 0, interested: 0,
   not_interested: 0, opted_out: 1, bounced: 1 });
-assert.ok(snap.rejects.some((r) => r.reason === "bad_code" && r.site === "acme.am"));
-assert.ok(snap.rejects.some((r) => r.reason === "team_mismatch"));
+assert.ok(snap.rejects.some((r) => r.reason === "bad_code" && r.site === "(any)"));
 assert.ok(snap.feed.length > 0);
 
 // Hand the snapshot to the dashboard test (tracking/test/dashboard.mjs).
@@ -111,5 +117,8 @@ assert.equal(await send(A, ev("emailsSent", "tea_A", "l9", ago(0))), "closed");
 await db.exec("update cohorts set purge_at = now() - interval '1 minute'");
 assert.equal((await db.query("select purge_due_cohorts() n")).rows[0].n, 1);
 assert.equal((await db.query("select count(*)::int n from events")).rows[0].n, 0);
+assert.equal((await db.query("select count(*)::int n from rejects")).rows[0].n, 0);
+// The purged cohort keeps answering closed, so forgotten hooks get 410 and lemlist switches them off.
+assert.equal(await send(A, ev("emailsSent", "tea_A", "l9", ago(0))), "closed");
 
 console.log("tracking tests passed:", JSON.stringify(acmeT.funnel));

@@ -96,6 +96,7 @@ footer{max-width:1160px;margin:0 auto;padding:16px;font-size:12px;color:var(--mu
   <img class="logo-light" alt="Plug and Play" src="__LOGO_LIGHT__">
   <h1 id="title">Outreach tracker<small id="sub">Loading…</small></h1>
   <div class="live"><span class="dot" id="dot"></span><span id="fresh">Not connected</span></div>
+  <button id="mask" type="button" aria-pressed="true">Show companies</button>
   <button id="refresh" type="button">Refresh</button>
 </header>
 <main>
@@ -133,7 +134,7 @@ footer{max-width:1160px;margin:0 auto;padding:16px;font-size:12px;color:var(--mu
       <div class="card">
         <h2>Leads <span class="muted" id="leadCount"></span></h2>
         <div class="scroll"><table id="leads"></table></div>
-        <p class="muted" style="font-size:12px;margin:8px 0 0">Company and stage only. No names, emails or messages are stored. The list shows up to 300 leads per startup, furthest stage first.</p>
+        <p class="muted" style="font-size:12px;margin:8px 0 0">Company and stage only (companies hidden until you press Show companies). No names, emails or messages are stored. The list shows up to 300 leads per startup, furthest stage first.</p>
       </div>
       <div class="card">
         <h2>Funnel</h2>
@@ -157,7 +158,7 @@ footer{max-width:1160px;margin:0 auto;padding:16px;font-size:12px;color:var(--mu
         <div class="card">
           <h2>How points work</h2>
           <table id="rules"></table>
-          <p class="muted" style="font-size:12px;margin:8px 0 0">Counted per lead, within each startup's first 7 days from its first send. Contacted points are capped at 200 leads. Ties go to the higher interested rate, then the higher reply rate. Top 3 stay provisional until the host checks their lemlist on screen.</p>
+          <p class="muted" style="font-size:12px;margin:8px 0 0">Counted per lead, within each startup's first 7 days from its first send. Contacted points stop at 25 leads, so a bigger list does not beat better targeting. LinkedIn accepts are shown but not scored. Ties go to the higher interested rate, then the higher reply rate. Top 3 stay provisional until the host checks their lemlist on screen.</p>
         </div>
         <div class="card">
           <h2>Summary for the announcement</h2>
@@ -177,7 +178,7 @@ footer{max-width:1160px;margin:0 auto;padding:16px;font-size:12px;color:var(--mu
       <div class="card">
         <h2>Refused events</h2>
         <div class="scroll"><table id="rejects"></table></div>
-        <p class="muted" style="font-size:12px;margin:8px 0 0">bad_code: wrong tracking code in the hook. team_mismatch: a second lemlist team used a startup's code. bad_team: website missing. closed: tracker already closed.</p>
+        <p class="muted" style="font-size:12px;margin:8px 0 0">bad_code: a hook with a wrong tracking code. bad_team: no usable website in the hook. full: the cohort reached 150 teams. A startup flagged "2 lemlist teams, same website" got events from a second lemlist account: hide the wrong row with <code>update teams set hidden = true where id = …</code>.</p>
       </div>
     </div>
   </section>
@@ -195,8 +196,10 @@ const CONFIG = {
 const STAGES = ["added","launched","contacted","opened","engaged","replied","interested"];
 const STAGE_LABEL = {added:"Added",launched:"In sequence",contacted:"Contacted",opened:"Opened",engaged:"Engaged",replied:"Replied",interested:"Interested"};
 const BAR_STAGES = [["contacted","Contacted only","#C7C4F8"],["opened","Opened","#A59EF4"],["engaged","Engaged","#8077F0"],["replied","Replied","#3A2BE0"],["interested","Interested","#070E34"]];
-const POINTS = [["contacted","Contacted",1],["accepted","LinkedIn accepted",2],["replied","Replied",5],["interested","Interested",10]];
-const CONTACT_CAP = 200;
+// Results first: replies and interested leads decide; sending volume only counts for the first 25 leads.
+// LinkedIn accepts are shown but not scored, so email-only and LinkedIn teams compete on the same terms.
+const POINTS = [["contacted","Contacted (first 25 leads)",1],["replied","Replied",5],["interested","Interested",15]];
+const CONTACT_CAP = 25;
 
 const $ = id => document.getElementById(id);
 const el = (tag, opts = {}, kids = []) => {
@@ -223,17 +226,19 @@ const hhmm = iso => iso ? new Date(iso).toLocaleTimeString([], {hour:"2-digit",m
 const dateStr = iso => iso ? new Date(iso).toLocaleString([], {day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}) : "–";
 
 let snap = null, lastOk = 0, state = {tab:"live", team:null, camp:"", stage:""};
+// Company names are hidden until the host shows them, so a projected screen never shows one startup's targets to the room.
+let showCompanies = false;
+try { showCompanies = localStorage.getItem("tracker.showCompanies") === "1"; } catch {}
 
 // ---------- scoring (Day+7) ----------
 function score(t) {
   const w = t.window || {};
   const parts = {
     contacted: Math.min(num(w.contacted), CONTACT_CAP) * 1,
-    accepted: num(w.accepted) * 2,
     replied: num(w.replied) * 5,
-    interested: num(w.interested) * 10
+    interested: num(w.interested) * 15
   };
-  const total = parts.contacted + parts.accepted + parts.replied + parts.interested;
+  const total = parts.contacted + parts.replied + parts.interested;
   const c = num(w.contacted);
   return {total, parts, intRate: c ? num(w.interested) / c : 0, repRate: c ? num(w.replied) / c : 0};
 }
@@ -281,8 +286,8 @@ function renderLive(teams, now) {
     });
     const name = el("td");
     const btn = el("button", {text:t.name || t.site, style:"border:0;background:none;padding:0;font-weight:600;color:var(--ink);text-align:left"});
-    btn.addEventListener("click", () => { state.team = t.site; state.camp = ""; state.stage = ""; setTab("team"); });
-    name.append(btn, el("div", {cls:"muted", style:"font-size:12px", text:(t.campaigns || []).length + " campaign(s) · " + (t.first_send ? "live since " + dateStr(t.first_send) : "not launched")}));
+    btn.addEventListener("click", () => { state.team = t.key || t.site; state.camp = ""; state.stage = ""; setTab("team"); });
+    name.append(btn, t.dup_site ? el("span", {cls:"chip w", text:"same website as another lemlist team", title:"Two lemlist accounts sent events for this website. Check in Hook health and hide the wrong one."}) : null, el("div", {cls:"muted", style:"font-size:12px", text:(t.campaigns || []).length + " campaign(s) · " + (t.first_send ? "live since " + dateStr(t.first_send) : "not launched")}));
     tb.append(el("tr", {}, [
       el("td", {cls:"rank", text:i + 1}), name,
       el("td", {}, [bar]),
@@ -313,9 +318,10 @@ function fillSelect(sel, opts, value) {
 
 function renderTeam(teams) {
   if (!teams.length) { $("teamKpis").replaceChildren(); $("leads").replaceChildren(el("tbody", {}, [el("tr", {}, [el("td", {cls:"empty", text:"No startup yet."})])])); return; }
-  if (!teams.find(t => t.site === state.team)) state.team = teams[0].site;
-  const t = teams.find(x => x.site === state.team);
-  fillSelect($("teamSel"), teams.map(x => [x.site, x.name || x.site]), state.team);
+  const key = x => x.key || x.site;
+  if (!teams.find(t => key(t) === state.team)) state.team = key(teams[0]);
+  const t = teams.find(x => key(x) === state.team);
+  fillSelect($("teamSel"), teams.map(x => [key(x), (x.name || x.site) + (x.dup_site ? " (" + x.site + ", check)" : "")]), state.team);
   const camps = t.campaigns || [];
   const cname = Object.fromEntries(camps.map(c => [c.id, c.name || c.id]));
   fillSelect($("campSel"), [["", "All campaigns"], ...camps.map(c => [c.id, c.name || c.id])], state.camp);
@@ -331,12 +337,12 @@ function renderTeam(teams) {
   if (state.stage === "_flag") leads = leads.filter(l => l.not_interested || l.opted_out || l.bounced);
   else if (state.stage) leads = leads.filter(l => l.stage === state.stage);
   $("leadCount").textContent = "(" + leads.length + ")";
-  const tb = el("tbody", {}, leads.map(l => {
+  const tb = el("tbody", {}, leads.map((l, i) => {
     const flags = el("td");
     if (l.not_interested) flags.append(el("span", {cls:"chip f", text:"not interested"}), " ");
     if (l.opted_out) flags.append(el("span", {cls:"chip f", text:"opted out"}), " ");
     if (l.bounced) flags.append(el("span", {cls:"chip w", text:"bounced"}));
-    return el("tr", {}, [el("td", {text:l.company || "Unknown company"}), el("td", {}, [el("span", {cls:"chip s-" + l.stage, text:STAGE_LABEL[l.stage] || l.stage})]),
+    return el("tr", {}, [el("td", {text: showCompanies ? (l.company || "Unknown company") : "Lead " + (i + 1)}), el("td", {}, [el("span", {cls:"chip s-" + l.stage, text:STAGE_LABEL[l.stage] || l.stage})]),
       flags, el("td", {cls:"muted", text:cname[l.campaign] || "–"}), el("td", {cls:"n muted", text:dateStr(l.last)})]);
   }));
   const head = el("tr", {}, ["Company","Stage","Flags","Campaign","Last event"].map((h, i) => el("th", {text:h, cls:i === 4 ? "n" : ""})));
@@ -384,7 +390,7 @@ function renderReview(teams, now) {
 function renderHealth(teams, now) {
   const tb = el("tbody", {}, teams.slice().sort((a, b) => (Date.parse(a.last_event) || 0) - (Date.parse(b.last_event) || 0)).map(t => {
     const age = t.last_event ? (now - Date.parse(t.last_event)) / 36e5 : Infinity;
-    const chip = !t.last_event ? el("span", {cls:"chip w", text:"no event yet"}) : age > 24 ? el("span", {cls:"chip w", text:"silent > 24 h"}) : el("span", {cls:"chip ok", text:"receiving"});
+    const chip = t.dup_site ? el("span", {cls:"chip f", text:"2 lemlist teams, same website"}) : !t.last_event ? el("span", {cls:"chip w", text:"no event yet"}) : age > 24 ? el("span", {cls:"chip w", text:"silent > 24 h"}) : el("span", {cls:"chip ok", text:"receiving"});
     return el("tr", {}, [el("td", {text:t.name || t.site}), el("td", {cls:"muted", text:t.site}), el("td", {}, [chip]), el("td", {cls:"n muted", text:ago(t.last_event, now)}), el("td", {cls:"n", text:fmt((t.activity || {}).failed)})]);
   }));
   $("silence").replaceChildren(el("thead", {}, [el("tr", {}, ["Startup","Website","Status","Last event","Failed sends"].map((h, i) => el("th", {text:h, cls:i > 2 ? "n" : ""})))]), tb);
@@ -405,6 +411,9 @@ document.querySelectorAll("nav.tabs button").forEach(b => b.addEventListener("cl
 $("teamSel").addEventListener("change", e => { state.team = e.target.value; state.camp = ""; render(); });
 $("campSel").addEventListener("change", e => { state.camp = e.target.value; render(); });
 $("stageSel").addEventListener("change", e => { state.stage = e.target.value; render(); });
+function syncMask() { $("mask").textContent = showCompanies ? "Hide companies" : "Show companies"; $("mask").setAttribute("aria-pressed", String(!showCompanies)); }
+syncMask();
+$("mask").addEventListener("click", () => { showCompanies = !showCompanies; try { localStorage.setItem("tracker.showCompanies", showCompanies ? "1" : "0"); } catch {} syncMask(); render(); });
 $("copySummary").addEventListener("click", async () => {
   try { await navigator.clipboard.writeText($("summaryText").textContent); $("copySummary").textContent = "Copied"; }
   catch { $("copySummary").textContent = "Select the text and copy it"; }
@@ -432,7 +441,9 @@ function parseRows(result) {
   if (typeof text !== "string") text = ((result && result.content) || []).filter(c => c.type === "text").map(c => c.text).join("\n");
   try { const j = JSON.parse(text); if (typeof j === "string") text = j; else if (Array.isArray(j)) return j; else if (j && typeof j.result === "string") text = j.result; } catch {}
   const m = text.match(/<untrusted-data-([\w-]+)>([\s\S]*?)<\/untrusted-data-\1>/);
-  return JSON.parse((m ? m[2] : text).trim());
+  if (m) return JSON.parse(m[2].trim());
+  const a = text.indexOf("[{"), b = text.lastIndexOf("}]"); // tag format is not documented: fall back to the rows array
+  return JSON.parse(a >= 0 && b > a ? text.slice(a, b + 2) : text.trim());
 }
 function toSnapshot(rows) {
   const s = rows && rows[0] && rows[0].s;
@@ -488,7 +499,7 @@ function demo() {
     const f = {leads: n, contacted: c("contacted"), opened: c("opened"), engaged: c("engaged"), replied: c("replied"), interested: c("interested"),
       not_interested: leads.filter(l => l.not_interested).length, opted_out: leads.filter(l => l.opted_out).length, bounced: leads.filter(l => l.bounced).length};
     const k = Math.min(1, d / 7);
-    return {site, name, first_send: first ? iso(first) : null, last_event: d ? iso(now - rnd() * (ti === 4 ? 30 : 3) * H) : null, funnel: f,
+    return {site, name, key: site, first_send: first ? iso(first) : null, last_event: d ? iso(now - rnd() * (ti === 4 ? 30 : 3) * H) : null, funnel: f,
       window: {contacted: f.contacted, accepted: Math.round(f.engaged * .4), replied: Math.round(f.replied * k + f.replied * (1 - k)), interested: f.interested, not_interested: f.not_interested, opted_out: f.opted_out},
       activity: {emails_sent: f.contacted * 2, li_invites: Math.round(f.contacted * .7), li_accepted: Math.round(f.engaged * .4), li_messages: Math.round(f.engaged * .3), third_party_replies: 0, failed: ti === 2 ? 3 : 0},
       campaigns: [{id: "c" + ti + "a", name: "[" + name + "] CTOs Armenia", first_send: first ? iso(first) : null}, {id: "c" + ti + "b", name: "[" + name + "] Founders CEE", first_send: first ? iso(first + 2 * H) : null}],

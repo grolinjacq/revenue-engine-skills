@@ -49,36 +49,40 @@ assert.equal(calls[0].server, "Supabase"); assert.equal(calls[0].tool, "execute_
 assert.equal(calls[0].input.project_id, "testref");
 assert.match(calls[0].input.query, /tracking_snapshot\('test-2026-12'\)/);
 const rows = await page.$$eval("#ranking tbody tr", (r) => r.map((x) => x.innerText));
-assert.equal(rows.length, 2); assert.match(rows[0], /Acme/);
+assert.equal(rows.length, 3); assert.match(rows[0], /Acme/);
 assert.match(await page.textContent("#kpis"), /Interested\s*1/);
 assert.match(await page.textContent("#fresh"), /Live/);
 if (shots) await page.screenshot({ path: join(shots, "live.png"), fullPage: true });
 
 // 2. Startup tab: leads, campaign filter, markup in a company name stays text.
 await page.click('nav.tabs button[data-tab="team"]');
-await page.selectOption("#teamSel", "beta.io");
+await page.click("#mask");
+await page.selectOption("#teamSel", { label: "Beta" });
 const leadText = await page.textContent("#leads");
 assert.ok(leadText.includes("<img src=x onerror=window.__pwned=1>"), "markup shown as text");
 assert.equal(await page.evaluate(() => window.__pwned), undefined, "no script ran");
 assert.equal(await page.$$eval("#leads img", (x) => x.length), 0);
-await page.selectOption("#teamSel", "acme.am");
+const acmeOpt = await page.$$eval("#teamSel option", (o) => o.filter((x) => x.textContent.startsWith("Acme")).map((x) => x.value));
+let found = false;
+for (const v of acmeOpt) { await page.selectOption("#teamSel", v); if ((await page.$$eval("#leads tbody tr", (r) => r.length)) === 3) { found = true; break; } }
+assert.ok(found, "real Acme row has 3 leads");
 assert.equal(await page.$$eval("#leads tbody tr", (r) => r.length), 3);
 await page.selectOption("#stageSel", "interested");
 assert.equal(await page.$$eval("#leads tbody tr", (r) => r.length), 1);
 if (shots) await page.screenshot({ path: join(shots, "team.png"), fullPage: true });
 
-// 3. Day+7 review: Acme leads (1 contacted... 3 replied, 1 interested = 3 + 2 + 15 + 10 = 30 points).
+// 3. Day+7 review: Acme 3 contacted + 3 replied x5 + 1 interested x15 = 33 points.
 await page.click('nav.tabs button[data-tab="review"]');
 const board = await page.$$eval("#board tbody tr", (r) => r.map((x) => x.innerText));
-assert.match(board[0], /Acme/); assert.match(board[0], /\b30\b/);
+assert.match(board[0], /Acme/); assert.match(board[0], /\b33\b/);
 assert.match(await page.textContent("#winner"), /Acme/);
-assert.match(await page.textContent("#summaryText"), /1\. Acme: 30 points/);
+assert.match(await page.textContent("#summaryText"), /1\. Acme: 33 points/);
 if (shots) await page.screenshot({ path: join(shots, "review.png"), fullPage: true });
 
 // 4. Hook health shows rejects.
 await page.click('nav.tabs button[data-tab="health"]');
 assert.match(await page.textContent("#rejects"), /bad_code/);
-assert.match(await page.textContent("#rejects"), /team_mismatch/);
+assert.match(await page.textContent("#silence"), /2 lemlist teams, same website/);
 await page.close();
 
 // 5. Approval needed first: banner with a button, which then loads.

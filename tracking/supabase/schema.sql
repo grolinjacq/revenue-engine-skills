@@ -10,6 +10,7 @@ create table if not exists cohorts (
   closes_at   timestamptz not null,             -- after this the hook answers 410 so lemlist disables it
   purge_at    timestamptz not null,             -- purge_due_cohorts() deletes the cohort's data after this
   review_days int not null default 7,           -- day+N review window, counted from each team's first send
+  purged      boolean not null default false,   -- data deleted; the row stays so old hooks still get 410
   created_at  timestamptz not null default now()
 );
 
@@ -18,11 +19,12 @@ create table if not exists teams (
   fork            text not null references cohorts(fork) on delete cascade,
   site            text not null,                -- website domain, lowercase, no www: the stable team key
   name            text not null,                -- startup name for display
-  lemlist_team_id text,                         -- bound on the first event; other teamIds are refused
+  lemlist_team_id text not null,                -- lemlist teamId: with site, the team key. Another lemlist
+                                                -- team using the same site gets its own row, flagged on the dashboard
   hidden          boolean not null default false, -- host can hide a test or duplicate team
   first_event_at  timestamptz,
   last_event_at   timestamptz,
-  unique (fork, site)
+  unique (fork, site, lemlist_team_id)
 );
 
 create table if not exists events (
@@ -104,26 +106,41 @@ create or replace function norm_site(s text) returns text language sql immutable
   select left(regexp_replace(regexp_replace(regexp_replace(lower(trim(coalesce(s,''))),
     '^[a-z]+://', ''), '^www\.', ''), '[/?#].*$|[^a-z0-9.-]', '', 'g'), 80) $$;
 
+-- Capped at 50 rows per cohort; further new (site, reason) pairs only bump the '(other)' row.
 create or replace function note_reject(p_fork text, p_site text, p_reason text) returns void
-language sql security definer set search_path = public as $$
-  insert into rejects (fork, site, reason) values (p_fork, left(coalesce(norm_site(p_site),''), 80), p_reason)
-  on conflict (fork, site, reason) do update set n = rejects.n + 1, last_at = now() $$;
+language plpgsql security definer set search_path = public as $$
+declare v_site text := case when p_site = '(any)' then p_site else left(coalesce(norm_site(p_site),''), 80) end;
+begin
+  if not exists (select 1 from rejects where fork = p_fork and site = v_site and reason = p_reason)
+     and (select count(*) from rejects where fork = p_fork) >= 50 then
+    v_site := '(other)';
+  end if;
+  insert into rejects (fork, site, reason) values (p_fork, v_site, p_reason)
+  on conflict (fork, site, reason) do update set n = rejects.n + 1, last_at = now();
+end $$;
 
 -- Called only by the lemlist-hook edge function (service role). `e` is already reduced to the
--- allowlisted fields. Returns ok | duplicate | ignored | closed | bad_code | bad_team | team_mismatch.
+-- allowlisted fields. Returns ok | duplicate | ignored | closed | bad_code | bad_team | full.
+-- The cohort code is shared, so the team key is (site, lemlist teamId): an event sent with someone
+-- else's site but another lemlist team lands in a separate row that the dashboard flags, so it can
+-- neither block nor add to the real team. Unknown or purged cohorts answer closed (410), which
+-- only switches off the caller's own hook.
 create or replace function ingest_lemlist_event(p_fork text, p_code text, p_site text, p_name text, e jsonb)
 returns text language plpgsql security definer set search_path = public as $$
 declare
   c cohorts; t teams; m record; v_at timestamptz; v_lead text; v_site text; v_rank int; v_rows int;
 begin
   select * into c from cohorts where fork = p_fork;
-  if not found or c.code_hash <> encode(sha256(convert_to(coalesce(p_code,''), 'UTF8')), 'hex') then
-    if found then perform note_reject(p_fork, p_site, 'bad_code'); end if;
+  if not found or c.purged then return 'closed'; end if;
+  if c.code_hash <> encode(sha256(convert_to(coalesce(p_code,''), 'UTF8')), 'hex') then
+    -- one row per cohort, whatever site was sent, so wrong-code traffic cannot grow the table
+    perform note_reject(p_fork, '(any)', 'bad_code');
     return 'bad_code';
   end if;
   if now() > c.closes_at then return 'closed'; end if;
+  if coalesce(e->>'teamId','') = '' then return 'ignored'; end if;
 
-  v_at := coalesce((e->>'createdAt')::timestamptz, now());
+  v_at := least(coalesce((e->>'createdAt')::timestamptz, now()), now() + interval '5 minutes');
   if v_at < c.opens_at then return 'ignored'; end if;
 
   select * into m from map_event(e->>'type');
@@ -132,14 +149,15 @@ begin
 
   v_site := norm_site(p_site);
   if v_site = '' or v_site !~ '\.' then perform note_reject(p_fork, p_site, 'bad_team'); return 'bad_team'; end if;
-  insert into teams (fork, site, name) values (p_fork, v_site, left(coalesce(nullif(trim(p_name),''), v_site), 80))
-    on conflict (fork, site) do nothing;
-  select * into t from teams where fork = p_fork and site = v_site;
-  if t.lemlist_team_id is null and e->>'teamId' is not null then
-    update teams set lemlist_team_id = e->>'teamId' where id = t.id;
-  elsif t.lemlist_team_id is distinct from e->>'teamId' then
-    perform note_reject(p_fork, v_site, 'team_mismatch');
-    return 'team_mismatch';
+  select * into t from teams where fork = p_fork and site = v_site and lemlist_team_id = left(e->>'teamId', 64);
+  if not found then
+    if (select count(*) from teams where fork = p_fork) >= 150 then
+      perform note_reject(p_fork, '(any)', 'full'); return 'full';
+    end if;
+    insert into teams (fork, site, name, lemlist_team_id)
+    values (p_fork, v_site, left(coalesce(nullif(trim(p_name),''), v_site), 80), left(e->>'teamId', 64))
+    on conflict (fork, site, lemlist_team_id) do nothing;
+    select * into t from teams where fork = p_fork and site = v_site and lemlist_team_id = left(e->>'teamId', 64);
   end if;
 
   v_lead := case when e->>'leadId' is null or m.flag = 'third_party_reply' then null
@@ -185,7 +203,8 @@ end $$;
 -- activity counts, campaigns, leads (company + stage only) and the last 60 events.
 create or replace function tracking_snapshot(p_fork text) returns jsonb language sql stable as $$
   with c as (select * from cohorts where fork = p_fork),
-  t as (select teams.* from teams join c using (fork) where not hidden),
+  t as (select teams.*, count(*) over (partition by site) > 1 as dup_site
+         from teams join c using (fork) where not hidden order by teams.id limit 150),
   launch as (select team_id, min(at) as first_send from events
              where team_id in (select id from t) and stage = 'contacted' group by team_id),
   lf as (select l.team_id,
@@ -223,7 +242,8 @@ create or replace function tracking_snapshot(p_fork text) returns jsonb language
     'opens_at', (select opens_at from c), 'closes_at', (select closes_at from c),
     'generated_at', now(),
     'teams', coalesce((select jsonb_agg(jsonb_build_object(
-        'site', t.site, 'name', t.name, 'first_send', launch.first_send, 'last_event', t.last_event_at,
+        'site', t.site, 'name', t.name, 'key', t.site || '/' || t.id, 'dup_site', t.dup_site,
+        'first_send', launch.first_send, 'last_event', t.last_event_at,
         'funnel', to_jsonb(lf) - 'team_id', 'window', to_jsonb(win) - 'team_id', 'activity', to_jsonb(act) - 'team_id',
         'campaigns', (select coalesce(jsonb_agg(jsonb_build_object('id', campaign_id, 'name', name, 'first_send', first_send_at)
                         order by first_send_at nulls last), '[]') from campaigns where team_id = t.id),
@@ -241,9 +261,14 @@ create or replace function tracking_snapshot(p_fork text) returns jsonb language
             join t on t.id = e.team_id), '[]'))
 $$;
 
+-- Deletes every team, event, lead, campaign and reject of cohorts past purge_at. The cohort row
+-- stays (code hash and dates only, marked purged) so hooks teams forgot to remove keep getting 410.
 create or replace function purge_due_cohorts() returns int language plpgsql security definer set search_path = public as $$
 declare n int; begin
-  delete from cohorts where purge_at < now(); get diagnostics n = row_count; return n;
+  delete from teams where fork in (select fork from cohorts where purge_at < now() and not purged);
+  delete from rejects where fork in (select fork from cohorts where purge_at < now() and not purged);
+  update cohorts set purged = true where purge_at < now() and not purged;
+  get diagnostics n = row_count; return n;
 end $$;
 
 -- Lock everything down: no access through the public API keys. The edge function uses the
