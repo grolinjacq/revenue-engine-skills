@@ -249,7 +249,7 @@ def build_context(cfg, secrets, market, home, data, run, missing):
                 "aria": it.get("aria", DEFAULT_ARIA.get(it.get("key"), str(it["label"]).lower())),
             })
         mins = s["minutes"]
-        start, end = (s["start"], s["end"]) if timed else ("<HH:MM>", "<HH:MM>")
+        start, end = (s["start"], s["end"]) if timed else ("<...>", "<...>")
         if not clock:
             for x in items:
                 x["at"] = f"min {x['off']}"
@@ -449,7 +449,7 @@ def check_cohort(cfg):
     errs = []
     for k in ("slug", "timezone", "timezone_label", "sessions"):
         if k not in cfg:
-            errs.append(f"missing key '{k}' (see kit/cohorts/madrid.yaml)")
+            errs.append(f"missing key '{k}' (give format + dates, or sessions; see kit/cohorts/madrid.yaml and kit/README.md)")
     if errs:
         return errs
     try:
@@ -645,6 +645,8 @@ def main():
         report.append(f"- WARNING: the demo run is {run['age_days']} days older than the session; before the event open the Clay tables and the lemlist draft from the deck and check they still exist (kit/README.md, dry run).")
 
     problems = [f"unknown value: {x}" for x in unknown_dates] + early
+    if not ctx.get("timed"):
+        report.append("- event.md: session times left as <...> on purpose (no start times in the cohort). The skill then says \"the time your host gave you\" and sets no stop time. Add `starts:` to the cohort to give it real times.")
     def collect(name, text, escaped=False):
         hits = set(m.group(0) for m in UNKNOWN.finditer(text) if '="' not in m.group(0))   # skip HTML tags
         if escaped:

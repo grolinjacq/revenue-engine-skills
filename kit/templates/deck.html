@@ -465,7 +465,7 @@ html body #chat:has(.composer){padding-bottom:3.6rem}
 <div class="spacer"></div>
 <div class="bar"></div>
 ⟦if has_launch_day⟧<h1>Tonight: check 5 leads by hand.</h1>
-<p class="lead">Keep your files. ⟦if clock⟧⟦day2.start⟧ tomorrow⟦else⟧Tomorrow⟦end⟧: you press Launch, in the room. ⟦if online⟧Questions in the chat, any time.⟦else⟧Questions: raise a hand, any time.⟦end⟧</p>⟦else⟧<h1>Launch your own campaign this week.</h1>
+<p class="lead">Keep your files. ⟦if clock⟧⟦day2.start⟧ tomorrow⟦else⟧Tomorrow⟦end⟧: you press Launch⟦if not online⟧, in the room⟦end⟧. ⟦if online⟧Questions in the chat, any time.⟦else⟧Questions: raise a hand, any time.⟦end⟧</p>⟦else⟧<h1>Launch your own campaign this week.</h1>
 <p class="lead">Check 5 leads by hand, keep the unsubscribe link on, then press Launch yourself. ⟦if online⟧Questions in the chat, any time.⟦else⟧Questions: raise a hand, any time.⟦end⟧</p>⟦end⟧
 <div class="spacer"></div>
 <div class="meta"><p>⟦host.name⟧ · ⟦host.org⟧</p><p class="muted">⟦event.partner_line⟧ · ⟦event.series⟧</p></div>
@@ -539,7 +539,7 @@ html body #chat:has(.composer){padding-bottom:3.6rem}
 <div class="go" style="grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px">
 <div><b>1</b><span>Check replies <small style="display:block;margin-top:6px">once a day, same time</small></span></div>
 <div><b>2</b><span>Paste a reply <small style="display:block;margin-top:6px">Claude drafts, you send</small></span></div>
-<div><b>3</b><span>"Stop" means stop <small style="display:block;margin-top:6px">out of every campaign, at once</small></span></div>
+<div><b>3</b><span>"Stop" means stop <small style="display:block;margin-top:6px">do-not-contact list at once, then out of lemlist</small></span></div>
 </div>
 </section></template>
 
@@ -558,8 +558,8 @@ html body #chat:has(.composer){padding-bottom:3.6rem}
 <img class="logo" src="__LOGO_LIGHT__" alt="⟦brand.alt⟧">
 <div class="spacer"></div>
 <div class="bar"></div>
-<h1>You're live.</h1>
-<p class="lead">From zero to a launched campaign in two sessions. Now the replies.</p>
+<h1>Live, or a date.</h1>
+<p class="lead">Launched by your own click, or a launch-by date and what’s left. Now the replies.</p>
 <div class="spacer"></div>
 <div class="meta"><p>⟦host.name⟧ · ⟦host.org⟧</p><p class="muted">⟦event.partner_line⟧ · ⟦event.series⟧</p></div>
 </section></template>

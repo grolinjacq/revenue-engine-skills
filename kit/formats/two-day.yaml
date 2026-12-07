@@ -1,5 +1,5 @@
 # Two-day format (Yerevan, Dec 2026; Geoffrey 7 Dec: "keep the 2-day format for the future").
-# Day 1 builds the paused campaign; day 2 the founder connects a mailbox and presses Launch, in the room.
+# Day 1 builds the paused campaign; day 2 the founder connects a mailbox and presses Launch.
 # Times are offsets in minutes from each day's start: a cohort may add start times, or leave them out
 # (the guide and deck then show "Day 1 · 90 min" with minute marks, and event.md leaves the times to the host).
 sessions:
@@ -10,7 +10,7 @@ sessions:
       - {key: setup, offset: 20, label: Set up (tab 1), flex: 20}
       - {key: start_here, offset: 40, label: "In your assistant, type: start here", flex: 45}
       - {key: stop, offset: 80, label: "Stop: download your files, tonight's 10-minute homework", flex: 10}
-    notes_html: "<p><b>Tonight, 10 minutes:</b> open 5 of your leads (LinkedIn or company site) and note any wrong person or company. Optional: connect your work mailbox in lemlist. <b>Don't launch tonight</b>: you launch tomorrow, in the room, by your own click. Keep the files Claude gave you: a new chat keeps nothing.</p>"
+    notes_html: "<p><b>Tonight, 10 minutes:</b> open 5 of your leads (LinkedIn or company site) and note any wrong person or company. Optional: connect your work mailbox in lemlist. <b>Don't launch tonight</b>: you launch on day 2, by your own click. Keep the files Claude gave you: a new chat keeps nothing.</p>"
   - kind: launch
     minutes: 90
     agenda:
