@@ -26,7 +26,7 @@ While it runs, three things are worth remembering (`help` shows them, plus the c
 
 Everything else, say in your own words and your own language ("email only", "change the persona", "resume" after uploading your files in a new chat). Three exact phrases change lemlist: `go, create paused, 24 leads` creates the campaign, paused, `go, add 6 leads` adds missing leads to your paused campaign, each with the number it shows you, and `go, update M3` puts a booking link you paste later into your paused campaign. `next`, `yes` or `ok` never create a campaign, and a bare `go` at the create step just shows the preview again. In the workshop you never deal with Clay credits: the run is sized to fit them: about 20 companies searched, every one enriched and scored, up to 10 kept (only strong matches, scoring 5, then 4; fewer if fewer match), 2 people at each (about 20 people), and up to two top-ups (each searches and scores 10 more companies and keeps at most 5 strong matches) if fewer than 15 people come back with an email.
 
-In the workshop, today's goal is the one in `event.md` (`goal`; in Tashkent the paused campaign, in the online Abu Dhabi session your scored prospect list and outreach plan, with the paused campaign for fast teams); the assistant keeps going through the campaign steps while time allows, and whatever doesn't fit, you finish at home. Typing `start` again asks whether to restart (your old files kept as `-v1`) or continue. Each playbook names its files with its own prefix (`expansion-leads.csv`), so switching never overwrites another playbook's work, and a switch waits until a campaign the assistant created reads paused or draft.
+In the workshop, today's goal is the one in `event.md` (`goal`; in Tashkent the paused campaign, in the online Abu Dhabi session your scored prospect list and outreach plan, with the paused campaign for fast teams; over two days in Yerevan, the paused campaign on day 1 and your own launch on day 2); the assistant keeps going through the campaign steps while time allows, and whatever doesn't fit, you finish at home. Typing `start` again asks whether to restart (your old files kept as `-v1`) or continue. Each playbook names its files with its own prefix (`expansion-leads.csv`), so switching never overwrites another playbook's work, and a switch waits until a campaign the assistant created reads paused or draft.
 
 ## For hosts: test the workspace in safe mode (no accounts)
 
@@ -53,7 +53,7 @@ Plain ChatGPT chat (without Codex) can't open this folder or run the skills: use
 
 ## In the workshop (in the room or online)
 
-Nothing is needed before the session: everything is handed out in the session, on the workshop's guide page (the access card). In the workshop, use the claude.ai route on that page: it needs no install, and installs on shared wifi or during a short online session are slow. The workshop's date, hours, time zone and goal are in `event.md`; the assistant reads them to know when to hand over your files. Follow `event.md` for lemlist: sign up through the workshop's link (on your access card) to start the 14-day trial; the code for the free month is added later, when you are ready to launch.
+Nothing is needed before the session: everything is handed out in the session, on the workshop's guide page (the access card). In the workshop, use the claude.ai route on that page: it needs no install, and installs on shared wifi or during a short online session are slow. The workshop's date, hours, time zone and goal are in `event.md`; the assistant reads them to know when to hand over your files. A two-day workshop adds a `session_2` line: day 1 ends with your files and a 10-minute homework (check 5 leads); on day 2 you upload the files (or open the same chat), type `resume`, connect your mailbox, run the final checks and press Launch in lemlist yourself. Follow `event.md` for lemlist: sign up through the workshop's link (on your access card) to start the 14-day trial; the code for the free month is added later, when you are ready to launch.
 
 ## Start (about 5 minutes)
 
@@ -106,14 +106,14 @@ Working on your company's real CRM? Your own CRM is always read-only here, and i
 
 ## Skills at a glance
 
-45 skills in `.claude/skills/` (Claude Code); the 35 engine skills are mirrored to `.agents/skills/` for Codex. The full list, with what each does, is in `SKILLS.md`.
+49 skills in `.claude/skills/` (Claude Code); the 39 engine skills are mirrored to `.agents/skills/` for Codex. The full list, with what each does, is in `SKILLS.md`.
 
 | Group | Skills |
 |---|---|
 | Start and setup | `gtm-start` (type `start`; also the claude.ai ZIP), `hackathon-setup` (the setup and sign-in steps `gtm-start` runs), `revenue-engine` (the loop, routing, safe mode, CSV import), `make-it-ours` |
 | Any CRM | `crm`, `crm-account-brief`, `crm-contact-lookup`, `crm-call-prep`, `crm-log-call`, `crm-lead-triage`, `crm-pipeline-pulse`, `crm-audit`, `crm-scoring-design`, `crm-duplicate-detector` |
 | HubSpot | `hubspot-crm`, `hubspot-account-brief`, `hubspot-lead-triage`, and HubSpot's official sales skills: `hubspot`, `hubspot-contact-lookup`, `hubspot-call-prep`, `hubspot-pipeline-pulse`, `hubspot-log-call`, `hubspot-daily-brief`, `hubspot-follow-up`, `hubspot-import-contacts`, `hubspot-onboarding` |
-| Clay | `clay-build-list`, plus the Clay plugin's own skills |
+| Clay | `clay-build-list` (ICP to a scored lead list), `clay-account-research` (research named accounts, why now), `clay-lookalikes` (companies like your best customers), `clay-signals` (companies with a fresh buying signal), `clay-enrich-list` (fill the gaps in a list you already have), plus the Clay plugin's own skills. All five are in the claude.ai ZIP too and ask before spending credits. |
 | Lemlist and copy | `lemlist-campaign`, `icp-definer`, `persona-definer`, `pain-identifier`, `trigger-finder`, `campaign-angle-finder`, `outbound-campaign-architect`, `copywriting-first-touch`, `copywriting-follow-up`, `copywriting-vp-sequence`, `copywriting-manager-sequence`, `copywriting-ic-sequence`, `linkedin-sequence`, `copywriting-analyzer`, `copywriting-refiner`, `reply-handler` |
 | Close the loop | `close-the-loop` |
 | Host tracker | `outreach-tracking` (after launch: connect the campaign to the host's live tracker) |
@@ -122,7 +122,7 @@ Working on your company's real CRM? Your own CRM is always read-only here, and i
 
 - `SKILLS.md`: every skill you can use, grouped by tool.
 - `USAGE.md`: when to call which skill, the flow for the session, and fixes when something breaks.
-- `event.md`: this workshop's settings (links, trials, default stack). Each workshop's settings file is kept in `forks/` (today `tashkent.md` and `abu-dhabi-2026-12.md`, the current one); `FORKING.md` explains how to make one.
+- `event.md`: this workshop's settings (links, trials, default stack). Each workshop's settings file is kept in `forks/` (today `tashkent.md`, `abu-dhabi-2026-12.md` and `yerevan-2026-12.md`, the current one, a two-day workshop); `FORKING.md` explains how to make one.
 - `tracking/`: the host's live outreach tracker (a Supabase webhook receiver and a dashboard page) that `outreach-tracking` connects teams to after launch. Off unless `event.md` sets `tracking_hook_url`; see `tracking/README.md`.
 - `samples/`: the made-up data safe mode runs on, with the expected results in `samples/README.md`.
 - `scripts/build-claudeai.py` builds the claude.ai ZIP (`dist/gtm-start.zip`); `scripts/build-codex.py` rebuilds the Codex copy (`AGENTS.md`, `.agents/skills/`). `.github/workflows/` checks the Codex copy on every push; the ZIP release workflow runs only when started by hand from the Actions tab, with a tag.

@@ -1,6 +1,6 @@
 ---
 name: clay-build-list
-description: "Turn an ICP into an enriched, scored lead list with Clay - find companies, find the right people at them, enrich with work email and LinkedIn, score fit 1 to 5 with a reason and a source, export a CSV. Use on 'build a list', 'find me 20 companies like', 'find the VP Sales at', 'get the rest of the people at', 'get me their emails', 'enrich these leads', 'score these accounts', 'who's hiring salespeople', 'ICP workflow in Clay', or as step 2 of revenue-engine. Not for a CSV from Apollo or another tool: revenue-engine normalises those."
+description: "Turn an ICP into an enriched, scored lead list with Clay - find companies, find the right people at them, enrich with work email and LinkedIn, score fit 1 to 5 with a reason and a source, export a CSV. Use on 'build a list', 'find me 20 companies like', 'find the VP Sales at', 'get the rest of the people at', 'get me their emails', 'score these accounts', 'ICP workflow in Clay', or as step 2 of revenue-engine. Not for a CSV from Apollo or another tool (revenue-engine normalises those), filling gaps in a list you have (clay-enrich-list), lookalikes of named customers (clay-lookalikes), buying signals such as who's hiring (clay-signals) or deep research on named accounts (clay-account-research)."
 ---
 
 # Clay: build the list
@@ -54,6 +54,6 @@ The first eleven columns are the contract every step reads; the three `fit_` col
 ## Advanced (for teams that want more)
 
 - Workspace functions: list the team's saved Clay functions (`routines`) and offer to add the useful ones to `saved_functions`, so every later run uses them without being asked.
-- Signals: filter companies on a trigger (hiring for sales roles, recent funding) and put the trigger in `personalization`.
-- Lookalikes: take the top 5 customers from the CRM and find similar companies, instead of filtering by firmographics.
+- Signals: companies with a dated trigger (hiring, funding, a new leader) are `clay-signals`.
+- Lookalikes: companies like your top customers are `clay-lookalikes`; its output feeds step 3 here (the people step).
 - The rest of the buying committee: given one account, find the next 2 or 3 people by title and add them to the same file.
