@@ -7,7 +7,7 @@ fork: ⟦slug⟧
 date: ⟦day1.date⟧
 session_start: ⟦if timed⟧⟦day1.start⟧⟦else⟧<...>   # unknown on purpose: start time of session 1, HH:MM ⟦timezone_label⟧, fill it in before the event if you want the skill to know it⟦end⟧
 timezone: ⟦engine.timezone_line⟧   # the event's local time; online events: the time zone attendees are told
-session_end: ⟦if timed⟧⟦day1.end⟧⟦else⟧<...>⟦end⟧   # ⟦if not timed⟧unknown on purpose: ⟦day1.minutes⟧ minutes after the start; ⟦end⟧hands-on ends ⟦t.stop⟧; the skill hands over files at the next step boundary after ⟦t.stop⟧
+session_end: ⟦if timed⟧⟦day1.end⟧⟦else⟧<...>⟦end⟧   # ⟦if not timed⟧unknown on purpose: ⟦day1.minutes⟧ minutes after the start; ⟦end⟧hands-on ends ⟦t.stop⟧; ⟦if timed⟧the skill hands over files at the next step boundary after ⟦t.stop⟧⟦else⟧nothing stops on its own: the founder types stop⟦end⟧
 ⟦each later_days⟧session_⟦.n⟧: ⟦.date⟧, ⟦.start⟧-⟦.end⟧, ⟦.kind⟧
 ⟦endeach⟧event: ⟦engine.event⟧
 host: ⟦engine.host⟧

@@ -285,9 +285,9 @@
    {
     "q": "When it's built?",
     "a": "Leave it as a draft for me",
-    "b": "Launch it now",
+    "b": "Show me where to press Launch",
     "ifBguard": true,
-    "ifB": "I don't launch from here. Creating is not launching: you check 5 leads, find their emails, connect your mailbox and press Launch in lemlist yourself. Building it as a draft."
+    "ifB": "Launch is your click in lemlist, after you check 5 leads, find their emails and connect your mailbox. I never launch from here. Building it as a draft first."
    }
   ],
   "steps2": [
