@@ -27,7 +27,7 @@ demo:
   company: Clausemate
   sender: Nadia
   market: gcc                       # kit/markets/<market>.yaml (Geoffrey, 7 Dec 2026: keep the GCC Clay workbook)
-  dataset: clausemate-gcc-2026-11-30   # <private>/datasets/<dataset>/
+  dataset: clausemate-gcc-2026-11-30-v2   # <private>/datasets/<dataset>/ (v2: employee bands as in the live Clay table)
 
 guide:
   group_word: group

@@ -40,6 +40,7 @@ deck:
   goal_note: "Matches the event brief:"
   thanks_note: "Thank the NEXUS team: they just covered ICP and channels, we now put it into practice."
 demo:
+  dataset: clausemate-gcc-2026-11-30   # v1, exactly as shown on 1 Dec
   deck_note: We picked the UAE and Saudi Arabia for this room; the real site sells in the US.
 engine:
   event: AI Sprint 6, GTM Hackathon with Plug and Play. NEXUS cohort, online, 1 Dec 2026 (after the NEXUS WS11 Go-to-Market Workshop)
