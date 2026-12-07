@@ -272,6 +272,18 @@ def build_context(cfg, secrets, market, home, data, run, missing):
     c["guide"].setdefault("example_country", "your target country")
     c["guide"].setdefault("mixed_lang_example", "a country with two business languages: titles in both")
     c["has_launch_day"] = any(x["launch"] for x in days)
+    # long-one-day: the launch session is after a break on the same date
+    same = bool(cfg.get("same_day")) or (c["multi_day"] and days[0]["date_obj"] not in DRAFT_DATES and days[1]["date_obj"] == days[0]["date_obj"])
+    c["same_day"] = same
+    c["ld"] = ({"tonight": "in the break", "Tonight": "In the break", "tomorrow": "after the break", "Tomorrow": "After the break",
+                "yesterday": "before the break", "Yesterday": "Before the break", "last_night": "in the break",
+                "yesterdays": "the first session’s", "Day1": "Session 1", "Day2": "Session 2"} if same else
+               {"tonight": "tonight", "Tonight": "Tonight", "tomorrow": "tomorrow", "Tomorrow": "Tomorrow",
+                "yesterday": "yesterday", "Yesterday": "Yesterday", "last_night": "last night",
+                "yesterdays": "yesterday’s", "Day1": "Day 1", "Day2": "Day 2"})
+    if same:
+        for x in days:
+            x["title"] = "Session" + x["title"][3:]
     keyed = {x["key"]: x for x in days[0]["items"]}
     mins = days[0]["minutes"]
     # hands-on minutes follow the agenda unless the cohort sets them
@@ -426,11 +438,16 @@ def apply_format(cfg):
     fp = os.path.join(KIT, "formats", f"{f}.yaml")
     if not os.path.exists(fp):
         return [f"format '{f}': no kit/formats/{f}.yaml"]
-    days = load_yaml(fp).get("sessions") or []
+    fy = load_yaml(fp)
+    days = fy.get("sessions") or []
     dates = cfg.get("dates") or []
+    if fy.get("same_date") and isinstance(dates, list) and len(dates) == 1:
+        dates = dates * len(days)   # e.g. long-one-day: both sessions on the one date
+        cfg["same_day"] = True
     starts = cfg.get("starts") or []
     if not isinstance(dates, list) or len(dates) != len(days):
-        return [f"format {f} has {len(days)} day(s): give dates as a list of {len(days)} (dates: [yyyy-mm-dd, ...])"]
+        n = 1 if fy.get("same_date") else len(days)
+        return [f"format {f} needs {n} date(s): give dates as a list of {n} (dates: [yyyy-mm-dd, ...])"]
     if starts and (not isinstance(starts, list) or len(starts) != len(days)):
         return [f"starts: give {len(days)} start times, or leave starts out"]
     out = []
@@ -513,8 +530,8 @@ def check_cohort(cfg):
     if len({bool(x.get("timed")) for x in cfg["sessions"] or []}) > 1:
         errs.append("sessions: give start times for every day or for none")
     dates = [x.get("date") for x in cfg["sessions"] or [] if isinstance(x.get("date"), dt.date)]
-    if dates != sorted(set(dates)):
-        errs.append("sessions: dates must be different and in order")
+    if dates != sorted(dates):
+        errs.append("sessions: dates must be in order")
     return errs
 
 
@@ -621,8 +638,8 @@ def main():
         s_["date"] = date_of(s_["date"], f"sessions day {i} date")
     d0 = cfg["sessions"][0]["date"]
     real = [x["date"] for x in cfg["sessions"] if x["date"] not in DRAFT_DATES]
-    if real != sorted(set(real)):
-        sys.exit("cohort file problems:\n- sessions: dates must be different and in order")
+    if real != sorted(real):
+        sys.exit("cohort file problems:\n- sessions: dates must be in order")
     data, run, blocks, comps, people = load_dataset(ds_path, d0)
     if d0 in DRAFT_DATES:
         run["when"], run["when_paren"] = f"on {run['date_short']}", f"on {run['date_short']}"
