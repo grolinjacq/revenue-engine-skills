@@ -385,13 +385,18 @@ html body #chat:has(.composer){padding-bottom:3.6rem}
 
 <template data-slide="goal"><section>
 <img class="logo" src="__LOGO_DARK__" alt="⟦brand.alt⟧">
-<p class="eyebrow">Your goal · ⟦deck.hands_on_minutes⟧ minutes hands-on</p>
-<h2>Leave with a prospect list<br>and a plan to reach them.</h2>
+<p class="eyebrow">Your goal · ⟦if has_launch_day⟧⟦guide.hands_on_minutes⟧⟦else⟧⟦deck.hands_on_minutes⟧⟦end⟧ minutes hands-on</p>
+⟦if has_launch_day⟧<h2>Leave with a paused campaign,<br>ready to launch ⟦ld.on_day2⟧.</h2>
+<div class="kpis">
+<div class="kpi"><p class="v">~20</p><p class="l">prospects who fit, ranked: who to approach first</p></div>
+<div class="kpi"><p class="v">1</p><p class="l">email + LinkedIn sequence: the messages to test</p></div>
+<div class="kpi"><p class="v">1</p><p class="l">paused campaign in lemlist: you press Launch ⟦ld.on_day2⟧</p></div>
+</div>⟦else⟧<h2>Leave with a prospect list<br>and a plan to reach them.</h2>
 <div class="kpis">
 <div class="kpi"><p class="v">20+</p><p class="l">prospects who fit, ranked: who to approach first</p></div>
 <div class="kpi"><p class="v">1</p><p class="l">email + LinkedIn sequence: the messages to test</p></div>
 <div class="kpi"><p class="v" style="color:#070E34">+1</p><p class="l">stretch: a draft campaign in lemlist</p></div>
-</div>
+</div>⟦end⟧
 </section></template>
 
 ⟦if multi_day⟧<template data-slide="agenda"><section>
@@ -407,7 +412,7 @@ html body #chat:has(.composer){padding-bottom:3.6rem}
 <p class="eyebrow">You stay in control</p>
 <h2>Nothing leaves without you.</h2>
 <div class="rules">
-<div><b>01</b><span>Claude asks before it spends credits.</span></div>
+<div><b>01</b><span>Clay runs at a small, fixed size.</span></div>
 <div><b>02</b><span>The campaign is saved as a draft.</span></div>
 <div><b>03</b><span>You check 5 leads, then press Launch.</span></div>
 </div>
@@ -449,7 +454,7 @@ html body #chat:has(.composer){padding-bottom:3.6rem}
 <div class="node on"><p class="t">Draft</p><p class="s">Not launched</p></div>
 </div>
 <div class="spacer"></div>
-<p class="lead">Same path, your startup. Prospect list first, the draft campaign if you have time.</p>
+<p class="lead">⟦if has_launch_day⟧Same path, your startup. ⟦ld.Day1⟧ ends with your campaign paused in lemlist.⟦else⟧Same path, your startup. Prospect list first, the draft campaign if you have time.⟦end⟧</p>
 </section></template>
 
 <template data-slide="yourturn"><section class="violet">
@@ -473,7 +478,7 @@ html body #chat:has(.composer){padding-bottom:3.6rem}
 <div class="spacer"></div>
 <div class="bar"></div>
 ⟦if has_launch_day⟧<h1>⟦ld.Tonight⟧: check 5 leads by hand.</h1>
-<p class="lead">Keep your files. ⟦if clock⟧⟦day2.start⟧ ⟦ld.tomorrow⟧⟦else⟧⟦ld.Tomorrow⟧⟦end⟧: you press Launch⟦if not online⟧, in the room⟦end⟧. ⟦if online⟧Questions in the chat, any time.⟦else⟧Questions: raise a hand, any time.⟦end⟧</p>⟦else⟧<h1>Launch your own campaign this week.</h1>
+<p class="lead">⟦if timed⟧Keep your files.⟦else⟧Finish your current step, type stop, and download your files.⟦end⟧ ⟦if clock⟧⟦day2.start⟧ ⟦ld.tomorrow⟧⟦else⟧⟦ld.Tomorrow⟧⟦end⟧: you press Launch⟦if not online⟧, in the room⟦end⟧. ⟦if online⟧Questions in the chat, any time.⟦else⟧Questions: raise a hand, any time.⟦end⟧</p>⟦else⟧<h1>Launch your own campaign this week.</h1>
 <p class="lead">Check 5 leads by hand, keep the unsubscribe link on, then press Launch yourself. ⟦if online⟧Questions in the chat, any time.⟦else⟧Questions: raise a hand, any time.⟦end⟧</p>⟦end⟧
 <div class="spacer"></div>
 <div class="meta"><p>⟦host.name⟧ · ⟦host.org⟧</p><p class="muted">⟦event.partner_line⟧ · ⟦event.series⟧</p></div>
@@ -513,6 +518,7 @@ html body #chat:has(.composer){padding-bottom:3.6rem}
 <div style="flex-direction:row;align-items:center;gap:36px;padding:28px 40px"><b>2</b><span>Type <b style="font-size:inherit">resume</b> <small style="display:block;margin-top:6px">not finished ⟦ld.yesterday⟧? It finishes the build first</small></span></div>
 <div style="flex-direction:row;align-items:center;gap:36px;padding:28px 40px"><b>3</b><span>Answer A <small style="display:block;margin-top:6px">six short launch steps</small></span></div>
 </div>
+<p class="lead" style="margin-top:28px;font-size:32px">Missed ⟦ld.day1⟧? Set up (tab 1), then type <b style="font-size:inherit">start here</b>: build to paused, launch if time is left, else at home.</p>
 </section></template>
 
 <template data-slide="d2-ready"><section>
@@ -520,9 +526,9 @@ html body #chat:has(.composer){padding-bottom:3.6rem}
 <p class="eyebrow">Ready to send</p>
 <h2>Final checks before your click.</h2>
 <div class="flow" style="margin-top:64px">
-<div class="node"><p class="t">Mailbox</p><p class="s">Your work email</p></div><div class="conn"></div>
+<div class="node"><p class="t">Mailbox</p><p class="s">Your work email, as sender</p></div><div class="conn"></div>
 <div class="node"><p class="t">Clean list</p><p class="s">Wrong leads out</p></div><div class="conn"></div>
-<div class="node"><p class="t">Preview</p><p class="s">3 real emails</p></div><div class="conn"></div>
+<div class="node"><p class="t">Preview</p><p class="s">3 real emails + unsubscribe link</p></div><div class="conn"></div>
 <div class="node on"><p class="t">Ready</p><p class="s">lemlist's check + trial end date</p></div>
 </div>
 <div class="spacer"></div>

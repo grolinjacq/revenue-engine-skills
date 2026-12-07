@@ -223,7 +223,7 @@
   ],
   "asks": [
    {
-    "q": "Finding work emails costs Clay credits. Start with LinkedIn only?",
+    "q": "For this demo: start with LinkedIn only, or find work emails too?",
     "a": "LinkedIn only for now",
     "b": "Find emails too",
     "ifB": "(This is a scripted demo, so it carries on with answer A. In your own chat, B works too.)"
