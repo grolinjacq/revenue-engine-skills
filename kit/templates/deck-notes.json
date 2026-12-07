@@ -17,7 +17,7 @@
  "engine": [
   "~60 s. Claude drives Clay and lemlist; you only talk to Claude.",
   "Claude thinks and drives. Clay finds companies and the right people, with work emails. lemlist runs email + LinkedIn steps.",
-  "A CRM is optional: if you have one (HubSpot or a spreadsheet), replies loop back to it. Check your Clay credit balance in the guide: a full list costs credits."
+  "A CRM is optional: if you have one (HubSpot or a spreadsheet), replies loop back to it. The first campaign runs Clay at a small, fixed size; a new Clay account through the guide's link gets the workshop credits."
  ],
  "goal": [
   "~45 s. ⟦deck.goal_note⟧ ⟦if has_launch_day⟧a paused lemlist campaign of about 20 people, launched ⟦ld.on_day2⟧ by your own click.⟦else⟧a prospect list and a concrete plan for your first outreach.⟦end⟧",
@@ -28,7 +28,7 @@
   "⟦if multi_day⟧⟦if has_launch_day⟧⟦ld.Day1⟧ builds the paused campaign. ⟦ld.Day2⟧: connect the work mailbox, check, and press Launch⟦if not online⟧ in the room⟦end⟧. Nobody launches ⟦ld.on_day1⟧.⟦else⟧Walk through the days: what each one adds. Nobody launches in the room.⟦end⟧⟦end⟧"
  ],
  "control": [
-  "~45 s. The Clay search is sized to fit the free workshop credits: Claude never goes past that size or buys credits.",
+  "~45 s. The first campaign runs Clay at a small, fixed size: Claude never goes past it or buys credits.",
   "The campaign is saved as a draft. If a box asks to launch, start, send or connect a mailbox: deny. Never click 'Always allow'.",
   "Before launch you check 5 leads by hand. Launch is your click, inside lemlist, ⟦if has_launch_day⟧⟦ld.on_day2⟧⟦if not online⟧, in the room⟦end⟧⟦else⟧later⟦end⟧.",
   "Business contacts only, lemlist's unsubscribe link stays on, and check the rules where your prospects are before you launch."
@@ -55,14 +55,14 @@
   "We start with one buyer. Prove it works, then copy it."
  ],
  "companies-chat": [
-  "Point at the question: Claude checks with you before it narrows the list. The credit question comes at the next step.",
+  "Point at the question: Claude checks with you before it narrows the list.",
   "~1:30. This is a replay of a real run I did⟦if show.when⟧ ⟦run.when_paren⟧⟦end⟧: real Clay search, real companies. ⟦d.found⟧ on the first page, ⟦d.companies⟧ pass both checks.",
   "Scores are fit for the made-up Clausemate, not a judgement of these companies. Click Open in Clay to show the real table, then come back to this tab.",
   "⟦if run.bands⟧Clay sizes companies in bands, so a 51-200 or 1,001-5,000 band can overlap the 150 to 2,000 range. The 'what they do' line is our one-line summary; Clay files most of them as IT Services.⟦end⟧"
  ],
  "people-chat": [
   "At most one person per company: the CFO or Head of Finance. Real people, public B2B profiles. ⟦d.people⟧ found for ⟦d.companies⟧ companies.",
-  "LinkedIn only for now: finding emails costs Clay credits, so Claude asks first. It also skips anyone already in a lemlist campaign, plus past no's and opt-outs.",
+  "LinkedIn only for this demo: in your own chat, approving the companies table starts the people and email lookup. Claude also skips anyone already in a lemlist campaign, plus past no's and opt-outs.",
   "Before any launch: open 5 of these by hand and check they are real and right.",
   "~1:30. Real people, shown as first name and surname initial; the sender name ⟦demo.sender⟧ is made up. No emails collected, nothing sent; ⟦run.cleanup_note⟧ Please no screenshots of this view.",
   "No CRM? Skip that check: Claude dedupes against your own list."
@@ -101,12 +101,12 @@
  "d2-resume": [
   "⟦if has_launch_day⟧Same chat as ⟦ld.yesterday⟧ if you can. New chat: upload every file from ⟦ld.yesterday⟧, then type resume.⟦end⟧",
   "⟦if has_launch_day⟧No files? The assistant finds your campaign in lemlist and asks you to confirm it's yours.⟦end⟧",
-  "⟦if has_launch_day⟧Not finished ⟦ld.yesterday⟧: resume finishes the build, then the launch steps. Missed ⟦ld.day1⟧ entirely: Set up (tab 1), then start here; they build today and launch at home by the date the assistant gives.⟦end⟧"
+  "⟦if has_launch_day⟧Not finished ⟦ld.yesterday⟧: resume finishes the build, then the launch steps. Missed ⟦ld.day1⟧ entirely: Set up (tab 1), then start here; they build to the paused campaign, launch today only if time is left, otherwise at home.⟦end⟧"
  ],
  "d2-ready": [
-  "⟦if has_launch_day⟧Step 1 mailbox: connect your work email in lemlist yourself. Gmail or a brand-new domain lands in spam: the assistant tells you and you decide.⟦end⟧",
+  "⟦if has_launch_day⟧Step 1 mailbox: connect your work email in lemlist yourself, then make it this campaign's sender (go, add sender, or Settings > Senders in lemlist). Gmail or a brand-new domain lands in spam: the assistant tells you and you decide.⟦end⟧",
   "⟦if has_launch_day⟧Step 2 clean list: wrong leads, opt-outs, bounces removed, by name, on your go.⟦end⟧",
-  "⟦if has_launch_day⟧Step 3 preview: three real emails. Step 4: lemlist's readiness check must pass.⟦end⟧",
+  "⟦if has_launch_day⟧Step 3 preview: three real emails, and lemlist's unsubscribe link in every email step (the founder adds it: + Add > Add unsubscribe link). Step 4: lemlist's readiness check must pass.⟦end⟧",
   "⟦if has_launch_day⟧Admin approval stuck after about 8 minutes? ⟦p.Ask⟧. Worst case you launch at home.⟦end⟧",
   "⟦if has_launch_day⟧On the lemlist trial, the readiness step also gives the trial end date.⟦end⟧"
  ],

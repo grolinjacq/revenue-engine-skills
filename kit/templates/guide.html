@@ -409,10 +409,10 @@ details.more>*:not(summary){margin-top:8px}
 <h2 id="s2">lemlist: free trial now, free month later</h2>
 <ol>
 <li>Create your account through the ⟦offers.lemlist_via⟧ link with your <b>work email</b> (no company email? use a personal one):<br><a class="btn inl" href="⟦secret.lemlist_signup_url⟧" target="_blank" rel="noopener">lemlist offer</a><br>This starts lemlist’s free trial; no card needed. Don’t create a second account with the same email. Note your lemlist team name: you pick it in step 3.</li>
-<li><b>At home, not now:</b> the free month, with the workshop code. Skip this ⟦p.during⟧.
+<li>⟦if has_launch_day⟧<b>Usually not needed:</b> the free month, with the workshop code. Only if your lemlist trial ends before your campaign’s last message; the assistant checks that date with you at launch step 4.⟦else⟧<b>At home, not now:</b> the free month, with the workshop code. Skip this ⟦p.during⟧.⟦end⟧
 <details class="more"><summary>How to add the code, the card and the renewal date</summary><p>In lemlist, Settings, then Billing &amp; Users, then Subscription, Manage. Use the coupon button at the top right, enter the code, and pick <b>Multichannel, Monthly</b>.</p>
 <div class="copyrow" style="margin-top:8px"><code id="lm-code">⟦secret.lemlist_code⟧</code><button type="button" data-copy="lm-code">Copy code</button></div>
-<p>The free trial runs 14 days from sign-up, so add the code later, when you are ready to launch. Applying the code asks for a card. Before you confirm, check that the total shows the code applied, and put the renewal date (one month later) in your calendar. It then renews at about $109 a month plus tax unless you downgrade or cancel under Billing &amp; Users. Code refused, or you’d rather not add a card? Stay on the free trial and launch within it. Gmail and other personal addresses don’t get the trial’s free credits. Already have a lemlist account for your company? Use it and skip the offer, which is for new teams only. What it all costs after the free period: <a href="#stack">⟦if has_launch_day⟧6⟦else⟧5⟦end⟧. Stack and costs</a>.</p></details></li>
+<p>⟦if has_launch_day⟧The free trial runs 14 days from sign-up, which usually covers a campaign launched ⟦ld.on_day2⟧. Add the code only if launch step 4 shows the trial ends first.⟦else⟧The free trial runs 14 days from sign-up, so add the code later, when you are ready to launch.⟦end⟧ Applying the code asks for a card. Before you confirm, check that the total shows the code applied, and put the renewal date (one month later) in your calendar. It then renews at about $109 a month plus tax unless you downgrade or cancel under Billing &amp; Users. Code refused, or you’d rather not add a card? Stay on the free trial and launch within it. Gmail and other personal addresses don’t get the trial’s free credits. Already have a lemlist account for your company? Use it and skip the offer, which is for new teams only. What it all costs after the free period: <a href="#stack">⟦if has_launch_day⟧6⟦else⟧5⟦end⟧. Stack and costs</a>.</p></details></li>
 <li><b>Short on time?</b> Clay comes first. lemlist is only needed for the paused campaign at the end: if it isn’t connected when the assistant asks, answer B and carry on; you connect it at home.</li>
 <li>⟦if has_launch_day⟧⟦ld.Day1⟧: don’t connect a mailbox ⟦p.during⟧, even if lemlist’s onboarding asks (skip that step; ⟦ld.tonight⟧ is optional). ⟦ld.Day2⟧: you connect the work mailbox you already send from (Google or Outlook)⟦if not online⟧ in the room⟦end⟧, with the host. A brand-new address lands in spam.⟦else⟧Don’t connect any mailbox ⟦p.during⟧, even if lemlist’s onboarding asks (skip that step). Only after the paused campaign is checked, connect the work mailbox you already send from (Google or Outlook). A brand-new address lands in spam.⟦end⟧</li>
 </ol>
@@ -504,7 +504,7 @@ details.more>*:not(summary){margin-top:8px}
 <li class="stp"><details>
 <summary class="stp-h"><span class="tag">About you</span><h4>The assistant reads your website and checks it with you</h4><span class="time">5 to 10 min</span></summary>
 <dl>
-<dt>Assistant</dt><dd>Asks for your website, reads it (about a minute), then checks what it understood in <b>5 quick points, one per message</b>: what you sell, who buys it and your proof, your target for today, who to contact, and your angle (the one problem you open with). Then your tools and your goal. Early on it also asks what time it is for you (see “Also asked” below).</dd>
+<dt>Assistant</dt><dd>Asks for your website, reads it (about a minute), then checks what it understood in <b>5 quick points, one per message</b>: what you sell, who buys it and your proof, your target for today, who to contact, and your angle (the one problem you open with). Then your tools and your goal.⟦if timed⟧ Early on it also asks what time it is for you (see “Also asked” below).⟦end⟧</dd>
 <dt>You</dt><dd>Answer A when a point is right, or correct it. Short on time? At point 1 type <code>all good</code>. The assistant lists all five: read the target and who to contact, then answer A.</dd>
 <dt>You get</dt><dd><code>team-profile.md</code>: your company, website, tools and goal in one file.</dd>
 </dl>
@@ -643,7 +643,7 @@ details.more>*:not(summary){margin-top:8px}
 </section>⟦if has_launch_day⟧
 <!-- ================= DAY 2: LAUNCH (two-day format only) ================= -->
 <section class="tab" id="tab-launch" data-tab="launch" role="tabpanel" aria-labelledby="t-launch" hidden>
-<div class="purpose"><p class="eyebrow">What this is for</p><p>⟦ld.Yesterday⟧ you built it. Now it goes live, by your own click. Same chat, or a new chat with ⟦ld.yesterdays⟧ files uploaded: type <code>resume</code>. No files? Open ⟦ld.yesterdays⟧ chat and download them first. Missed ⟦ld.day1⟧? Set up first (tab 1), then type <code>start here</code>: you build today and launch at home by the date the assistant gives you.</p></div>
+<div class="purpose"><p class="eyebrow">What this is for</p><p>⟦ld.Yesterday⟧ you built it. Now it goes live, by your own click. Same chat, or a new chat with ⟦ld.yesterdays⟧ files uploaded: type <code>resume</code>. No files? Open ⟦ld.yesterdays⟧ chat and download them first. Missed ⟦ld.day1⟧? Set up first (tab 1), then type <code>start here</code>: you build up to the paused campaign today and launch now if time is left, otherwise at home by the date the assistant gives you.</p></div>
 
 <section class="panel" aria-labelledby="d2-h">
 <h2 id="d2-h">⟦ld.Day2⟧ · Launch: six steps</h2>
@@ -651,7 +651,7 @@ details.more>*:not(summary){margin-top:8px}
 <li class="stp"><details>
 <summary class="stp-h"><span class="tag">Step 1 of 6</span><h4>Your sending mailbox</h4></summary>
 <dl>
-<dt>Assistant</dt><dd>Checks which mailbox lemlist will send from.</dd>
+<dt>Assistant</dt><dd>Checks which mailbox lemlist will send from, and whether it is this campaign’s sender. Type <code>go, add sender</code> to make your connected mailbox the sender (or in lemlist: the campaign’s Settings &gt; Senders).</dd>
 <dt>You</dt><dd>Connect your work email in lemlist yourself. ⟦p.Ask⟧ if your company admin must approve it.</dd>
 <dt>You get</dt><dd>The mailbox named, and a plain warning if it is Gmail or a brand-new domain.</dd>
 </dl>
@@ -668,7 +668,7 @@ details.more>*:not(summary){margin-top:8px}
 <summary class="stp-h"><span class="tag">Step 3 of 6</span><h4>Three previews, then practise one reply</h4></summary>
 <dl>
 <dt>Assistant</dt><dd>Checks the copy for placeholders and shows 3 real emails. Once the practice reply is in, it drafts the answer with your booking link and saves it as a template with no prospect text. Practice stays in the chat: it is never a real lead’s words.</dd>
-<dt>You</dt><dd>A, if the emails look right. Then a neighbour reads your first email and types one reply in your chat, starting with <code>PRACTICE</code>. No neighbour? Type the sample reply from the host’s screen, or the reply you fear most.</dd>
+<dt>You</dt><dd>A, if the emails look right. Every email step needs lemlist’s unsubscribe link: if one is missing, add it in lemlist (+ Add &gt; Add unsubscribe link). Then a neighbour reads your first email and types one reply in your chat, starting with <code>PRACTICE</code>. No neighbour? Type the sample reply from the host’s screen, or the reply you fear most.</dd>
 <dt>You get</dt><dd>No surprises in anyone’s inbox, and your first answer ready.</dd>
 </dl>
 </details></li>
@@ -751,9 +751,10 @@ details.more>*:not(summary){margin-top:8px}
 <li><code>dnc.csv</code>: who must never be contacted</li>
 <li>The leads CSV: the people in your campaign</li>
 <li>The sequence file: every message</li>
-<li><code>pending.csv</code>: leads still waiting for a check</li>
+<li><code>pending.csv</code>: leads left out for now (no email, LinkedIn only, invalid, referrals)</li>
+<li><code>crm-import.csv</code>: only if you have a CRM</li>
 </ul>
-<p class="muted small">⟦ld.Day2⟧ adds <code>loop-card.md</code>, <code>daily-log.md</code> and <code>reply-library.md</code>. Keep the newest copy of each file: a new chat keeps nothing. On a free Claude plan, download your files after every step: the chat can hit its usage limit before the stop.</p>⟦else⟧<li>The leads CSV: the people in your campaign</li>
+<p class="muted small">⟦ld.Day2⟧ adds <code>loop-card.md</code>, <code>daily-log.md</code>, <code>reply-library.md</code> and <code>v2-plan.md</code>. Keep the newest copy of each file: in a chat app, a new chat keeps nothing. On a free Claude plan, download your files after every step: the chat can hit its usage limit before the stop.</p>⟦else⟧<li>The leads CSV: the people in your campaign</li>
 <li>The sequence file: every message</li>
 </ul>⟦end⟧
 <p class="note">⟦if has_launch_day⟧<b>⟦ld.Tonight⟧:</b> check 5 people by hand. <b>⟦ld.Day2⟧:</b> connect your work mailbox and LinkedIn in lemlist, then press Launch.⟦else⟧<b>Homework before you launch:</b> connect your work mailbox and LinkedIn in lemlist, check 5 people by hand, then press Launch.⟦end⟧</p>
@@ -1414,7 +1415,7 @@ Use a different fact in every note. Then check them against a quality list and f
     <div class="tile"><span class="tile-k">Later, on a budget</span><b>$69 to $89<small>/mo</small></b><span>lemlist Email + Clay Free. Email only, a few new leads a month.</span></div>
     <div class="tile"><span class="tile-k">Later, same stack as the workshop</span><b>$294 to $314<small>/mo</small></b><span>lemlist Multichannel + Clay Launch, assistant free or $20.</span></div>
   </div>
-  <p class="note"><b>The only charge you can trigger today:</b> applying the lemlist code asks for a card, and the plan renews at about $109 a month unless you cancel. Skip the code ⟦p.during⟧⟦if has_launch_day⟧, unless your lemlist trial ends before your campaign’s last message: the assistant checks that date with you before Launch⟦end⟧.</p>
+  <p class="note"><b>The only charge you can trigger today:</b> applying the lemlist code asks for a card, and the plan renews at about $109 a month unless you cancel. ⟦if has_launch_day⟧Add the code only if your lemlist trial ends before your campaign’s last message: the assistant checks that date with you at launch step 4.⟦else⟧Skip the code ⟦p.during⟧.⟦end⟧</p>
 </section>
 
 <section class="panel" aria-labelledby="free-h">
