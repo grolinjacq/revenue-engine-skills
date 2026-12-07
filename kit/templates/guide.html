@@ -298,7 +298,7 @@ details.more>*:not(summary){margin-top:8px}
 <div>
 <p class="eyebrow">⟦event.eyebrow⟧</p>
 <h1>⟦event.title⟧</h1>
-<p class="lead">⟦if prework⟧Before ⟦t.start⟧: do tab 1, Set up (about ⟦guide.setup_minutes⟧ minutes), so the session goes to your own prospect list. After the demo, come back here and type start here.⟦else⟧Everything for ⟦if has_launch_day⟧both days⟦else⟧today’s workshop⟦end⟧, in the order you need it.⟦end⟧ For this ⟦guide.group_word⟧ only: please don’t share this page or its links publicly.</p>
+<p class="lead">⟦if prework⟧Before ⟦t.start⟧: do tab 1, Set up (about ⟦guide.setup_minutes⟧ minutes), so the session goes to your own prospect list. After the demo, come back here and type start here.⟦else⟧Everything for ⟦if has_launch_day⟧⟦if same_day⟧both sessions⟦else⟧both days⟦end⟧⟦else⟧today’s workshop⟦end⟧, in the order you need it.⟦end⟧ For this ⟦guide.group_word⟧ only: please don’t share this page or its links publicly.</p>
 </div>
 <section class="strip" aria-label="Session details">
 ⟦if show.when⟧<div><p class="k">When</p><p class="v">⟦when.guide⟧</p></div>
@@ -313,8 +313,8 @@ details.more>*:not(summary){margin-top:8px}
 <div class="wrap" role="tablist">
 <a href="#start" role="tab" id="t-start" aria-controls="tab-start" aria-selected="true">Start here</a>
 <a href="#setup" role="tab" id="t-setup" aria-controls="tab-setup" aria-selected="false">1. Set up</a>
-<a href="#skill" role="tab" id="t-skill" aria-controls="tab-skill" aria-selected="false">2. ⟦if has_launch_day⟧Day 1 · Build⟦else⟧How the workshop works⟦end⟧</a>
-⟦if has_launch_day⟧<a href="#launch" role="tab" id="t-launch" aria-controls="tab-launch" aria-selected="false">3. Day 2 · Launch</a>
+<a href="#skill" role="tab" id="t-skill" aria-controls="tab-skill" aria-selected="false">2. ⟦if has_launch_day⟧⟦ld.Day1⟧ · Build⟦else⟧How the workshop works⟦end⟧</a>
+⟦if has_launch_day⟧<a href="#launch" role="tab" id="t-launch" aria-controls="tab-launch" aria-selected="false">3. ⟦ld.Day2⟧ · Launch</a>
 ⟦end⟧<a href="#first" role="tab" id="t-first" aria-controls="tab-first" aria-selected="false">⟦if has_launch_day⟧4⟦else⟧3⟦end⟧. Your first campaign</a>
 <a href="#more" role="tab" id="t-more" aria-controls="tab-more" aria-selected="false">⟦if has_launch_day⟧5⟦else⟧4⟦end⟧. More playbooks</a>
 <a href="#stack" role="tab" id="t-stack" aria-controls="tab-stack" aria-selected="false">⟦if has_launch_day⟧6⟦else⟧5⟦end⟧. Stack and costs</a>
@@ -329,12 +329,12 @@ details.more>*:not(summary){margin-top:8px}
 
 <section class="panel" aria-labelledby="map-h">
 <h2 id="map-h">What you build today</h2>
-<ol class="fit" aria-label="Your website goes to your assistant with the skill, which uses Clay to find companies and people, then creates a paused email and LinkedIn campaign in lemlist. You press Launch yourself, ⟦if has_launch_day⟧on day 2⟦else⟧later⟦end⟧.">
+<ol class="fit" aria-label="Your website goes to your assistant with the skill, which uses Clay to find companies and people, then creates a paused email and LinkedIn campaign in lemlist. You press Launch yourself, ⟦if has_launch_day⟧⟦ld.on_day2⟧⟦else⟧later⟦end⟧.">
 <li class="fit-b you"><span class="fit-n" aria-hidden="true"></span><span class="fit-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg></span><span class="fit-k">You</span><b>Your website</b><span class="d">and a few answers</span></li>
 <li class="fit-b acc"><span class="fit-n" aria-hidden="true"></span><span class="fit-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span><span class="fit-k">Your assistant + skill</span><b>Asks, then builds</b><span class="d">You answer A, B or C</span></li>
 <li class="fit-b clay"><span class="fit-n" aria-hidden="true"></span><span class="fit-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></span><span class="fit-k">Clay</span><b>Finds companies and people</b><span class="d">with work emails</span></li>
 <li class="fit-b lem"><span class="fit-n" aria-hidden="true"></span><span class="fit-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></span><span class="fit-k">lemlist</span><b>Email + LinkedIn campaign</b><span class="d">created, paused, not sending</span></li>
-<li class="fit-b goal"><span class="fit-n" aria-hidden="true"></span><span class="fit-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 5.5v13l11-6.5z"/></svg></span><span class="fit-k">You, ⟦if has_launch_day⟧day 2⟦else⟧later⟦end⟧</span><b>Press Launch</b><span class="d">The assistant never does</span></li>
+<li class="fit-b goal"><span class="fit-n" aria-hidden="true"></span><span class="fit-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 5.5v13l11-6.5z"/></svg></span><span class="fit-k">You, ⟦if has_launch_day⟧⟦ld.day2⟧⟦else⟧later⟦end⟧</span><b>Press Launch</b><span class="d">The assistant never does</span></li>
 </ol>
 <p class="fit-foot"><span>About ⟦guide.hands_on_minutes⟧ minutes hands-on</span><span>Scored prospect list</span><span>First outreach plan</span></p>
 </section>
@@ -347,7 +347,7 @@ details.more>*:not(summary){margin-top:8px}
 ⟦endeach⟧</div>⟦if .notes_html⟧
 <div class="day-notes">⟦.notes_html⟧</div>⟦end⟧⟦endeach⟧
 <ul>
-<li><b>Aim today:</b> ⟦guide.aim⟧ ⟦if has_launch_day⟧Day 1 builds your paused campaign; unfinished steps continue at the start of day 2.⟦else⟧The full path takes about 90 minutes and the hands-on part is about ⟦guide.hands_on_minutes⟧, so most founders finish at home with the files the assistant gives them.⟦end⟧⟦if prior.name⟧ Have your ideal-customer notes from the ⟦prior.name⟧ at hand: they save the most time.⟦end⟧</li>
+<li><b>Aim today:</b> ⟦guide.aim⟧ ⟦if has_launch_day⟧⟦ld.Day1⟧ builds your paused campaign; unfinished steps continue at the start of ⟦ld.day2⟧.⟦else⟧The full path takes about 90 minutes and the hands-on part is about ⟦guide.hands_on_minutes⟧, so most founders finish at home with the files the assistant gives them.⟦end⟧⟦if prior.name⟧ Have your ideal-customer notes from the ⟦prior.name⟧ at hand: they save the most time.⟦end⟧</li>
 ⟦if prework⟧<li><b>Before ⟦t.start⟧:</b> do tab 1 (Set up): Clay and lemlist sign-ups, the skill, your connections. Don’t type start here yet. Not done in time? Do it at ⟦t.setup⟧ with everyone.</li>
 ⟦end⟧<li><b>At ⟦t.stop⟧⟦tz.suffix⟧, type <code>stop</code>:</b> the assistant gives you your files and the step to resume at.</li>
 <li><b>The assistant never launches.</b> If a window asks you to approve a launch, start or send, click Deny.</li>
@@ -359,8 +359,8 @@ details.more>*:not(summary){margin-top:8px}
 <h2 id="toc-h">What’s in this guide</h2>
 <ol class="toc">
 <li><a href="#setup"><span class="n">1</span><span><span class="t">Set up</span><span class="d">Accounts, codes, the skill and your connections. About ⟦guide.setup_minutes⟧ minutes.</span></span></a></li>
-<li><a href="#skill"><span class="n">2</span><span><span class="t">⟦if has_launch_day⟧Day 1 · Build⟦else⟧How the workshop works⟦end⟧</span><span class="d">What your assistant asks, what to answer and what you get at each step.</span></span></a></li>
-⟦if has_launch_day⟧<li><a href="#launch"><span class="n">3</span><span><span class="t">Day 2 · Launch</span><span class="d">Six steps to a live campaign, launched by your own click.</span></span></a></li>
+<li><a href="#skill"><span class="n">2</span><span><span class="t">⟦if has_launch_day⟧⟦ld.Day1⟧ · Build⟦else⟧How the workshop works⟦end⟧</span><span class="d">What your assistant asks, what to answer and what you get at each step.</span></span></a></li>
+⟦if has_launch_day⟧<li><a href="#launch"><span class="n">3</span><span><span class="t">⟦ld.Day2⟧ · Launch</span><span class="d">Six steps to a live campaign, launched by your own click.</span></span></a></li>
 ⟦end⟧<li><a href="#first"><span class="n">⟦if has_launch_day⟧4⟦else⟧3⟦end⟧</span><span><span class="t">Your first campaign</span><span class="d">The one prompt to paste, plus every step if you run it by hand.</span></span></a></li>
 <li><a href="#more"><span class="n">⟦if has_launch_day⟧5⟦else⟧4⟦end⟧</span><span><span class="t">More playbooks</span><span class="d">Four more use cases, one prompt each. For after your first campaign.</span></span></a></li>
 <li><a href="#stack"><span class="n">⟦if has_launch_day⟧6⟦else⟧5⟦end⟧</span><span><span class="t">Stack and costs</span><span class="d">What is free, what it costs later, and the CSV route if a tool won’t connect.</span></span></a></li>
@@ -414,9 +414,9 @@ details.more>*:not(summary){margin-top:8px}
 <div class="copyrow" style="margin-top:8px"><code id="lm-code">⟦secret.lemlist_code⟧</code><button type="button" data-copy="lm-code">Copy code</button></div>
 <p>The free trial runs 14 days from sign-up, so add the code later, when you are ready to launch. Applying the code asks for a card. Before you confirm, check that the total shows the code applied, and put the renewal date (one month later) in your calendar. It then renews at about $109 a month plus tax unless you downgrade or cancel under Billing &amp; Users. Code refused, or you’d rather not add a card? Stay on the free trial and launch within it. Gmail and other personal addresses don’t get the trial’s free credits. Already have a lemlist account for your company? Use it and skip the offer, which is for new teams only. What it all costs after the free period: <a href="#stack">⟦if has_launch_day⟧6⟦else⟧5⟦end⟧. Stack and costs</a>.</p></details></li>
 <li><b>Short on time?</b> Clay comes first. lemlist is only needed for the paused campaign at the end: if it isn’t connected when the assistant asks, answer B and carry on; you connect it at home.</li>
-<li>⟦if has_launch_day⟧Day 1: don’t connect a mailbox ⟦p.during⟧, even if lemlist’s onboarding asks (skip that step; tonight is optional). Day 2: you connect the work mailbox you already send from (Google or Outlook)⟦if not online⟧ in the room⟦end⟧, with the host. A brand-new address lands in spam.⟦else⟧Don’t connect any mailbox ⟦p.during⟧, even if lemlist’s onboarding asks (skip that step). Only after the paused campaign is checked, connect the work mailbox you already send from (Google or Outlook). A brand-new address lands in spam.⟦end⟧</li>
+<li>⟦if has_launch_day⟧⟦ld.Day1⟧: don’t connect a mailbox ⟦p.during⟧, even if lemlist’s onboarding asks (skip that step; ⟦ld.tonight⟧ is optional). ⟦ld.Day2⟧: you connect the work mailbox you already send from (Google or Outlook)⟦if not online⟧ in the room⟦end⟧, with the host. A brand-new address lands in spam.⟦else⟧Don’t connect any mailbox ⟦p.during⟧, even if lemlist’s onboarding asks (skip that step). Only after the paused campaign is checked, connect the work mailbox you already send from (Google or Outlook). A brand-new address lands in spam.⟦end⟧</li>
 </ol>
-<p class="muted" style="font-size:15px">No company domain yet? Do everything else and stop at a paused campaign. You need a company mailbox to launch; ⟦if has_launch_day⟧ask ⟦host.first⟧ on day 2⟦else⟧⟦after_contact⟧⟦end⟧.</p>
+<p class="muted" style="font-size:15px">No company domain yet? Do everything else and stop at a paused campaign. You need a company mailbox to launch; ⟦if has_launch_day⟧ask ⟦host.first⟧ ⟦ld.on_day2⟧⟦else⟧⟦after_contact⟧⟦end⟧.</p>
 </div>
 </section>
 
@@ -459,12 +459,12 @@ details.more>*:not(summary){margin-top:8px}
 <p class="note">Opened the app before unzipping, or on another folder? Claude will tell you the session is on the wrong folder. Do Part 2 again: a <code>cd</code> inside the chat isn’t enough.</p>
 <p><b>Codex:</b> start Codex in the folder (<code>cd</code> into it, then <code>codex</code>), trust the folder when asked, run <code>codex mcp login lm</code>, then type <code>set me up</code>.</p>
 </div>
-<p><b>Then, whichever route:</b> open a new chat and type <b>start here</b> (in Claude Code or Codex: <b>set me up</b>). What Claude asks and what to answer: <a href="#skill">2. ⟦if has_launch_day⟧Day 1 · Build⟦else⟧How the workshop works⟦end⟧</a>.</p>
+<p><b>Then, whichever route:</b> open a new chat and type <b>start here</b> (in Claude Code or Codex: <b>set me up</b>). What Claude asks and what to answer: <a href="#skill">2. ⟦if has_launch_day⟧⟦ld.Day1⟧ · Build⟦else⟧How the workshop works⟦end⟧</a>.</p>
 <p class="note">A tool won’t connect? <a href="#csv-route">Use the CSV route</a> (in ⟦if has_launch_day⟧6⟦else⟧5⟦end⟧. Stack and costs).</p>
 </div>
 </section>
 
-<div class="pager"><a class="btn ghost" href="#start">← Back</a><a class="btn next" href="#skill">Next: 2. ⟦if has_launch_day⟧Day 1 · Build⟦else⟧How the workshop works⟦end⟧ →</a></div>
+<div class="pager"><a class="btn ghost" href="#start">← Back</a><a class="btn next" href="#skill">Next: 2. ⟦if has_launch_day⟧⟦ld.Day1⟧ · Build⟦else⟧How the workshop works⟦end⟧ →</a></div>
 </section>
 
 <!-- ================= TAB 2: HOW THE SKILL WORKS ================= -->
@@ -493,7 +493,7 @@ details.more>*:not(summary){margin-top:8px}
 
 <section class="panel" aria-labelledby="journey">
 <h2 id="journey">The path, step by step</h2>
-<p>The assistant always follows this order and names each step as it goes. ⟦if has_launch_day⟧Day 1 aim: <b>your campaign, created in lemlist and paused</b>. Unfinished steps continue at the start of day 2.⟦else⟧Today’s aim: <b>your scored prospect list and your sequence</b>; the full path ends with <b>your campaign, created in lemlist and paused</b>. In a ⟦t.length_words⟧ session most teams reach step 2 or 3 and finish at home.⟦end⟧ Tap a step to see what the assistant does, what you do and what you get.</p>
+<p>The assistant always follows this order and names each step as it goes. ⟦if has_launch_day⟧⟦ld.Day1⟧ aim: <b>your campaign, created in lemlist and paused</b>. Unfinished steps continue at the start of ⟦ld.day2⟧.⟦else⟧Today’s aim: <b>your scored prospect list and your sequence</b>; the full path ends with <b>your campaign, created in lemlist and paused</b>. In a ⟦t.length_words⟧ session most teams reach step 2 or 3 and finish at home.⟦end⟧ Tap a step to see what the assistant does, what you do and what you get.</p>
 <ol class="path" aria-label="The steps in order">
 <li>About you</li><li>Connect</li><li><b>1</b> Ideal customer</li><li><b>2</b> Buyer persona</li><li><b>3</b> Companies</li><li><b>4</b> Score</li><li><b>5</b> People</li><li><b>6</b> Sequence</li><li class="goal"><b>7</b> Paused campaign</li><li>Wrap up</li>
 </ol>
@@ -595,7 +595,7 @@ details.more>*:not(summary){margin-top:8px}
 <li class="stp"><details>
 <summary class="stp-h"><span class="tag">Wrap up</span><h4>Your files and your homework</h4></summary>
 <dl>
-<dt>Assistant</dt><dd>⟦if has_launch_day⟧Day 1 ends with a handover: download every file (a new chat keeps nothing). Tonight, check 5 leads by hand; don’t launch tonight. Day 2: type <code>resume</code>, go through the six launch steps, press Launch in lemlist yourself and type <code>launched</code>.⟦else⟧If you finish before ⟦t.stop⟧, the assistant first offers other playbooks; type <code>wrap up</code> to go straight to your files and homework. It gives you every file again and a short homework list: connect your work mailbox in lemlist, connect LinkedIn, check 5 people by hand, remove the leads lemlist marks undeliverable, then press Launch yourself, by the date it gives you. After launch, check replies for 10 minutes a day.⟦end⟧</dd>
+<dt>Assistant</dt><dd>⟦if has_launch_day⟧⟦ld.Day1⟧ ends with a handover: download every file (a new chat keeps nothing). ⟦ld.Tonight⟧, check 5 leads by hand; don’t launch ⟦ld.tonight⟧. ⟦ld.Day2⟧: type <code>resume</code>, go through the six launch steps, press Launch in lemlist yourself and type <code>launched</code>.⟦else⟧If you finish before ⟦t.stop⟧, the assistant first offers other playbooks; type <code>wrap up</code> to go straight to your files and homework. It gives you every file again and a short homework list: connect your work mailbox in lemlist, connect LinkedIn, check 5 people by hand, remove the leads lemlist marks undeliverable, then press Launch yourself, by the date it gives you. After launch, check replies for 10 minutes a day.⟦end⟧</dd>
 <dt>You</dt><dd>Download the files. Check the campaign shows <b>Paused</b> or <b>Draft</b> in lemlist before you close the chat. Both mean nothing is sending.</dd>
 </dl>
 </details></li>
@@ -618,7 +618,7 @@ details.more>*:not(summary){margin-top:8px}
 <section class="panel" aria-labelledby="never">
 <h2 id="never">What it will never do</h2>
 <ul>
-<li>Send an email or a LinkedIn message, or launch a campaign. You launch it yourself in lemlist, ⟦if has_launch_day⟧on day 2⟦else⟧later⟦end⟧.</li>
+<li>Send an email or a LinkedIn message, or launch a campaign. You launch it yourself in lemlist, ⟦if has_launch_day⟧⟦ld.on_day2⟧⟦else⟧later⟦end⟧.</li>
 <li>Create your campaign on a simple “A” or “ok”. It waits for the full phrase with your number.</li>
 <li>Connect a mailbox or buy anything.</li>
 <li>Guess an email address, or contact anyone who asked to be removed.</li>
@@ -639,14 +639,14 @@ details.more>*:not(summary){margin-top:8px}
 <p class="muted small">The full workspace for Claude Code and Codex has 44 skills, with more for CRM and HubSpot: <a href="https://github.com/grolinjacq/revenue-engine-skills/blob/main/SKILLS.md" target="_blank" rel="noopener">see the list on GitHub</a>.</p>
 </section>
 
-<div class="pager"><a class="btn ghost" href="#setup">← Back</a>⟦if has_launch_day⟧<a class="btn next" href="#launch">Next: 3. Day 2 · Launch →</a>⟦else⟧<a class="btn next" href="#first">Next: ⟦if has_launch_day⟧4⟦else⟧3⟦end⟧. Your first campaign →</a>⟦end⟧</div>
+<div class="pager"><a class="btn ghost" href="#setup">← Back</a>⟦if has_launch_day⟧<a class="btn next" href="#launch">Next: 3. ⟦ld.Day2⟧ · Launch →</a>⟦else⟧<a class="btn next" href="#first">Next: ⟦if has_launch_day⟧4⟦else⟧3⟦end⟧. Your first campaign →</a>⟦end⟧</div>
 </section>⟦if has_launch_day⟧
 <!-- ================= DAY 2: LAUNCH (two-day format only) ================= -->
 <section class="tab" id="tab-launch" data-tab="launch" role="tabpanel" aria-labelledby="t-launch" hidden>
-<div class="purpose"><p class="eyebrow">What this is for</p><p>Yesterday you built it. Today it goes live, by your own click. Same chat, or a new chat with yesterday’s files uploaded: type <code>resume</code>.</p></div>
+<div class="purpose"><p class="eyebrow">What this is for</p><p>⟦ld.Yesterday⟧ you built it. Now it goes live, by your own click. Same chat, or a new chat with ⟦ld.yesterdays⟧ files uploaded: type <code>resume</code>.</p></div>
 
 <section class="panel" aria-labelledby="d2-h">
-<h2 id="d2-h">Day 2 · Launch: six steps</h2>
+<h2 id="d2-h">⟦ld.Day2⟧ · Launch: six steps</h2>
 <ol class="steps">
 <li class="stp"><details>
 <summary class="stp-h"><span class="tag">Step 1 of 6</span><h4>Your sending mailbox</h4></summary>
@@ -659,25 +659,25 @@ details.more>*:not(summary){margin-top:8px}
 <li class="stp"><details>
 <summary class="stp-h"><span class="tag">Step 2 of 6</span><h4>Clean the list</h4></summary>
 <dl>
-<dt>Assistant</dt><dd>Re-checks opt-outs, bounces and last night’s 5 leads, and lists any to remove by name.</dd>
+<dt>Assistant</dt><dd>Re-checks opt-outs, bounces and the 5 leads you checked ⟦ld.last_night⟧, and lists any to remove by name.</dd>
 <dt>You</dt><dd>Type <code>go, remove N leads</code>, only if it lists some.</dd>
 <dt>You get</dt><dd>The final lead count and your updated do-not-contact file.</dd>
 </dl>
 </details></li>
 <li class="stp"><details>
-<summary class="stp-h"><span class="tag">Step 3 of 6</span><h4>What they’ll receive</h4></summary>
+<summary class="stp-h"><span class="tag">Step 3 of 6</span><h4>Three previews, then practise one reply</h4></summary>
 <dl>
-<dt>Assistant</dt><dd>Checks the copy for placeholders and shows 3 real emails.</dd>
-<dt>You</dt><dd>A, if they look right.</dd>
-<dt>You get</dt><dd>No surprises in anyone’s inbox.</dd>
+<dt>Assistant</dt><dd>Checks the copy for placeholders and shows 3 real emails. Once the practice reply is in, it drafts the answer with your booking link and saves it as a template with no prospect text. Practice stays in the chat: it is never a real lead’s words.</dd>
+<dt>You</dt><dd>A, if the emails look right. Then a neighbour reads your first email and types one reply in your chat, starting with <code>PRACTICE</code>. No neighbour? Type the sample reply from the host’s screen, or the reply you fear most.</dd>
+<dt>You get</dt><dd>No surprises in anyone’s inbox, and your first answer ready.</dd>
 </dl>
 </details></li>
 <li class="stp"><details>
 <summary class="stp-h"><span class="tag">Step 4 of 6</span><h4>Ready to send</h4></summary>
 <dl>
-<dt>Assistant</dt><dd>Runs lemlist’s readiness check and explains each problem.</dd>
-<dt>You</dt><dd>Check the sending days and hours in lemlist; connect LinkedIn if you use it.</dd>
-<dt>You get</dt><dd>A green light.</dd>
+<dt>Assistant</dt><dd>Runs lemlist’s readiness check, explains each problem, gives your trial end date if you are on the lemlist trial, and asks one question: what result 7 days after launch would make you change something?⟦if ab_test⟧ Then it asks which group your host gave you for the room test.⟦end⟧</dd>
+<dt>You</dt><dd>Check the sending days and hours in lemlist; connect LinkedIn if you use it. Pick your day-7 rule: A under 2 replies, change the list; B replies but no calls, change the ask; C your own.⟦if ab_test⟧ Group B: type <code>go, use B</code> to switch that one step; group A changes nothing.⟦end⟧</dd>
+<dt>You get</dt><dd>A green light and your day-7 rule.</dd>
 </dl>
 </details></li>
 <li class="stp goal"><details open>
@@ -689,14 +689,16 @@ details.more>*:not(summary){margin-top:8px}
 </dl>
 </details></li>
 <li class="stp"><details>
-<summary class="stp-h"><span class="tag">Step 6 of 6</span><h4>Keep going</h4></summary>
+<summary class="stp-h"><span class="tag">Step 6 of 6</span><h4>Reply desk</h4></summary>
 <dl>
-<dt>Assistant</dt><dd>Gives your free-period end date, the daily 10-minute reply check, and what the stack costs after.</dd>
-<dt>You</dt><dd>Name who checks replies.</dd>
-<dt>You get</dt><dd>A plan for the next weeks.</dd>
+<dt>Assistant</dt><dd>Hands over every file and your loop card, then sets up your reply desk with you, one item at a time: replies reach you, a daily slot, booking link, reply library, where leads dropped.</dd>
+<dt>You</dt><dd>Check replies reach lemlist’s inbox and your mailbox, put 10 minutes a day in your calendar until day 7, and book a test slot with yourself from your link.</dd>
+<dt>You get</dt><dd>No interested reply waits, and one idea for your next campaign.</dd>
 </dl>
 </details></li>
 </ol>
+<h3 class="phase">The 7 days after launch</h3>
+<p>Every day, 10 minutes: open a new chat, upload your files and type <code>daily check</code>. Opt-outs come first, then the replies to answer. The assistant drafts; you send every answer. Someone says stop? They go on your do-not-contact list at once; type <code>go, stop 1 lead</code> to stop them in lemlist too, because until then the remaining steps may still send. 7 days after launch, type <code>day 7 review</code>: it reads back your rule and proposes one change for your next campaign.⟦if checkins⟧ Your host sends a one-tap check-in on days 3, 5 and 7 after launch.⟦end⟧</p>
 <p class="note">Not ready today? The assistant gives you a launch-by date and what’s left; come back any time with your files and type <code>resume</code>. Asked to approve a launch, a start, a resume, a send, a mailbox connection or a purchase? Click Deny: launching is always your own click in lemlist.</p>
 </section>
 
@@ -711,7 +713,7 @@ details.more>*:not(summary){margin-top:8px}
 <p class="eyebrow">With the skill: the only thing you paste</p>
 <h2 id="first-one">One prompt</h2>
 <div class="prompt big"><span class="lbl">Paste in a new chat with your assistant</span><button class="pcopy" type="button">Copy</button>start here</div>
-<p>The assistant then leads: one question per message, and you answer A. It works on your own company and leaves the campaign paused. What it asks at each step: <a href="#skill">2. ⟦if has_launch_day⟧Day 1 · Build⟦else⟧How the workshop works⟦end⟧</a>. In Claude Code or Codex, type <code>set me up</code> instead.</p>
+<p>The assistant then leads: one question per message, and you answer A. It works on your own company and leaves the campaign paused. What it asks at each step: <a href="#skill">2. ⟦if has_launch_day⟧⟦ld.Day1⟧ · Build⟦else⟧How the workshop works⟦end⟧</a>. In Claude Code or Codex, type <code>set me up</code> instead.</p>
 <p class="note"><b>Started in the session?</b> Open a new chat, upload the files your assistant gave you and type <code>resume</code> instead.</p>
 <p><b>Done for today</b> when you have your scored prospect list and your sequence. <b>Done for good</b> when your campaign shows Paused (or Draft) in lemlist. Nothing is sending until you press Launch there yourself.</p>
 </section>
@@ -727,14 +729,14 @@ details.more>*:not(summary){margin-top:8px}
 <li><span class="n">6</span><span class="b"><b>Sequence</b><span class="meta">Your messages, written for that buyer in their language. You read them once and approve.</span></span></li>
 <li><span class="n">7</span><span class="b"><b>Paused campaign</b><span class="meta">Created in lemlist once you type the phrase the assistant shows you. Nothing is sent.</span></span></li>
 </ol>
-<p class="muted small">What your assistant asks and what to answer at each step: <a href="#journey">2. ⟦if has_launch_day⟧Day 1 · Build⟦else⟧How the workshop works⟦end⟧</a>.</p>
+<p class="muted small">What your assistant asks and what to answer at each step: <a href="#journey">2. ⟦if has_launch_day⟧⟦ld.Day1⟧ · Build⟦else⟧How the workshop works⟦end⟧</a>.</p>
 </section>
 <section class="panel" aria-labelledby="first-what">
 <h2 id="first-what">What your first campaign contains</h2>
 <div class="grid">
 <div class="uc"><h3>Who</h3><p class="meta">Up to about 20 people: up to 2 at each of your best-fit companies, each with a work email. Fewer is fine.</p></div>
 <div class="uc"><h3>The ask</h3><p class="meta">One goal in every message: a 15-minute call.</p></div>
-<div class="uc"><h3>State</h3><p class="meta">Paused in lemlist. You press Launch yourself, ⟦if has_launch_day⟧on day 2⟦if not online⟧, in the room⟦end⟧⟦else⟧after your homework⟦end⟧.</p></div>
+<div class="uc"><h3>State</h3><p class="meta">Paused in lemlist. You press Launch yourself, ⟦if has_launch_day⟧⟦ld.on_day2⟧⟦if not online⟧, in the room⟦end⟧⟦else⟧after your homework⟦end⟧.</p></div>
 </div>
 <h3>The messages, in order</h3>
 <ol class="path" aria-label="The messages in order">
@@ -748,7 +750,7 @@ details.more>*:not(summary){margin-top:8px}
 <li>The leads CSV: the people in your campaign</li>
 <li>The sequence file: every message</li>
 </ul>
-<p class="note">⟦if has_launch_day⟧<b>Tonight:</b> check 5 people by hand. <b>Day 2:</b> connect your work mailbox and LinkedIn in lemlist, then press Launch.⟦else⟧<b>Homework before you launch:</b> connect your work mailbox and LinkedIn in lemlist, check 5 people by hand, then press Launch.⟦end⟧</p>
+<p class="note">⟦if has_launch_day⟧<b>⟦ld.Tonight⟧:</b> check 5 people by hand. <b>⟦ld.Day2⟧:</b> connect your work mailbox and LinkedIn in lemlist, then press Launch.⟦else⟧<b>Homework before you launch:</b> connect your work mailbox and LinkedIn in lemlist, check 5 people by hand, then press Launch.⟦end⟧</p>
 </section>
 <p class="eyebrow" style="margin-top:8px">Manual route: skip this unless you cannot load the skill</p>
 <details class="fold"><summary>Manual route: notes on tools, credits and your CRM</summary><div class="foldbody"><div class="facts">
