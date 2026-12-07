@@ -35,7 +35,7 @@
    ],
    [
     "Claude",
-    "Adding the stop to dnc.csv, before anything else",
+    "Adding the stop to dnc.csv, before any question",
     "1 row added",
     800
    ]
@@ -48,7 +48,7 @@
     "q": "Block them in lemlist too?",
     "a": "Yes, block them now (go, unsubscribe <name>)",
     "b": "I'll do it in lemlist myself",
-    "ifB": "Fine: in a real chat nothing is written to lemlist here, and you do it there today. (The replay shows answer A from here.)"
+    "ifB": "Fine: nothing is written to lemlist. Do it there today, before the next step goes out. (The result screen shows answer A.)"
    }
   ],
   "steps2": [
@@ -99,7 +99,7 @@
      "cls": "stop",
      "via": "Email · after message 1",
      "quote": "Please take me off your list.",
-     "do": "No answer. On your do-not-contact list, blocked in lemlist."
+     "do": "No answer. On your do-not-contact list. Blocked in lemlist on your go."
     },
     {
      "kind": "Interested",
@@ -123,7 +123,15 @@
      "do": "A short thanks, then decide: end their sequence or let it run."
     }
    ]
-  }
+  },
+  "steps2B": [
+   [
+    "Claude",
+    "Updating daily-log.md",
+    "today's row · block: yours to do",
+    800
+   ]
+  ]
  },
  "answer": {
   "hello": "Same chat, same daily check. The stop is handled: three replies wait for an answer.",
@@ -156,13 +164,13 @@
     "q": "After your thanks, what happens to the “not now” lead's sequence? Ending it cannot be undone.",
     "a": "End it for this lead (go, end <name>)",
     "b": "Let it run",
-    "ifB": "OK: in a real chat it keeps running and they get the next steps. (The replay shows answer A from here.)"
+    "ifB": "OK: it keeps running and they get the next steps. Nothing is ended."
    }
   ],
   "steps2": [
    [
     "lemlist",
-    "Showing what ending this lead will do, then your confirm",
+    "Showing what ending this lead will do (in a real chat you confirm here)",
     "1 lead · this campaign only",
     900
    ],
@@ -194,7 +202,7 @@
      "kind": "Interested",
      "cls": "hot",
      "quote": "40% sounds high. How do you measure it? Happy to look.",
-     "draft": "Fair question. It is law-firm spend, compared over two quarters.\n\nQuickest way to judge it: one of your own NDAs, 15 minutes.\n[booking link from your files]"
+     "draft": "Fair question. The figure is law-firm spend over two quarters.\n\nQuickest way to judge it: one of your own NDAs, 15 minutes.\n[booking link from your files]"
     },
     {
      "kind": "Objection",
@@ -210,12 +218,27 @@
     }
    ],
    "foot": "The stop gets no draft: a no gets no answer. Check every fact before you send."
-  }
+  },
+  "steps2B": [
+   [
+    "Claude",
+    "Updating daily-log.md",
+    "today's row",
+    700
+   ]
+  ]
  },
  "review": {
   "hello": "Day 7. Time to read the week, against the rule you set before launch.",
   "prompt": "day 7 review",
   "steps": [
+   [
+    "lemlist",
+    "Checking the campaign is still sending",
+    "running (in this replay)",
+    800,
+    "get_campaign_details"
+   ],
    [
     "lemlist",
     "Reading the campaign's numbers, step by step",
@@ -294,7 +317,7 @@
      "got": "LinkedIn first, then the proof email",
      "replied": 3,
      "silent": 1,
-     "read": "The conversations are here. They were warmer to begin with."
+     "read": "The conversations are here. They may have been warmer to begin with."
     },
     {
      "t": "Did not accept · email path",
@@ -308,14 +331,14 @@
    "reads": [
     {
      "k": "Your rule",
-     "t": "Under 2 replies: change who I target. 4 replies, 3 of them conversations: the target stays."
+     "t": "Under 2 replies: change who I target. You have 4: not triggered, the target stays."
     },
     {
      "k": "What the replies say",
-     "t": "The number drew a doubt: “How do you measure it?”"
+     "t": "One reply doubted the number: “How do you measure it?”"
     },
     {
-     "k": "One change, next campaign",
+     "k": "One change, from a reply · next campaign",
      "t": "Say how the number is measured. New people, same target.",
      "pick": true
     }

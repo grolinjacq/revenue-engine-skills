@@ -740,7 +740,7 @@ html body #chat:has(.composer){padding-bottom:3.6rem}
     st.phase="busy"; render(); var my=st.run;
     // A "B" answer gets an honest line from Claude, then the rehearsed (A) result.
     st.asks.forEach(function(a,i){ if(pk[i]==="b"&&a.ifB) say(st,a.ifB,a.ifBguard?"guard":""); });
-    run(st,R[q].steps2).then(function(){ if(st.run!==my) return; (R[q].after||[]).forEach(function(x){ say(st,x[0],x[1]); }); return delay(R[q].after?900:200); })
+    run(st,(pk.indexOf("b")>=0&&R[q].steps2B)||R[q].steps2).then(function(){ if(st.run!==my) return; (R[q].after||[]).forEach(function(x){ say(st,x[0],x[1]); }); return delay(R[q].after?900:200); })
       .then(function(){ if(st.run!==my) return; st.phase="done"; render(); },function(){});
   }
   function resetRound(q){var st=CH[q]; st.run=++RUNSEQ; st.phase="idle"; st.typed=0; st.items=[]; st.asks=[]; st.pick=[]; render();}

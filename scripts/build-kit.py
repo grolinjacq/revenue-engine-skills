@@ -705,7 +705,8 @@ def main():
             report.append("- deck.html: no Day 2 replay (this demo pack has no rounds-day2.json)")
         if ctx["has_d2_replay"]:
             d2 = json.load(open(d2_path, encoding="utf-8"))
-            want = (d2.pop("expects", None) or {}).get("people")
+            exp = d2.pop("expects", None)
+            want = exp.get("people") if isinstance(exp, dict) else None
             if want is None:
                 problems.append("deck.html: rounds-day2.json needs \"expects\": {\"people\": N}, the lead count its story is written for")
             elif run.get("fictional"):
