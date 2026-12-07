@@ -128,7 +128,7 @@
   "⟦if has_launch_day⟧Around minute 40, call 'launch time'. Anyone whose readiness check has passed: click now. Anyone earlier: stop there; the assistant hands over the files and a launch-by plan, then the practice reply and the reply desk if they stay.⟦end⟧"
  ],
  "d2-window": [
-  "⟦if has_launch_day⟧That's why we launch at the start: the first hour falls inside this session.⟦end⟧",
+  "⟦if has_launch_day⟧Why launch before the reply desk: the first hour after a send brings most activity. lemlist sends on its own schedule, so don't promise replies today; bounces and auto-replies are likelier.⟦end⟧",
   "⟦if has_launch_day⟧Expect bounces, out-of-office replies and LinkedIn accepts more than real replies. Each one teaches something.⟦end⟧",
   "⟦if has_launch_day⟧Source: Smartlead, reply timing across 850M emails: https://www.smartlead.ai/benchmarks/how-long-to-wait-for-cold-email-reply⟦end⟧"
  ],
