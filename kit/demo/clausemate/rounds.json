@@ -267,7 +267,7 @@
    ],
    [
     "Claude",
-    "Planning 4 touches over 10 days: opener, proof, ask, breakup",
+    "Planning 4 touches over about 2 weeks: LinkedIn first if they accept, email if not",
     "email + LinkedIn",
     1000
    ]
@@ -312,10 +312,10 @@
    ],
    [
     "lemlist",
-    "Adding 4 emails, a LinkedIn visit and an invite",
-    "6 steps",
+    "Adding 2 conditions and 3 paths: LinkedIn first if they accept, email if not",
+    "18 steps",
     1000,
-    "add_sequence_step ×5"
+    "add_sequence_step"
    ],
    [
     "lemlist",
@@ -339,47 +339,39 @@
    ]
   ],
   "result": {
-   "headline": "4 messages on email + LinkedIn, saved as a draft in lemlist.",
+   "headline": "4 messages on 3 paths: LinkedIn first if they accept, email if not. Saved as a draft in lemlist.",
    "tag": "· real lemlist campaign⟦if show.when⟧, ⟦run.date_short⟧⟦end⟧",
    "link": {
     "label": "Open in lemlist",
     "url": "⟦run.lemlist_url⟧"
    },
    "name": "⟦run.campaign_name⟧",
-   "meta": "⟦d.people⟧ leads · sender ⟦demo.sender⟧ (fictional) · unsubscribe link on",
+   "meta": "⟦d.people⟧ leads · sender ⟦demo.sender⟧ (fictional)",
    "steps": [
     {
-     "day": "Day 1",
+     "day": "Day 0",
      "ch": [
-      "Email",
       "LinkedIn"
      ],
-     "t": "Opener email, LinkedIn visit + invite",
-     "s": "Invite with no note"
+     "t": "Profile visit · Day 1: invite with no note",
+     "s": "Waits up to 5 days for the accept · no LinkedIn URL: path B"
     },
     {
-     "day": "Day 3",
+     "day": "Path A",
+     "ch": [
+      "LinkedIn",
+      "Email"
+     ],
+     "t": "Accepted: LinkedIn opener, email proof, LinkedIn ask, email breakup",
+     "s": "3, 3 and 4 days apart"
+    },
+    {
+     "day": "Path B",
      "ch": [
       "Email"
      ],
-     "t": "Proof: what customers save on outside counsel",
-     "s": "Short, one number"
-    },
-    {
-     "day": "Day 7",
-     "ch": [
-      "Email"
-     ],
-     "t": "Ask: a 15-minute call",
-     "s": "On one of their own NDAs"
-    },
-    {
-     "day": "Day 10",
-     "ch": [
-      "Email"
-     ],
-     "t": "Breakup: “I'll stop here”",
-     "s": "Anyone who replies leaves the sequence"
+     "t": "Not accepted, or no LinkedIn: opener, proof, ask, breakup by email",
+     "s": "One thread · anyone who replies leaves the sequence"
     }
    ],
    "mail": {
@@ -389,7 +381,7 @@
      "firstName": "⟦d.mail_first⟧",
      "companyName": "⟦d.mail_company⟧"
     },
-    "body": "[DEMO - DO NOT SEND]\n\nHi {{firstName}},\n\nAt software companies your size, a big share of outside legal spend goes on NDAs and standard vendor paper. Clausemate reviews those against your own rules in 10 minutes, and your lawyer only approves.\n\nWorth a 15-minute look to see what it would take off {{companyName}}'s legal bill?\n\n⟦demo.sender⟧\n⟦demo.company⟧"
+    "body": "[DEMO - DO NOT SEND]\n\nHi {{firstName}},\n\nAt software companies your size, a big share of outside legal spend goes on NDAs and standard vendor paper. Clausemate reviews those against your own rules in 10 minutes, and your lawyer only approves.\n\nIs that a cost you watch at {{companyName}}?\n\n⟦demo.sender⟧\n⟦demo.company⟧"
    }
   }
  }
