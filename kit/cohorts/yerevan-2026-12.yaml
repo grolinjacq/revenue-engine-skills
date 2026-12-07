@@ -9,7 +9,6 @@ prework: false
 timezone: Asia/Yerevan
 timezone_label: Yerevan time
 format: two-day
-ab_test: "M1 · A: ends with a question · B: ends with an insight"   # the room-wide day-2 A/B (Geoffrey picked Launch and learn, 7 Dec)
 progress_checkin: https://tally.so/r/J16zrd   # host milestone check-in form (public link, not a code)
 dates: [2026-12-08, 2026-12-09]
 event:
