@@ -7,7 +7,7 @@ The pack has two layers:
 
 ## Make a fork
 
-1. Copy the closest file in `forks/` (today `tashkent.md` for an in-person workshop, `abu-dhabi-2026-12.md` for an online one) to `forks/<place>-<yyyy-mm>.md` and edit it. Leave a value as `<...>` when you don't know it yet: setup asks the attendee instead of guessing. Codes and promo links never go in this public repo: they are shown to attendees on the access card, so put them there and point the field to it.
+1. Copy the closest file in `forks/` (today `tashkent.md` for an in-person workshop, `abu-dhabi-2026-12.md` for an online one, `yerevan-2026-12.md` for one over two days) to `forks/<place>-<yyyy-mm>.md` and edit it. Leave a value as `<...>` when you don't know it yet: setup asks the attendee instead of guessing. Codes and promo links never go in this public repo: they are shown to attendees on the access card, so put them there and point the field to it.
 2. Copy it over `event.md`.
 3. Run `python3 scripts/build-codex.py --check` (it should say up to date).
 4. Run safe mode once in Claude Code and once in Codex, and compare with `samples/README.md`.
@@ -24,6 +24,7 @@ The pack has two layers:
 | `lemlist_trial`, `lemlist_trial_code` | trial rules or a partner code |
 | `language` | the language the assistant talks to attendees in |
 | `goal` | what counts as done today (the skill still runs every campaign step it has time for) |
+| `session_2` (optional) | a second session on another day: `session_2: <YYYY-MM-DD>, <HH:MM>-<HH:MM>, launch`. Day 1 (`date`, `session_start`, `session_end`) builds the paused campaign and hands over the files with tonight's homework; the `launch` day resumes from those files, runs the final checks, and the founder presses Launch in lemlist themselves (the assistant still never launches or sends). Leave it out for a one-session workshop. See gtm-start, "Two-session events" |
 
 The guide (access card), the deck with the replayed demo, the organiser note and `event.md` itself are built from one cohort file: copy `kit/cohorts/madrid.yaml`, change what differs, and run `scripts/build-kit.py` (see `kit/README.md`). With `--write-event-md` it writes `event.md` and `forks/<slug>.md` for you, so steps 1 and 2 below become one command. Codes and the real demo data stay in the private folder.
 
