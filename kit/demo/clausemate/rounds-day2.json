@@ -277,7 +277,7 @@
   ],
   "after": [
    [
-    "9 people is a small number: read this as a direction, not proof. Keep the daily check going while emails still go out.",
+    "9 people is a small number: read this as a direction, not proof. Your last email is due on day 16: one last daily check on day 18.",
     ""
    ]
   ],
@@ -331,7 +331,7 @@
    "reads": [
     {
      "k": "Your rule",
-     "t": "Under 2 replies: change who I target. You have 4: not triggered. No change, keep it running."
+     "t": "Under 2 replies: change who I target. You have 4: not triggered. No change from this evidence."
     },
     {
      "k": "What the replies say",
@@ -343,7 +343,7 @@
      "pick": true
     }
    ],
-   "foot": "The running sequence stays as it is. Read the email path again on day 16."
+   "foot": "The running sequence stays as it is. Read the email path again at your last check, day 18."
   }
  }
 }
