@@ -244,7 +244,7 @@ def build_context(cfg, secrets, market, home, data, run, missing):
         items = []
         for it in s.get("agenda") or []:
             items.append({
-                "key": it.get("key", ""), "at": it["at"], "off": it["off"], "label": it["label"],
+                "key": it.get("key", ""), "at": it["at"], "off": it["off"], "label": it["label"], "deck_label": it.get("short") or it["label"],
                 "flex": it.get("flex", it.get("minutes", 15)), "acc": bool(it.get("acc", it.get("key") == "start_here")),
                 "aria": it.get("aria", DEFAULT_ARIA.get(it.get("key"), str(it["label"]).lower())),
             })

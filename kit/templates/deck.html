@@ -103,6 +103,8 @@ button{font:inherit;color:inherit}
 .deck .go b{font-size:96px;font-weight:800;line-height:1}
 .deck .go span{font-size:40px;font-weight:600;line-height:1.2}
 .deck .go small{font-size:26px;line-height:1.35;color:#FFFFFF;opacity:.9}
+.deck section:not(.dark):not(.violet) .go div{background:#F2F1FE}
+.deck section:not(.dark):not(.violet) .go small{color:#070E34;opacity:.75}
 .deck .qr{background:#FFFFFF;border-radius:16px;padding:24px;display:flex;flex-direction:column;align-items:center;gap:12px}
 .deck .qr svg{width:300px;height:300px;display:block}
 .deck .qr p{font-size:22px;font-weight:600;color:#070E34}
@@ -391,7 +393,7 @@ html body #chat:has(.composer){padding-bottom:3.6rem}
 <p class="eyebrow">⟦event.title⟧⟦if show.where⟧ · ⟦city⟧⟦end⟧</p>
 <h2>⟦if has_launch_day⟧Two days, one launched campaign.⟦else⟧Your days, step by step.⟦end⟧</h2>
 <div class="kpis">
-⟦each days⟧<div class="kpi"><p class="v">Day ⟦.n⟧</p><p class="l">⟦.title⟧</p>⟦each .items⟧<p class="l">⟦.at⟧ · ⟦.label⟧</p>⟦endeach⟧</div>
+⟦each days⟧<div class="kpi"><p class="v">Day ⟦.n⟧</p><p class="l">⟦.title⟧</p>⟦each .items⟧<p class="l">⟦.at⟧ · ⟦.deck_label⟧</p>⟦endeach⟧</div>
 ⟦endeach⟧</div>
 </section></template>
 ⟦end⟧<template data-slide="control"><section class="dark">
