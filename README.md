@@ -106,7 +106,7 @@ Working on your company's real CRM? Your own CRM is always read-only here, and i
 
 ## Skills at a glance
 
-48 skills in `.claude/skills/` (Claude Code); the 38 engine skills are mirrored to `.agents/skills/` for Codex. The full list, with what each does, is in `SKILLS.md`.
+49 skills in `.claude/skills/` (Claude Code); the 39 engine skills are mirrored to `.agents/skills/` for Codex. The full list, with what each does, is in `SKILLS.md`.
 
 | Group | Skills |
 |---|---|
@@ -116,12 +116,14 @@ Working on your company's real CRM? Your own CRM is always read-only here, and i
 | Clay | `clay-build-list` (ICP to a scored lead list), `clay-account-research` (research named accounts, why now), `clay-lookalikes` (companies like your best customers), `clay-signals` (companies with a fresh buying signal), `clay-enrich-list` (fill the gaps in a list you already have), plus the Clay plugin's own skills. All five are in the claude.ai ZIP too and ask before spending credits. |
 | Lemlist and copy | `lemlist-campaign`, `icp-definer`, `persona-definer`, `pain-identifier`, `trigger-finder`, `campaign-angle-finder`, `outbound-campaign-architect`, `copywriting-first-touch`, `copywriting-follow-up`, `copywriting-vp-sequence`, `copywriting-manager-sequence`, `copywriting-ic-sequence`, `linkedin-sequence`, `copywriting-analyzer`, `copywriting-refiner`, `reply-handler` |
 | Close the loop | `close-the-loop` |
+| Host tracker | `outreach-tracking` (after launch: connect the campaign to the host's live tracker) |
 
 ## What's inside
 
 - `SKILLS.md`: every skill you can use, grouped by tool.
 - `USAGE.md`: when to call which skill, the flow for the session, and fixes when something breaks.
 - `event.md`: this workshop's settings (links, trials, default stack). Each workshop's settings file is kept in `forks/` (today `tashkent.md`, `abu-dhabi-2026-12.md` and `yerevan-2026-12.md`, the current one, a two-day workshop); `FORKING.md` explains how to make one.
+- `tracking/`: the host's live outreach tracker (a Supabase webhook receiver and a dashboard page) that `outreach-tracking` connects teams to after launch. Off unless `event.md` sets `tracking_hook_url`; see `tracking/README.md`.
 - `samples/`: the made-up data safe mode runs on, with the expected results in `samples/README.md`.
 - `scripts/build-claudeai.py` builds the claude.ai ZIP (`dist/gtm-start.zip`); `scripts/build-codex.py` rebuilds the Codex copy (`AGENTS.md`, `.agents/skills/`). `.github/workflows/` checks the Codex copy on every push; the ZIP release workflow runs only when started by hand from the Actions tab, with a tag.
 - `RULES.md`, `CLAUDE.md`, `AGENTS.md`: rules the assistant follows all day (nothing is sent without your go, everything is logged to `out/`).

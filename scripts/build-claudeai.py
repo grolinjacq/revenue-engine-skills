@@ -28,7 +28,7 @@ STEP_SKILLS = [
     "icp-definer", "persona-definer", "pain-identifier", "trigger-finder", "campaign-angle-finder",
     "copywriting-first-touch", "copywriting-follow-up", "linkedin-sequence", "reply-handler",
     "copywriting-refiner", "copywriting-vp-sequence", "copywriting-manager-sequence",
-    "copywriting-ic-sequence", "outbound-campaign-architect",
+    "copywriting-ic-sequence", "outbound-campaign-architect", "outreach-tracking",
 ]
 
 HEADER = (

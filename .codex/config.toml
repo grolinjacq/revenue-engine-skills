@@ -12,8 +12,8 @@ disabled_tools = [
   "create_in_crm",
   "crm_search_and_connect",
   "import_crm_leads_to_campaign",
-  "create_webhook",
-  "delete_webhook",
+  # create_webhook and delete_webhook stay on (still prompted) for the outreach-tracking skill only (AGENTS.md).
+  "update_webhook",
   "call_api",
   "purchase_domain",
   "provision_mailboxes",
