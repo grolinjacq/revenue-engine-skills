@@ -1,0 +1,6 @@
+# Home-market pack: attendees based in the UAE.
+id: uae
+name_the: the UAE
+langs_hint: "for the UAE and the Gulf: Arabic too"
+ideas: "Saudi Arabia (Arabic and English, largest Gulf market, longer sales cycles), Qatar or Kuwait (Arabic and English, smaller but concentrated buyers), Egypt (Arabic, large SME base, lower prices), the UK or Germany (EU or UK rules, longer cycles)."
+anthropic_supported: true   # checked 7 Dec 2026, anthropic.com/supported-countries

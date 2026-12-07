@@ -1,0 +1,10 @@
+# Market pack. Used as the DEMO market (where the fictional seller prospects in the replayed demo)
+# and/or as a HOME market (where the attendees are based: language hints, expansion ideas, region notes).
+id: gcc
+# demo-market fields
+answer: UAE + Saudi Arabia
+in_where: in the UAE and Saudi Arabia
+search_where: HQ in UAE or KSA
+in_region: in the Gulf
+why: "Why this region: data-protection laws (UAE PDPL, KSA PDPL) push buyers to check where contract data sits. Clausemate keeps them in the customer's own cloud."
+deck_note: We picked the UAE and Saudi Arabia for this demo; the real site sells in the US.

@@ -1,0 +1,50 @@
+# Abu Dhabi, NEXUS cohort, online, Tue 1 Dec 2026. Kept as the record of that session and as the
+# regression test of the kit: building this file must reproduce the published guide and deck.
+slug: abu-dhabi-2026-12
+city: Abu Dhabi
+home_market: uae
+online: true
+prework: true
+venue: Online, the NEXUS session link
+timezone: Asia/Dubai
+timezone_label: Gulf time
+sessions:
+  - date: 2026-12-01
+    start: "16:30"
+    end: "17:30"
+    kind: build
+    agenda:
+      - {key: talk, at: "16:30", label: Talk and demo, flex: 20}
+      - {key: setup, at: "16:45", label: Finish set up (tab 1), flex: 20}
+      - {key: start_here, at: "17:00", label: "In your assistant, type: start here", flex: 25}
+      - {key: stop, at: "17:20", label: Wrap, flex: 12}
+event:
+  title: GTM Hackathon Sprint
+  eyebrow: NEXUS cohort · AI Sprint 6 · Plug and Play
+  series: AI Sprint 6
+  partner_line: NEXUS × Plug and Play
+prior:
+  name: NEXUS workshop
+  short: NEXUS
+contact: {first: Christian, audience: the NEXUS founders}
+after_contact: ask Geoffrey through the NEXUS team after the session
+links: {}   # guide, question_board, question_form: in <private>/secrets/abu-dhabi-2026-12.yaml (the guide page holds codes)
+release: {tag: abu-dhabi-2026-12}
+guide:
+  group_word: cohort
+  setup_minutes: 15
+  storage_key: nexus-sprint-checks
+deck:
+  title: GTM Sprint Abu Dhabi Deck
+  eyebrow: AI Sprint 6 · GTM Hackathon
+  goal_note: "Matches the event brief:"
+  thanks_note: "Thank the NEXUS team: they just covered ICP and channels, we now put it into practice."
+demo:
+  deck_note: We picked the UAE and Saudi Arabia for this room; the real site sells in the US.
+engine:
+  event: AI Sprint 6, GTM Hackathon with Plug and Play. NEXUS cohort, online, 1 Dec 2026 (after the NEXUS WS11 Go-to-Market Workshop)
+  host: Plug and Play, with the NEXUS team
+  goal: every founder leaves with a scored prospect list for their own ideal customer (about 10 companies x 2 people, found and enriched in Clay) and a ready first-outreach plan (an email + LinkedIn sequence); fast teams also get it as a lemlist campaign, paused and ready to launch from their own mailbox
+  help: Geoffrey (Plug and Play, host of the sprint) in the online session chat
+  pack_version: '2026-11-30'
+  timezone_line: Asia/Dubai (Gulf Standard Time, UTC+4)

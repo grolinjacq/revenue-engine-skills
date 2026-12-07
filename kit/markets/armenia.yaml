@@ -1,0 +1,6 @@
+# Home-market pack: attendees based in Armenia.
+id: armenia
+name_the: Armenia
+langs_hint: "for Armenia: Armenian and Russian too"
+ideas: "Georgia (Georgian, Russian and English, close and small), Kazakhstan (Russian, larger SME base), the UAE (English, regional HQs, higher prices), Germany or France (EU rules, longer cycles)."
+anthropic_supported: true   # checked 7 Dec 2026, anthropic.com/supported-countries

@@ -25,7 +25,7 @@ The pack has two layers:
 | `language` | the language the assistant talks to attendees in |
 | `goal` | what counts as done today (the skill still runs every campaign step it has time for) |
 
-Decks, briefs and use-case pages are tailored per workshop and live outside this repo.
+The guide (access card), the deck with the replayed demo, the organiser note and `event.md` itself are built from one cohort file: copy `kit/cohorts/madrid.yaml`, change what differs, and run `scripts/build-kit.py` (see `kit/README.md`). With `--write-event-md` it writes `event.md` and `forks/<slug>.md` for you, so steps 1 and 2 below become one command. Codes and the real demo data stay in the private folder.
 
 ## Publish the claude.ai ZIP
 

@@ -1,0 +1,72 @@
+# Kit-wide defaults. Every cohort file is merged over this one (cohort values win, key by key),
+# so a cohort file only holds what changes for that workshop. Public: no codes, no private paths.
+
+host:
+  name: Geoffrey Rolin
+  first: Geoffrey
+  org: Plug and Play
+  today: Plug and Play EMEA Accelerator
+  linkedin: https://www.linkedin.com/in/geoffreyrolinjacquemyns
+  photo: host-photo.jpg            # in <private>/assets/
+  chips:
+    - {t: Claude Community, s: "Ambassador, Madrid"}
+    - {t: Clay Club, s: "Host, Madrid"}
+    - {t: Pitchless, s: Founder community}
+  about_note: "Today I am here for the Plug and Play EMEA Accelerator. On the side I run the Claude Community and the Clay Club in Madrid, and Pitchless, a founder community, so my weeks are spent with founders finding customers with AI."
+
+brand:
+  logos: brand-logos.json          # in <private>/assets/ (Plug and Play logos as data URIs, from the plugify-it skill)
+  alt: Plug and Play Tech Center
+
+offers:                             # wording only; the links and codes live in <private>/secrets/<slug>.yaml
+  clay_credits: "2,000"
+  lemlist_via: Plug and Play
+
+demo:
+  pack: clausemate                  # kit/demo/<pack>/rounds.json
+  company: Clausemate
+  sender: Nadia
+  market: gcc                       # kit/markets/<market>.yaml (Geoffrey, 7 Dec 2026: keep the GCC Clay workbook)
+  dataset: clausemate-gcc-2026-11-30   # <private>/datasets/<dataset>/
+
+guide:
+  group_word: group
+  setup_minutes: 20
+  hands_on_minutes: 35
+  aim: "a scored list of prospects for your own ideal customer, and your first outreach plan (an email + LinkedIn sequence). Fast teams also get it as a paused lemlist campaign."
+
+deck:
+  eyebrow: GTM Outbound Sprint
+  hands_on_minutes: 20
+  goal_note: "Matches the goal for today:"
+  thanks_note: "Thank everyone for coming: today we go from ICP to a ready campaign, on your own startup."
+
+event:
+  title: GTM Outbound Sprint
+  series: GTM Outbound Sprint
+  partner_line: Plug and Play
+  # eyebrow: defaults to "<series> · <partner_line> · <city>"
+
+prework: false                      # true = the guide is sent before the session and tab 1 is done beforehand
+online: false
+after_contact: ask Geoffrey after the session
+timezone_compare: [Europe/Madrid, Europe/London]   # online only: the clock hint in the guide
+release:
+  tag: <release tag...>
+
+engine:                             # the lines of event.md the skills read
+  language: English
+  start_mode: live
+  default_crm: none
+  default_lists: clay
+  default_outreach: lemlist
+  clay_credits: 2,000 promo credits for new sign-ups through clay_signup_url
+  clay_credits_form: none
+  hubspot_demo_portal: none
+  hubspot_portal_shared: 'yes'
+  hubspot_mcp_client_id: none
+  claude_access: any Claude plan, Free included (upload the gtm-start skill ZIP in claude.ai), or Claude Code (paid plan) or Codex (included in ChatGPT plans) on this repo
+  list_size: search about 20 companies, enrich and score all of them, keep up to 10 that score 5 (then 4s if needed, never lower; fewer is fine) x 2 people (about 20 people); if under 15 leads have an email, search and score 10 more companies, keeping at most 5 strong matches (at most twice)
+  in_session_never: connect a mailbox (homework), start or launch a campaign, send anything, buy domains, mailboxes or credits
+  lemlist_trial_before: workshop offer, 1 month free on any lemlist Multichannel plan for new teams, through the lemlist startup-team sign-up link and code on your workshop's access card
+  lemlist_trial_after: 'the code goes in when the team is ready to launch, never pasted in the chat). Sign up with a work email: the link starts the free trial with no card; the code then goes in under Settings > Billing & Users > Subscription > Manage (coupon button, Multichannel Monthly), which asks for a payment card. Offer for new lemlist teams only. Fallback if the offer doesn''t apply: lemlist''s 14-day free trial (Multichannel Expert), no card, best started on the day. When the free period ends the account drops to Freemium and can''t send.'
