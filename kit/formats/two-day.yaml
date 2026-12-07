@@ -15,8 +15,9 @@ sessions:
     minutes: 90
     agenda:
       - {offset: 0, label: "Recap. In your assistant: upload your files, type resume", short: Recap, flex: 5}
-      - {offset: 5, label: "Launch readiness: connect your mailbox and LinkedIn, clean the list, preview, readiness check (day-1 catch-up here)", short: Launch readiness, flex: 35}
-      - {offset: 40, label: "Launch: you press Launch in lemlist", short: Launch, flex: 20}
-      - {offset: 60, label: "After launch: the daily 10-minute reply check, opt-outs, the reply skill for home", short: After launch, flex: 20}
-      - {offset: 80, label: "Keep going: when your free period ends, what the stack costs", short: Keep going, flex: 10}
+      - {offset: 5, label: "Launch readiness and the room's experiment: mailbox, clean list, preview, readiness check, A/B set (day-1 catch-up in parallel)", short: Readiness and experiment, flex: 20}
+      - {offset: 25, label: "Launch: you press Launch in lemlist", short: Launch, flex: 5}
+      - {offset: 30, label: "Reply-to-call drill: five reply types, answers drafted, you send", short: Reply-to-call drill, flex: 30}
+      - {offset: 60, label: "First signals and where your leads dropped", short: First signals, flex: 20}
+      - {offset: 80, label: "Your 7-day loop: daily check, book the calls, day 7 review", short: Your 7-day loop, flex: 10}
     notes_html: "<p><b>Day 2 launch checklist:</b> 1. Same chat, or a new chat with your files uploaded, then type <code>resume</code>. 2. Your work mailbox connected in lemlist. 3. Wrong leads and opt-outs removed. 4. Three emails previewed. 5. lemlist's readiness check passes. 6. <b>You</b> press Launch in lemlist and type <code>launched</code>. Claude never launches or sends for you. Not ready today? Claude gives you a launch-by date.</p>"

@@ -109,23 +109,44 @@
   "⟦if has_launch_day⟧Step 3 preview: three real emails. Step 4: lemlist's readiness check must pass.⟦end⟧",
   "⟦if has_launch_day⟧Admin approval stuck after about 8 minutes? ⟦p.Ask⟧. Worst case you launch at home.⟦end⟧"
  ],
+ "d2-experiment": [
+  "⟦if has_launch_day⟧Same variable for everyone, one change only. lemlist splits 50/50 when it accepts the A/B (https://help.lemlist.com/en/articles/4494106-how-to-a-b-test-a-sequence-step); if it refuses (a campaign that already has leads can), half the room uses A and half uses B.⟦end⟧",
+  "⟦if has_launch_day⟧Then each founder writes their decision rule: what result at day 7 makes them change the list, the ask, or nothing.⟦end⟧"
+ ],
  "d2-launch": [
   "⟦if has_launch_day⟧This is the one thing Claude will never do for you. If it asks to approve a launch, press No.⟦end⟧",
   "⟦if has_launch_day⟧In lemlist: open the campaign, press Launch. Then type launched so the assistant records it and never pauses it.⟦end⟧",
   "⟦if has_launch_day⟧Not ready today? Fine: the assistant gives you a launch-by date.⟦end⟧"
  ],
- "d2-after": [
-  "⟦if has_launch_day⟧Replies rarely come in the first hours. The habit matters more: 10 minutes a day.⟦end⟧",
-  "⟦if has_launch_day⟧Paste a reply into your chat: the assistant drafts the answer in the prospect's language, you send it.⟦end⟧",
-  "⟦if has_launch_day⟧Anyone saying stop or remove me goes on the do-not-contact list at once. The assistant then offers to unsubscribe them in lemlist: say go, because until then later steps can still send.⟦end⟧"
+ "d2-window": [
+  "⟦if has_launch_day⟧That's why we launch at the start: the first hour falls inside this session.⟦end⟧",
+  "⟦if has_launch_day⟧Expect bounces, out-of-office replies and LinkedIn accepts more than real replies. Each one teaches something.⟦end⟧",
+  "⟦if has_launch_day⟧Source: Smartlead, reply timing across 850M emails: https://www.smartlead.ai/benchmarks/how-long-to-wait-for-cold-email-reply⟦end⟧"
  ],
- "d2-keep": [
-  "⟦if has_launch_day⟧The assistant gives the free-period end date and what the stack costs after, from the pricing pages.⟦end⟧",
-  "⟦if has_launch_day⟧Name one person who checks replies daily.⟦end⟧",
-  "⟦if has_launch_day⟧Next play: type use cases. Lookalikes, signals, expansion.⟦end⟧"
+ "d2-drill": [
+  "⟦if has_launch_day⟧Claude writes 5 practice replies from your own leads' files and drafts every answer; you send real ones yourself. You leave with your reply library.⟦end⟧",
+  "⟦if has_launch_day⟧Stop: the sender goes on the do-not-contact list at once; the assistant offers the lemlist unsubscribe, and until you say go later steps can still send.⟦end⟧"
+ ],
+ "d2-funnel": [
+  "⟦if has_launch_day⟧Example numbers. Few kept: ICP or fit checks too narrow. Few emails: other titles, or enrich. Bounces: check deliverability before launch. Wrong person replying: persona.⟦end⟧",
+  "⟦if has_launch_day⟧Claude writes v2-plan.md.⟦end⟧"
+ ],
+ "d2-loop": [
+  "⟦if has_launch_day⟧The day-7 review reads back the decision rule written today.⟦end⟧",
+  "⟦if has_launch_day⟧With the outreach tracker on, the room's board shows the pooled experiment and the day-7 results.⟦end⟧"
  ],
  "d2-close": [
   "⟦if has_launch_day⟧Count of launched campaigns, if you track it.⟦end⟧",
-  "⟦if has_launch_day⟧Thank the room. Next touchpoint: the day+7 review if the cohort has one.⟦end⟧"
+  "⟦if has_launch_day⟧Thank the room. Next touchpoint: the day-7 review.⟦end⟧"
+ ],
+ "d2-t-replies": [
+  "⟦if has_launch_day⟧Backup, only if the room can't launch (no mailbox, network down). Source: Smartlead, https://www.smartlead.ai/benchmarks/how-long-to-wait-for-cold-email-reply⟦end⟧"
+ ],
+ "d2-t-ab": [
+  "⟦if has_launch_day⟧Backup. About 1,000 sends per variant and 5-7 days for reply rate: Instantly, https://www.instantly.ai/blog/email-sequence-a-b-testing-a-guide-to-statistically-valid-experiments/⟦end⟧",
+  "⟦if has_launch_day⟧lemlist: set the A/B before launch, 50/50 split, judge on replies: https://help.lemlist.com/en/articles/4494106-how-to-a-b-test-a-sequence-step⟦end⟧"
+ ],
+ "d2-t-iterate": [
+  "⟦if has_launch_day⟧Backup. List, then copy, then ask, then channel. Decision rule written before the results.⟦end⟧"
  ]
 }

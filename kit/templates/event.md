@@ -35,5 +35,6 @@ in_session_never: ⟦engine.in_session_never⟧
 help: ⟦engine.help⟧
 ⟦if tracking_hook_url⟧tracking_hook_url: ⟦tracking_hook_url⟧
 ⟦end⟧pack_version: ⟦engine.pack_version⟧
-⟦if progress_checkin⟧progress_checkin: ⟦progress_checkin⟧   # host milestone check-in form (public form link, not a code); none = off
+⟦if ab_test⟧ab_test: ⟦ab_test⟧   # the room-wide day-2 A/B (one variable)
+⟦end⟧⟦if progress_checkin⟧progress_checkin: ⟦progress_checkin⟧   # host milestone check-in form (public form link, not a code); none = off
 ⟦end⟧
