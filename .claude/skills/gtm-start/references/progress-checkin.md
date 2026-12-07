@@ -18,7 +18,7 @@ Gates belong to the first campaign (and its two-session launch day). Other playb
 | `setup` | the first message of campaign step 1, after Connect is done (every tool verified, pending or csv) | Setup done | none |
 | `icp` | the first message of campaign step 3, after the persona is saved | ICP and persona ready | none |
 | `list` | the first message of campaign step 6 (the lead count is final: no top-up question is left) | Lead list ready | leads going in |
-| `paused` | the step 7 message right after the campaign is read back paused or draft; if that message is already full, the next one | Campaign paused | leads in the campaign |
+| `paused` | the step 7 message right after the campaign is read back paused or draft | Campaign paused | leads in the campaign |
 | `launched` | the first message after the founder says they pressed Launch and a lemlist read shows it running (in the room on a launch day, or later at home) | Launched | leads in the campaign |
 | `help` | every time the user says they are stuck or asks for the host or a mentor; and once per step, without being asked, when the same step has failed twice | Needs a hand | none |
 
@@ -40,7 +40,7 @@ In a `where am I` answer, add the line for the latest gate reached, even if show
 `<progress_checkin>?cohort=<cohort>&team=<team>&site=<site>&gate=<gate>&step=<step>&n=<n>`
 
 - `cohort`: event settings `fork`, lowercase; empty when it is missing or `<...>`.
-- `team`: the `team` value in `team-profile.md` (the startup name). First keep only letters (any alphabet), digits, spaces and `-` `.` `&` `'`, then cut to 40 characters.
+- `team`: the `team` value in `team-profile.md` (the startup name). Turn a curly apostrophe `’` into `'`, then keep only letters (any alphabet), digits, spaces and `-` `.` `&` `'`, then cut to 40 characters. If nothing is left, use the `site` value; if that is `none` too, show no line.
 - `site`: the website's domain only, lowercase, no `https://`, no `www.`, no path (`acme.com`); `none` when they have no website.
 - `gate`, `step`: from the table, in English.
 - `n`: the count from the table, digits only; empty when the table says none.
