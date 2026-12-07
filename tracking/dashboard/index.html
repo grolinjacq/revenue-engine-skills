@@ -96,6 +96,7 @@ footer{max-width:1160px;margin:0 auto;padding:16px;font-size:12px;color:var(--mu
   <img class="logo-light" alt="Plug and Play" src="__LOGO_LIGHT__">
   <h1 id="title">Outreach tracker<small id="sub">Loading…</small></h1>
   <div class="live"><span class="dot" id="dot"></span><span id="fresh">Not connected</span></div>
+  <select id="cohortSel" aria-label="Cohort" hidden></select>
   <button id="mask" type="button" aria-pressed="true">Show companies</button>
   <button id="refresh" type="button">Refresh</button>
 </header>
@@ -188,7 +189,7 @@ footer{max-width:1160px;margin:0 auto;padding:16px;font-size:12px;color:var(--mu
 <script>
 const CONFIG = {
   project_id: "",          // tracking Supabase project ref, e.g. "abcd1234efgh5678"; empty = demo data
-  fork: "yerevan-2026-12", // cohort id = event.md fork
+  fork: "",               // cohort shown first (event.md fork); empty = the most recent cohort. The picker switches.
   refresh_ms: 45000
 };
 
@@ -252,7 +253,7 @@ function render() {
   if (!snap) return;
   const now = Date.now();
   const teams = Array.isArray(snap.teams) ? snap.teams : [];
-  $("sub").textContent = "Cohort " + (snap.fork || CONFIG.fork) + " · " + teams.length + " startups · review at day+" + num(snap.review_days || 7);
+  $("sub").textContent = "Cohort " + (snap.fork || fork) + " · " + teams.length + " startups · review at day+" + num(snap.review_days || 7);
   renderLive(teams, now);
   renderTeam(teams);
   renderReview(teams, now);
@@ -380,7 +381,7 @@ function renderReview(teams, now) {
     el("div", {cls:"v", text: win ? (win.t.name || win.t.site) : "–"}),
     el("div", {cls:"s", text: win ? fmt(win.s.total) + " points · " + fmt((win.t.window || {}).interested) + " interested · " + fmt((win.t.window || {}).replied) + " replies" : "Appears once a startup launches."}));
   $("rules").replaceChildren(el("tbody", {}, POINTS.map(([, l, p]) => el("tr", {}, [el("td", {text:l}), el("td", {cls:"n", text:p + " pt per lead"})]))));
-  const lines = ["Outreach sprint, day+" + days + " review (" + (snap.fork || CONFIG.fork) + ")",
+  const lines = ["Outreach sprint, day+" + days + " review (" + (snap.fork || fork) + ")",
     launched + " startups launched. Together they contacted " + fmt(w("contacted")) + " leads, got " + fmt(w("replied")) + " replies (" + pct(w("replied"), w("contacted")) + ") and " + fmt(w("interested")) + " interested leads (" + pct(w("interested"), w("contacted")) + ")."];
   r.slice(0, 3).forEach(({t, s}, i) => lines.push((i + 1) + ". " + (t.name || t.site) + ": " + fmt(s.total) + " points, " + fmt((t.window || {}).replied) + " replies, " + fmt((t.window || {}).interested) + " interested"));
   if (done < launched) lines.push("Provisional: " + (launched - done) + " startup(s) have not reached day+" + days + " yet.");
@@ -446,13 +447,30 @@ function parseRows(result) {
   return JSON.parse(a >= 0 && b > a ? text.slice(a, b + 2) : text.trim());
 }
 function toSnapshot(rows) {
-  const s = rows && rows[0] && rows[0].s;
-  const v = typeof s === "string" ? JSON.parse(s) : s;
-  if (!v || !Array.isArray(v.teams)) throw new Error("no cohort");
+  const row = rows && rows[0] || {};
+  const j = x => typeof x === "string" ? JSON.parse(x) : x;
+  cohorts = (j(row.cohorts) || []).filter(c => c && typeof c.fork === "string");
+  renderCohorts();
+  const v = j(row.s);
+  if (!v || !v.fork || !Array.isArray(v.teams)) throw new Error("no cohort");
   return v;
 }
 
-const QUERY = () => "select tracking_snapshot('" + CONFIG.fork.replace(/[^a-z0-9-]/gi, "") + "') as s";
+// One tracker for every location: each workshop is a cohort row; the picker switches between them.
+let cohorts = [], fork = CONFIG.fork;
+try { fork = localStorage.getItem("tracker.fork") || fork; } catch {}
+const clean = f => String(f || "").replace(/[^a-z0-9-]/gi, "");
+const QUERY = () => "with pick as (select coalesce((select fork from cohorts where fork = '" + clean(fork) + "' and not purged), " +
+  "(select fork from cohorts where not purged order by opens_at desc limit 1)) as f) " +
+  "select (select coalesce(jsonb_agg(jsonb_build_object('fork', fork, 'opens_at', opens_at) order by opens_at desc), '[]'::jsonb) " +
+  "from cohorts where not purged) as cohorts, tracking_snapshot((select f from pick)) as s";
+function renderCohorts() {
+  const sel = $("cohortSel");
+  if (!cohorts.length) { sel.hidden = true; return; }
+  sel.hidden = false;
+  sel.replaceChildren(...cohorts.map(c => { const o = el("option", {text: c.fork}); o.value = c.fork; return o; }));
+  sel.value = snap && snap.fork && cohorts.some(c => c.fork === snap.fork) ? snap.fork : cohorts[0].fork;
+}
 let mcp = null, busy = false, timer = null;
 
 async function load(fromClick) {
@@ -460,7 +478,7 @@ async function load(fromClick) {
   busy = true;
   try {
     const res = await mcp.callTool("Supabase", "execute_sql", {project_id: CONFIG.project_id, query: QUERY()}, {cache: false});
-    snap = toSnapshot(parseRows(res)); lastOk = Date.now();
+    snap = toSnapshot(parseRows(res)); lastOk = Date.now(); renderCohorts();
     setStatus("on", "Live · updated just now"); banner(null); render();
   } catch (e) {
     const code = e && e.code;
@@ -468,7 +486,7 @@ async function load(fromClick) {
     else if (code === "needs_reauth") { snap = null; setStatus("err", "Sign in again"); banner("bad", "Your Supabase connector needs you to sign in again in claude.ai settings. Then press Refresh."); }
     else if (code === "server_not_connected") { setStatus("err", "Supabase not connected"); banner("bad", "Connect the Supabase connector in claude.ai (Settings, Connectors) with the account that owns the tracking project, then press Refresh."); }
     else if (code === "not_granted" || code === "blocked_by_policy") { snap = null; setStatus("err", "Not allowed"); banner("bad", "This view is not allowed to use the Supabase connector. Open the tracker in claude.ai as its owner."); }
-    else if (e && e.message === "no cohort") { setStatus("err", "No cohort"); banner("warn", "The database has no cohort called " + CONFIG.fork + ". Check the cohort row in the tracking project."); }
+    else if (e && e.message === "no cohort") { setStatus("err", "No cohort"); banner("warn", "The tracking database has no open cohort yet. Add one cohort row per workshop (tracking/README.md)."); }
     else { setStatus("err", snap ? "Update failed, showing last data" : "Update failed"); banner("warn", "Could not read the tracker just now" + (code ? " (" + code + ")" : "") + ". It retries automatically.", ["Retry", () => load(true)]); }
     if (snap) render();
   } finally { busy = false; }
@@ -477,6 +495,11 @@ function schedule() {
   clearInterval(timer);
   timer = setInterval(() => { if (!document.hidden) load(false); }, Math.max(30000, CONFIG.refresh_ms));
 }
+$("cohortSel").addEventListener("change", e => {
+  fork = e.target.value; state.team = null; state.camp = ""; state.stage = "";
+  try { localStorage.setItem("tracker.fork", fork); } catch {}
+  load(true);
+});
 document.addEventListener("visibilitychange", () => { if (!document.hidden && mcp && Date.now() - lastOk > CONFIG.refresh_ms) load(false); });
 $("refresh").addEventListener("click", () => mcp ? load(true) : (snap = demo(), render()));
 
@@ -507,7 +530,7 @@ function demo() {
   });
   const types = ["emailsSent","emailsOpened","linkedinInviteDone","linkedinInviteAccepted","emailsReplied","interested","linkedinReplied"];
   const feed = Array.from({length: 30}, (_, i) => { const t = teams[i % 5]; return {team: t.name, type: types[Math.floor(rnd() * types.length)], at: iso(now - i * 7 * 60000)}; });
-  return {fork: CONFIG.fork + " (demo data)", review_days: 7, generated_at: iso(now), teams, rejects: [{site: "yerilabs.io", reason: "bad_code", n: 2, last: iso(now - 5 * H)}], feed};
+  return {fork: (CONFIG.fork || "demo-cohort") + " (demo data)", review_days: 7, generated_at: iso(now), teams, rejects: [{site: "yerilabs.io", reason: "bad_code", n: 2, last: iso(now - 5 * H)}], feed};
 }
 
 // ---------- start ----------

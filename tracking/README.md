@@ -24,7 +24,15 @@ A lead counts at its furthest stage and never goes back: added, in sequence, con
 
 The review counts each startup's first 7 days from its own first send (`review_days` on the cohort), so a team that launched late is not penalised. Points per lead: contacted 1 (only the first 25 leads count, so a bigger list does not beat better targeting), replied 5, interested 15. LinkedIn accepts are shown but not scored, so email-only teams compete on the same terms. Ties go to the higher interested rate, then the higher reply rate. The dashboard's "Day+7 review" tab shows the leaderboard, the winner and a summary to paste. The top 3 stay provisional until the host checks their lemlist on screen: the hook code is shared with the team, so the webhook proves which lemlist account sent an event, not that the lead is real.
 
-## Set up for a cohort (host, once per cohort)
+## Reuse for every location
+
+Everything is set up once: one Supabase project, one webhook receiver, one dashboard artifact (keep its link). A new location is a new cohort, never a new tracker:
+1. One cohort row (step 3 below) with that workshop's `fork`, dates and a new tracking code.
+2. `tracking_hook_url` in the cohort's event.md (the kit writes it from the cohort yaml) and the code on its access card (kept in the kit's private secrets).
+3. A day before the workshop, open the dashboard so a free-tier project that paused is awake.
+The dashboard's cohort picker switches between workshops; cohorts never mix, and each is deleted on its own `purge_at`. Founders connect automatically when their paused campaign is created (gtm-start campaign step 7).
+
+## Set up (steps 1, 2 and 5 once; steps 3 and 4 per cohort)
 
 1. Supabase project (once): a new project in an EU region, used only for this tracker. Run `supabase/schema.sql` in its SQL editor (or `apply_migration` through the Supabase connector).
 2. Edge function (once): deploy `supabase/functions/lemlist-hook` with JWT verification off (lemlist cannot send a token): `supabase functions deploy lemlist-hook --no-verify-jwt`. It uses the project's built-in `SUPABASE_URL` and secret key (`SUPABASE_SECRET_KEYS`, or the legacy `SUPABASE_SERVICE_ROLE_KEY`).
@@ -36,7 +44,7 @@ The review counts each startup's first 7 days from its own first send (`review_d
    ```
    `closes_at` must leave every team its full window: the latest day a team may launch, plus `review_days`, plus one. Announce the winner once every launched team shows "day+7 reached" on the review tab.
 4. `event.md`: set `tracking_hook_url: https://<project ref>.supabase.co/functions/v1/lemlist-hook`. The code goes on the access card only, never in the repo (it is public).
-5. Dashboard: `python3 tracking/dashboard/build.py --project <project ref> --fork <fork> --logos <plugify-it logo_data_uris.json>` writes `out/tracker.html`. Publish it as an artifact with `capabilities: {mcp: {servers: [{server: "Supabase", tools: ["execute_sql"]}]}}`. It reads through the viewer's own Supabase connector, so only someone signed in to the project's Supabase account sees live data; anyone else sees a notice. Prospect company names are hidden until the host presses Show companies, so a projected screen never shows one startup's targets to the room. Keep the artifact private: it holds an `execute_sql` grant. Keep one tracker artifact and republish it per cohort.
+5. Dashboard: `python3 tracking/dashboard/build.py --project <project ref> --logos <plugify-it logo_data_uris.json>` writes `out/tracker.html`. Publish it as an artifact with `capabilities: {mcp: {servers: [{server: "Supabase", tools: ["execute_sql"]}]}}`. It reads through the viewer's own Supabase connector, so only someone signed in to the project's Supabase account sees live data; anyone else sees a notice. Prospect company names are hidden until the host presses Show companies, so a projected screen never shows one startup's targets to the room. Keep the artifact private: it holds an `execute_sql` grant. Publish it once and keep the link: new cohorts appear in its picker without republishing.
 
 Before the first cohort: register one test webhook from your own lemlist to a `[DEMO]` cohort and send one test email to yourself, to confirm the query string reaches the function and the payload field names match `pick.ts` (lemlist documents the hook, not the event body).
 

@@ -31,6 +31,12 @@ Say, in the user's language, at most 7 lines:
 
 Only a go typed after this message, in this step, counts. Anything else: skip, and say they can type `track my campaign` later.
 
+## At campaign creation (from gtm-start campaign step 7)
+
+When `tracking_hook_url` is a URL, the tracker is connected together with the paused campaign, so the founder has nothing to do on launch day and no event is missed. Nothing is sent before launch, so nothing is reported before then.
+- Before the create go: run "Before anything" steps 1 to 3 and 5 (campaign = the one about to be created, option A), and ask for the tracking code in the same message as the campaign preview. Add the agreement lines above to that preview (the address shows `m=<new campaign>`), and say the go also covers the tracker: "go, create paused, N leads" then creates the campaign and connects the tracker to it. A user who answers "go, create paused, N leads, no tracking" gets the campaign without it.
+- After the create call and the paused read-back: run "Connect" steps 2 to 4 with the new campaign's id. If it fails, say so in one line, keep the campaign as it is, and add "type `track my campaign` before you launch" to the homework.
+
 ## Connect
 
 1. Delete the stale tracker webhooks named in the agreement (only those ids).

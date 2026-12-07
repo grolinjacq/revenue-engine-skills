@@ -19,7 +19,7 @@ const html = readFileSync(join(here, "../dashboard/index.html"), "utf8")
 writeFileSync(join(dir, "index.html"), html);
 
 // Same shape the Supabase connector returns: rows wrapped in untrusted-data tags inside text.
-const wrapped = `Below is the result of the SQL query. <untrusted-data-1234-ab>\n${JSON.stringify([{ s: JSON.parse(snap) }])}\n</untrusted-data-1234-ab> Use this data to inform your next steps.`;
+const wrapped = `Below is the result of the SQL query. <untrusted-data-1234-ab>\n${JSON.stringify([{ cohorts: [{ fork: "test-2026-12" }, { fork: "older-2026-11" }], s: JSON.parse(snap) }])}\n</untrusted-data-1234-ab> Use this data to inform your next steps.`;
 const fake = (payload, firstCode) => `(() => {
   let calls = 0; window.__calls = [];
   const mcp = { callTool: async (server, tool, input) => {
@@ -47,7 +47,13 @@ await page.waitForSelector("#ranking tbody tr td.rank");
 const calls = await page.evaluate(() => window.__calls);
 assert.equal(calls[0].server, "Supabase"); assert.equal(calls[0].tool, "execute_sql");
 assert.equal(calls[0].input.project_id, "testref");
-assert.match(calls[0].input.query, /tracking_snapshot\('test-2026-12'\)/);
+assert.match(calls[0].input.query, /fork = 'test-2026-12'/);
+assert.match(calls[0].input.query, /tracking_snapshot\(/);
+assert.deepEqual(await page.$$eval("#cohortSel option", (o) => o.map((x) => x.value)), ["test-2026-12", "older-2026-11"]);
+await page.selectOption("#cohortSel", "older-2026-11");
+await page.waitForFunction(() => window.__calls.length > 1);
+assert.match((await page.evaluate(() => window.__calls.at(-1).input.query)), /fork = 'older-2026-11'/);
+await page.evaluate(() => localStorage.removeItem("tracker.fork"));
 const rows = await page.$$eval("#ranking tbody tr", (r) => r.map((x) => x.innerText));
 assert.equal(rows.length, 3); assert.match(rows[0], /Acme/);
 assert.match(await page.textContent("#kpis"), /Interested\s*1/);

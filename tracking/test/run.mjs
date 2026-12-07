@@ -100,6 +100,15 @@ assert.deepEqual(betaT.funnel, { leads: 2, contacted: 2, opened: 0, engaged: 0, 
 assert.ok(snap.rejects.some((r) => r.reason === "bad_code" && r.site === "(any)"));
 assert.ok(snap.feed.length > 0);
 
+// The dashboard's own query (cohort list + snapshot of the picked or latest cohort) runs on this schema.
+const html = readFileSync(join(here, "../dashboard/index.html"), "utf8");
+const qsrc = html.match(/const QUERY = \(\) => ([\s\S]*?);\n/)[1];
+const dashQuery = (fork) => new Function("fork", "clean", "return " + qsrc)(fork, (f) => String(f || "").replace(/[^a-z0-9-]/gi, ""));
+for (const f of ["test-2026-12", "", "nope"]) {
+  const r = (await db.query(dashQuery(f))).rows[0];
+  assert.equal(r.cohorts[0].fork, "test-2026-12");
+  assert.equal(r.s.fork, "test-2026-12", "picked or latest cohort");
+}
 // Hand the snapshot to the dashboard test (tracking/test/dashboard.mjs).
 if (process.env.SNAPSHOT_OUT) writeFileSync(process.env.SNAPSHOT_OUT, JSON.stringify(snap));
 

@@ -12,7 +12,7 @@ import argparse, json, pathlib, re
 here = pathlib.Path(__file__).parent
 ap = argparse.ArgumentParser()
 ap.add_argument("--project", default="")
-ap.add_argument("--fork", required=True)
+ap.add_argument("--fork", default="", help="cohort shown first; empty = most recent")
 ap.add_argument("--logos")
 ap.add_argument("--out", default="out/tracker.html")
 a = ap.parse_args()
