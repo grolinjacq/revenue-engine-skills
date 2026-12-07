@@ -143,6 +143,30 @@
   "⟦if has_launch_day⟧7 days after launch: type day 7 review. It reads back your rule, proposes one change for a NEW campaign, and says plainly how small the numbers are.⟦end⟧",
   "⟦if has_launch_day⟧⟦if checkins⟧Your host sends a one-tap check-in on days 3, 5 and 7 after launch.⟦end⟧⟦end⟧"
  ],
+ "d2-demo": [
+  "⟦if has_d2_replay⟧~20 s. A replay, not a live run: it works without WiFi. Same demo startup as day 1, imagined one week after launch.⟦end⟧",
+  "⟦if has_d2_replay⟧Every reply here is made up, written to show one of each kind. No real person wrote them, and the demo campaign was never launched.⟦end⟧",
+  "⟦if has_d2_replay⟧A real first week usually brings fewer replies than this. The method is the point: sort, answer, read.⟦end⟧"
+ ],
+ "sort-chat": [
+  "⟦if has_d2_replay⟧~1:30. One command: daily check. Claude reads lemlist (read only) and sorts replies by what each one needs.⟦end⟧",
+  "⟦if has_d2_replay⟧Order matters: stops and bounces first, then interested, then questions and objections, then not now.⟦end⟧",
+  "⟦if has_d2_replay⟧The stop: on the do-not-contact list at once. The question is only whether Claude also blocks them in lemlist, on a typed go.⟦end⟧",
+  "⟦if has_d2_replay⟧5 people are silent. Hold that thought: day 7 shows why most of that silence means nothing yet.⟦end⟧"
+ ],
+ "answer-chat": [
+  "⟦if has_d2_replay⟧~1:30. Drafts only, under 80 words, with the founder's own booking link. The founder sends each one from lemlist's inbox or their mailbox.⟦end⟧",
+  "⟦if has_d2_replay⟧Interested: answer the question asked, then one easy next step. Objection: agree with what is true, one line on the difference, no pushing.⟦end⟧",
+  "⟦if has_d2_replay⟧Not now is not a no: a short thanks, then the founder chooses to end that lead's sequence or let it run. A real no gets no answer at all.⟦end⟧",
+  "⟦if has_d2_replay⟧The answers are saved as templates with no prospect text, so the next reply of that kind takes a minute.⟦end⟧"
+ ],
+ "review-chat": [
+  "⟦if has_d2_replay⟧~2 min. This is the slide to slow down on: reading replies AND reading silence.⟦end⟧",
+  "⟦if has_d2_replay⟧Silence is not one thing. 4 of the 5 silent people did not accept the LinkedIn invite, so their first email went out on day 6: one message, one day ago. Their sequence runs to day 16. Only one person is silent after two messages.⟦end⟧",
+  "⟦if has_d2_replay⟧The rule was set before launch (under 2 replies: change who I target). 4 replies, so the target stays. Deciding the rule first stops you from explaining the numbers after the fact.⟦end⟧",
+  "⟦if has_d2_replay⟧What worked: 2 of the 3 conversations answered the proof email. One change, for a NEW campaign with new people: open with the number. The running campaign is never edited.⟦end⟧",
+  "⟦if has_d2_replay⟧9 people is a small number: a direction, not proof. Never call a winner on a list this size.⟦end⟧"
+ ],
  "d2-close": [
   "⟦if has_launch_day⟧Count of launched campaigns, if you track it.⟦end⟧",
   "⟦if has_launch_day⟧Not launched today: the assistant gives a launch-by date and the same loop.⟦end⟧",

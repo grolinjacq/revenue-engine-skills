@@ -1,0 +1,314 @@
+{
+ "expects": {
+  "people": 9
+ },
+ "sort": {
+  "hello": "Day 6 since launch. Your files are uploaded and your campaign is running. Let's see what came in.",
+  "prompt": "daily check",
+  "steps": [
+   [
+    "lemlist",
+    "Checking it's your account and your campaign",
+    "⟦run.campaign_name⟧ · running",
+    900,
+    "get_campaign_details"
+   ],
+   [
+    "lemlist",
+    "Reading new replies in the inbox",
+    "4 new",
+    1000,
+    "get_inbox_conversations"
+   ],
+   [
+    "lemlist",
+    "Reading unsubscribes and bounces",
+    "0 bounces",
+    900,
+    "search_campaign_leads"
+   ],
+   [
+    "Claude",
+    "Reading each reply and sorting by what it needs",
+    "stop · interested · objection · not now",
+    1100
+   ]
+  ],
+  "intro": [
+   "4 new replies since yesterday. One asks to stop, so it comes first: that person is on your do-not-contact list now. Until lemlist is told, the next steps could still reach them."
+  ],
+  "asks": [
+   {
+    "q": "Block them in lemlist too?",
+    "a": "Yes, block them now (go, unsubscribe)",
+    "b": "I'll do it in lemlist myself",
+    "ifB": "Fine: do it in lemlist today, before the next step goes out. (This is a replay, so it carries on with answer A.)"
+   }
+  ],
+  "steps2": [
+   [
+    "lemlist",
+    "Adding them to your unsubscribe list",
+    "blocked · team-wide",
+    1000,
+    "add_unsubscribe"
+   ],
+   [
+    "Claude",
+    "Updating dnc.csv and daily-log.md",
+    "2 files updated",
+    800
+   ]
+  ],
+  "after": [
+   [
+    "Sorted. Answer the interested one first.",
+    ""
+   ]
+  ],
+  "result": {
+   "headline": "4 replies, sorted by what each one needs.",
+   "tag": "· made-up replies, no real person wrote these",
+   "stats": [
+    [
+     "9",
+     "people in the campaign"
+    ],
+    [
+     "4",
+     "replied"
+    ],
+    [
+     "5",
+     "silent so far"
+    ],
+    [
+     "0",
+     "bounces"
+    ]
+   ],
+   "rows": [
+    {
+     "kind": "Stop",
+     "cls": "stop",
+     "via": "Email · after message 1",
+     "quote": "Please take me off your list.",
+     "do": "No answer. On your do-not-contact list, blocked in lemlist."
+    },
+    {
+     "kind": "Interested",
+     "cls": "hot",
+     "via": "Email · after the proof",
+     "quote": "40% sounds high. How do you measure it? Happy to look.",
+     "do": "Answer today, with your booking link."
+    },
+    {
+     "kind": "Objection",
+     "cls": "ask",
+     "via": "Email · after the proof",
+     "quote": "We already have outside counsel on a retainer.",
+     "do": "One short answer. No pushing."
+    },
+    {
+     "kind": "Not now",
+     "cls": "later",
+     "via": "LinkedIn · after message 1",
+     "quote": "Budget is closed until next quarter.",
+     "do": "A short thanks, then decide: end their sequence or let it run."
+    }
+   ]
+  }
+ },
+ "answer": {
+  "hello": "The stop is handled. Three replies wait for an answer.",
+  "prompt": "Draft my answers, the interested one first.",
+  "steps": [
+   [
+    "Claude",
+    "Reading the interested reply against your proof",
+    "one question: how the 40% is measured",
+    1000
+   ],
+   [
+    "Claude",
+    "Reading your booking link in team-profile.md",
+    "found",
+    800
+   ],
+   [
+    "Claude",
+    "Writing 3 drafts, each under 80 words",
+    "interested · objection · not now",
+    1200
+   ]
+  ],
+  "intro": [
+   "Three drafts are ready. One choice first: “not now” is not a no."
+  ],
+  "asks": [
+   {
+    "q": "After your thanks, what happens to the “not now” lead's sequence?",
+    "a": "End it for this lead (go, end)",
+    "b": "Let it run",
+    "ifB": "OK, it keeps running: they get the next steps. (This is a replay, so it carries on with answer A.)"
+   }
+  ],
+  "steps2": [
+   [
+    "lemlist",
+    "Ending the sequence for that one lead",
+    "ended · this campaign only",
+    1000,
+    "end_campaign_lead"
+   ],
+   [
+    "Claude",
+    "Saving the answers as templates in reply-library.md",
+    "no prospect text kept",
+    800
+   ]
+  ],
+  "after": [
+   [
+    "Drafts only. You send each one yourself, from lemlist's inbox or your own mailbox.",
+    ""
+   ]
+  ],
+  "result": {
+   "headline": "Three drafts. You send them yourself.",
+   "tag": "· made-up replies, no real person wrote these",
+   "cards": [
+    {
+     "kind": "Interested",
+     "cls": "hot",
+     "quote": "40% sounds high. How do you measure it? Happy to look.",
+     "draft": "Fair question. We compare what customers paid outside counsel for NDAs and order forms, two quarters before and two after.\n\nQuickest way to judge it: one of your own NDAs, 15 minutes.\n[your booking link]"
+    },
+    {
+     "kind": "Objection",
+     "cls": "ask",
+     "quote": "We already have outside counsel on a retainer.",
+     "draft": "Makes sense, most of our customers kept theirs. Clausemate takes the routine NDAs, so those hours go to the contracts that need a lawyer.\n\nHappy to show it on one of your own NDAs:\n[your booking link]"
+    },
+    {
+     "kind": "Not now",
+     "cls": "later",
+     "quote": "Budget is closed until next quarter.",
+     "draft": "Thanks for telling me, that helps. I won't follow up this quarter."
+    }
+   ],
+   "foot": "The stop gets no draft: a no gets no answer."
+  }
+ },
+ "review": {
+  "hello": "Day 7. Time to read the week, against the rule you set before launch.",
+  "prompt": "day 7 review",
+  "steps": [
+   [
+    "lemlist",
+    "Reading the campaign's numbers, step by step",
+    "9 people · 4 replies",
+    1000,
+    "get_campaigns_stats"
+   ],
+   [
+    "Claude",
+    "Reading daily-log.md",
+    "6 daily checks",
+    800
+   ],
+   [
+    "Claude",
+    "Splitting the silent ones by how many messages they have had",
+    "1 after two · 4 after one",
+    1100
+   ],
+   [
+    "Claude",
+    "Reading back your rule from launch day",
+    "under 2 replies: change who I target",
+    900
+   ]
+  ],
+  "intro": [],
+  "asks": [],
+  "steps2": [
+   [
+    "Claude",
+    "Writing one change to v2-plan.md",
+    "for a new campaign",
+    900
+   ]
+  ],
+  "after": [
+   [
+    "9 people is a small number: read this as a direction, not proof.",
+    ""
+   ]
+  ],
+  "result": {
+   "headline": "4 replies, no call yet. Most of the silence is too early to read.",
+   "tag": "· made-up replies, no real person wrote these",
+   "stats": [
+    [
+     "9",
+     "contacted"
+    ],
+    [
+     "4",
+     "replied"
+    ],
+    [
+     "1",
+     "interested"
+    ],
+    [
+     "0",
+     "calls booked"
+    ],
+    [
+     "1",
+     "opt-out"
+    ],
+    [
+     "0",
+     "bounces"
+    ]
+   ],
+   "paths": [
+    {
+     "t": "Accepted your LinkedIn invite",
+     "n": 4,
+     "got": "LinkedIn first, then the proof email",
+     "replied": 3,
+     "silent": 1,
+     "read": "This is where the conversations are."
+    },
+    {
+     "t": "Did not accept · email path",
+     "n": 5,
+     "got": "first email sent yesterday",
+     "replied": 1,
+     "silent": 4,
+     "read": "Too early to read: their emails run to day 16."
+    }
+   ],
+   "reads": [
+    {
+     "k": "Your rule",
+     "t": "Under 2 replies: change who I target. You have 4, so keep the target."
+    },
+    {
+     "k": "What worked",
+     "t": "2 of your 3 conversations answered the proof email, the one with the number."
+    },
+    {
+     "k": "One change, next campaign",
+     "t": "Open with the number. New people, same target.",
+     "pick": true
+    }
+   ],
+   "foot": "Nothing changes in the running campaign. The change is saved in v2-plan.md."
+  }
+ }
+}

@@ -698,6 +698,16 @@ def main():
         outputs["guide.html"] = g
     if "deck" in only:
         rounds = json.load(open(os.path.join(KIT, "demo", demo.get("pack", "clausemate"), "rounds.json"), encoding="utf-8"))
+        # Day 2 replay (two-session formats only): a made-up week of replies for the same demo campaign.
+        d2_path = os.path.join(KIT, "demo", demo.get("pack", "clausemate"), "rounds-day2.json")
+        ctx["has_d2_replay"] = bool(ctx.get("has_launch_day")) and os.path.exists(d2_path)
+        if ctx["has_d2_replay"]:
+            d2 = json.load(open(d2_path, encoding="utf-8"))
+            want = str((d2.pop("expects", None) or {}).get("people", data["people"]))
+            if want != data["people"]:
+                msg = f"deck.html: the Day 2 replay is written for {want} leads but the demo dataset has {data['people']} (edit rounds-day2.json or the dataset)"
+                (report if a.draft else problems).append(("- " if a.draft else "") + msg)
+            rounds.update(d2)
         try:
             rounds = render_obj(fill_blocks(rounds, blocks), ctx, missing)
             notes = render_obj(json.load(open(os.path.join(KIT, "templates", "deck-notes.json"), encoding="utf-8")), ctx, missing)

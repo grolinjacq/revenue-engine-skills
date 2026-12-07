@@ -284,6 +284,26 @@ td.yes{color:var(--good);font-weight:600}
 .pill.ready{background:var(--good-soft);color:var(--good)}
 .camp .m{color:var(--muted);font-size:var(--t-cap)}
 .icp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
+/* Day 2 replay views */
+.rlist{display:grid;gap:.6rem}
+.rrow{display:grid;grid-template-columns:2rem 13rem minmax(0,1.1fr) minmax(0,1fr);gap:1rem;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:.9rem;padding:.7rem 1.1rem}
+.rrow .rn{font-weight:800;font-size:1.3rem;color:var(--vt)}
+.rrow small{display:block;color:var(--muted);font-size:var(--t-cap);margin-top:.25rem}
+.rq{margin:0;font-size:var(--t-sub);font-style:italic}
+.rdo{margin:0;font-weight:600}
+.badge.k-stop{background:var(--ink)}
+.badge.k-hot{background:var(--violet)}
+.badge.k-ask{background:var(--violet-050);color:var(--ink)}
+.badge.k-later{background:var(--warn-soft);color:var(--ink)}
+pre.draft{margin:0;font-family:var(--font);font-size:.95rem;line-height:1.45;white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:.7rem;padding:.7rem .9rem}
+.card.tight{padding:.8rem 1.2rem;gap:.45rem}
+.card.tight h3{margin:0}
+.card.tight p{margin:0}
+.prow{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap}
+.pbar{display:flex;gap:.35rem}
+.pbar i{width:1.5rem;height:1.5rem;border-radius:.35rem;background:var(--line)}
+.pbar i.f{background:var(--violet)}
+.rbig{margin:0;font-size:var(--t-sub);font-weight:600;line-height:1.35}
 .why{background:var(--violet-050);border-radius:1rem;padding:1rem 1.25rem;font-size:var(--t-sub);font-weight:600}
 
 /* notes + help overlays */
@@ -304,7 +324,7 @@ td.yes{color:var(--good);font-weight:600}
   #chat{position:static;min-height:100%}
   .chead{grid-template-columns:minmax(0,1fr) auto}
   .steps{grid-column:1/-1;grid-row:2;overflow-x:auto}
-  .cols,.icp,.seq{grid-template-columns:minmax(0,1fr)}
+  .cols,.icp,.seq,.rrow{grid-template-columns:minmax(0,1fr)}
   .stream{overflow:visible}
   .result{overflow:visible}
   .ubub{max-width:100%}
@@ -605,7 +625,17 @@ html body #chat:has(.composer){padding-bottom:3.6rem}
 <p class="lead">Opt-outs first. You send every answer.</p>
 </section></template>
 
-<template data-slide="d2-close"><section class="dark">
+⟦if has_d2_replay⟧<template data-slide="d2-demo"><section class="violet">
+<img class="logo" src="__LOGO_LIGHT__" alt="⟦brand.alt⟧">
+<p class="eyebrow">Replay · 3 prompts</p>
+<h2>Watch one week<br>of replies.</h2>
+<div class="chips" style="margin-top:56px">
+<span style="background:#FFFFFF;color:#070E34">1 · Sort</span><span style="background:#FFFFFF;color:#070E34">2 · Answer</span><span style="background:#FFFFFF;color:#070E34">3 · Day 7</span>
+</div>
+<div class="spacer"></div>
+<p class="lead">⟦demo.company⟧ again, a week after launch. The replies are made up: no real person wrote them.</p>
+</section></template>
+⟦end⟧<template data-slide="d2-close"><section class="dark">
 <img class="logo" src="__LOGO_LIGHT__" alt="⟦brand.alt⟧">
 <div class="spacer"></div>
 <div class="bar"></div>
@@ -663,9 +693,12 @@ html body #chat:has(.composer){padding-bottom:3.6rem}
 
   // ---------- running order ----------
   var STOPS=["cover","about","bridge","engine","goal",⟦if multi_day⟧"agenda",⟦end⟧"control","demo","clausemate",
-    "icp-chat","persona-chat","companies-chat","people-chat","campaign-chat","recap","yourturn","close"⟦if has_launch_day⟧,"d2-cover","d2-recap","d2-resume","d2-ready","d2-practice","d2-rule","d2-launch","d2-window","d2-desk","d2-loop","d2-close","d2-t-replies","d2-t-ab","d2-t-iterate"⟦end⟧];
-  var ROUNDS=["icp","persona","companies","people","campaign"];
-  var LABEL={icp:"1 · ICP",persona:"2 · Persona",companies:"3 · Companies",people:"4 · People",campaign:"5 · Campaign"};
+    "icp-chat","persona-chat","companies-chat","people-chat","campaign-chat","recap","yourturn","close"⟦if has_launch_day⟧,"d2-cover","d2-recap","d2-resume","d2-ready","d2-practice","d2-rule","d2-launch","d2-window","d2-desk","d2-loop",⟦if has_d2_replay⟧"d2-demo","sort-chat","answer-chat","review-chat",⟦end⟧"d2-close","d2-t-replies","d2-t-ab","d2-t-iterate"⟦end⟧];
+  var GROUPS=[["icp","persona","companies","people","campaign"]⟦if has_d2_replay⟧,["sort","answer","review"]⟦end⟧];
+  var ROUNDS=[].concat.apply([],GROUPS);
+  function groupOf(q){ for(var i=0;i<GROUPS.length;i++) if(GROUPS[i].indexOf(q)>=0) return GROUPS[i]; return ROUNDS; }
+  var LABEL={icp:"1 · ICP",persona:"2 · Persona",companies:"3 · Companies",people:"4 · People",campaign:"5 · Campaign",sort:"1 · Sort",answer:"2 · Answer",review:"3 · Day 7"};
+  var DONE_HINT={campaign:"Nothing was sent. The campaign waits as a draft, for you · → next",review:"Made-up week, real method: sort, answer, read · → next"};
   var at=0;
 
   // ---------- speaker notes ----------
@@ -741,8 +774,24 @@ html body #chat:has(.composer){padding-bottom:3.6rem}
       var cp=el("div","camp"); add(cp, el("span","nm",d.name), el("span","pill paused","✎ Draft"), el("span","pill ready","Demo · do not launch"), el("span","m",d.meta)); v.appendChild(cp);
       var s=el("div","seq"), tl=el("div","tl"); d.steps.forEach(function(x){var r=el("div","tlrow"); r.appendChild(el("span","d",x.day)); var b=el("div"), ch=el("div","ch"); x.ch.forEach(function(c){ch.appendChild(el("span",null,c));}); b.appendChild(ch); b.appendChild(el("div",null,x.t)); if(x.s) b.appendChild(el("small",null,x.s)); r.appendChild(b); tl.appendChild(r);}); s.appendChild(tl);
       var m=el("div","mail"),mh=el("div","mh"); var l1=el("div"); l1.appendChild(document.createTextNode("Step 1 · Email · Subject: ")); l1.appendChild(fill(el("b"),d.mail.subject,d.mail.vars)); mh.appendChild(l1); mh.appendChild(el("div",null,"Preview for "+d.mail.to)); m.appendChild(mh);
-      var pre=fill(el("pre"),d.mail.body,d.mail.vars); m.appendChild(pre); s.appendChild(m); v.appendChild(s); }
+      var pre=fill(el("pre"),d.mail.body,d.mail.vars); m.appendChild(pre); s.appendChild(m); v.appendChild(s); },
+    // ----- Day 2 replay: a made-up week of replies -----
+    sort:function(v){var d=R.sort.result; head(v,"lemlist · replies · day 6",d.headline,d.tag); v.appendChild(stats(d.stats));
+      var g=el("div","rlist"); d.rows.forEach(function(x,i){var r=el("div","rrow"); r.appendChild(el("span","rn",i+1));
+        var a=el("div"); add(a, kind(x), el("small",null,x.via)); r.appendChild(a); r.appendChild(el("p","rq","“"+x.quote+"”")); r.appendChild(el("p","rdo",x.do)); g.appendChild(r);}); v.appendChild(g); },
+    answer:function(v){var d=R.answer.result; head(v,"Reply desk · drafts",d.headline,d.tag);
+      var g=el("div","cols"); g.style.setProperty("--n",d.cards.length);
+      d.cards.forEach(function(c){var k=el("div","card tight"); k.appendChild(kind(c)); k.appendChild(el("p","rq","“"+c.quote+"”")); k.appendChild(el("p","label","Your draft")); k.appendChild(el("pre","draft",c.draft)); g.appendChild(k);});
+      v.appendChild(g); if(d.foot) v.appendChild(el("div","why",d.foot)); },
+    review:function(v){var d=R.review.result; head(v,"Day 7 review",d.headline,d.tag); v.appendChild(stats(d.stats));
+      var s=el("div","seq"), l=el("div","tl");
+      d.paths.forEach(function(p){var c=el("div","card tight"); c.appendChild(el("p","label",p.n+" people · "+p.got)); c.appendChild(el("h3",null,p.t));
+        var bar=el("div","pbar"); for(var i=0;i<p.n;i++) bar.appendChild(el("i",i<p.replied?"f":"")); var br=el("div","prow"); add(br, bar, el("b",null,p.replied+" replied · "+p.silent+" silent")); c.appendChild(br);
+        c.appendChild(el("p","pain",p.read)); l.appendChild(c);}); s.appendChild(l);
+      var rr=el("div","tl"); d.reads.forEach(function(x){var c=el("div","card tight"+(x.pick?" pick":"")); c.appendChild(el("p","label",x.k)); c.appendChild(el("p","rbig",x.t)); rr.appendChild(c);}); s.appendChild(rr);
+      v.appendChild(s); if(d.foot) v.appendChild(el("div","hint",d.foot)); }
   };
+  function kind(x){ return el("span","badge k-"+x.cls,x.kind); }
   function fill(e,text,vars){ String(text).split(/(\{\{[^}]+\}\})/).forEach(function(part){ var m=/^\{\{(.+)\}\}$/.exec(part); if(m){ var sp=el("span","var",(vars&&vars[m[1]])||m[1]); sp.title="lemlist variable: "+m[1]; e.appendChild(sp); } else if(part) e.appendChild(document.createTextNode(part)); }); return e; }
   function stats(list){var r=el("div","statrow"); list.forEach(function(x){var d=el("div"); add(d,el("b",null,x[0]),el("span",null,x[1])); r.appendChild(d);}); return r;}
 
@@ -750,7 +799,7 @@ html body #chat:has(.composer){padding-bottom:3.6rem}
   function renderChat(q){
     var st=CH[q], root=document.getElementById("chat"); root.replaceChildren();
     var hd=el("div","cwrap chead"), who=el("div","who"); who.appendChild(mark()); add(who, el("b",null,"Claude"), el("span","chip","GTM workspace"));
-    var steps=el("div","steps"); ROUNDS.forEach(function(r){ steps.appendChild(el("span",(r===q?"on":(CH[r].phase==="done"?"done":"")),LABEL[r])); });
+    var grp=groupOf(q); var steps=el("div","steps"); grp.forEach(function(r){ steps.appendChild(el("span",(r===q?"on":(CH[r].phase==="done"?"done":"")),LABEL[r])); });
     add(hd, who, steps); root.appendChild(hd);
     var stream=el("div","cwrap stream"); root.appendChild(stream);
     var foot=el("div","cwrap"); root.appendChild(foot);
@@ -763,7 +812,7 @@ html body #chat:has(.composer){padding-bottom:3.6rem}
       else { ct.appendChild(document.createTextNode(R[q].prompt.slice(0,st.typed))); ct.appendChild(el("span","caret")); }
       var row=el("div","row"), sb=el("button","send","↑"); sb.type="button"; sb.setAttribute("aria-label","Send"); sb.disabled=st.phase!=="typed";
       sb.addEventListener("click",function(e){ e.stopPropagation(); send(q); });
-      add(row, el("span",null, st.phase==="idle"?"Prompt "+(ROUNDS.indexOf(q)+1)+" of 5 · press → to type":"Connectors: Clay · lemlist · Web"), sb);
+      add(row, el("span",null, st.phase==="idle"?"Prompt "+(grp.indexOf(q)+1)+" of "+grp.length+" · press → to type":"Connectors: Clay · lemlist · Web"), sb);
       add(c, ct, row); foot.appendChild(c);
       return;
     }
@@ -774,7 +823,7 @@ html body #chat:has(.composer){padding-bottom:3.6rem}
       stream.appendChild(sm);
       var res=el("section","result"); try{ VIEW[q](res); }catch(err){ console.error(err); res.appendChild(el("p",null,"Couldn't draw this view.")); }
       stream.appendChild(res);
-      foot.appendChild(el("div","hint", q==="campaign"?"Nothing was sent. The campaign waits as a draft, for you · → next":"→ next prompt"));
+      foot.appendChild(el("div","hint", DONE_HINT[q]||"→ next prompt"));
       return;
     }
     st.items.forEach(function(it){

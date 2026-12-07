@@ -7,7 +7,8 @@ kit/
   defaults.yaml          what every workshop shares (host, brand, offers wording, demo, engine lines)
   cohorts/<slug>.yaml    only what changes: city, dates, sessions, venue, partners, home market, links
   markets/<id>.yaml      market packs: home market (language hint, expansion ideas) or demo market
-  demo/clausemate/       the demo script (rounds.json) and a FICTIONAL sample dataset
+  demo/clausemate/       the demo script (rounds.json), the Day 2 replay of a made-up week of replies
+                         (rounds-day2.json, two-session formats only) and a FICTIONAL sample dataset
   templates/             guide.html, deck.html, deck-notes.json, event.md, host-message.md
 scripts/build-kit.py     renders everything
 ```
