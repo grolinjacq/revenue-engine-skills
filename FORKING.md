@@ -25,6 +25,7 @@ The pack has two layers:
 | `language` | the language the assistant talks to attendees in |
 | `goal` | what counts as done today (the skill still runs every campaign step it has time for) |
 | `session_2` (optional) | a second session on another day: `session_2: <YYYY-MM-DD>, <HH:MM>-<HH:MM>, launch`. Day 1 (`date`, `session_start`, `session_end`) builds the paused campaign and hands over the files with tonight's homework; the `launch` day resumes from those files, runs the final checks, and the founder presses Launch in lemlist themselves (the assistant still never launches or sends). Leave it out for a one-session workshop. See gtm-start, "Two-session events" |
+| `ab_test` (optional) | one variable the whole room tests on day 2 of a two-session event: `ab_test: <step> · A: <variant A> · B: <variant B>`. Each founder adds B to their paused campaign before launch (or the room splits by table when lemlist refuses), and reads their own arm at `day 7 review`. Leave it out for no shared experiment. See gtm-start, Launch step 5, and `references/use-cases/launch-and-learn.md` |
 
 The guide (access card), the deck with the replayed demo, the organiser note and `event.md` itself are built from one cohort file: copy `kit/cohorts/madrid.yaml`, change what differs, and run `scripts/build-kit.py` (see `kit/README.md`). With `--write-event-md` it writes `event.md` and `forks/<slug>.md` for you, so steps 1 and 2 below become one command. Codes and the real demo data stay in the private folder.
 

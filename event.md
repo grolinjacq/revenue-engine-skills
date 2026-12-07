@@ -8,7 +8,8 @@ date: 2026-12-08   # session 1 (build); session_2 below is the launch day
 session_start: <start time of session 1, HH:MM Yerevan time>
 timezone: Asia/Yerevan (UTC+4)   # the event's local time; online events: the time zone attendees are told
 session_end: <end time of session 1, HH:MM; 90 minutes after the start>   # the skill hands over files at a step boundary about 10 minutes before
-session_2: 2026-12-09, <HH:MM>-<HH:MM>, launch   # two-session event: day 1 builds the paused campaign, day 2 = resume, final checks, the founder presses Launch in lemlist, first replies (gtm-start "Two-session events")
+session_2: 2026-12-09, <HH:MM>-<HH:MM>, launch   # two-session event: day 1 builds the paused campaign, day 2 = resume, final checks, the founder presses Launch in lemlist, then the reply-to-call drill and the 7-day loop (gtm-start "Two-session events")
+ab_test: M1 · A: ends with a question · B: ends with an insight   # the room-wide day-2 A/B (one variable)
 event: GTM Outbound Sprint, From 0 to Campaign Launched. Plug and Play, Yerevan, in person, 2 sessions of 90 minutes, Tue 8 and Wed 9 Dec 2026
 host: Plug and Play
 language: English          # the language Claude talks to attendees in by default (copy_language is set per team)

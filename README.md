@@ -20,7 +20,7 @@ While it runs, three things are worth remembering (`help` shows them, plus the c
 
 | Type | What it does |
 |---|---|
-| `use cases` | Switch to another playbook at any time (first campaign, international expansion, account research, signal-based outreach, investors and partners). It gives you your files first, cancels anything waiting for your go, and asks before reusing your ICP and persona. While a playbook is in progress, A is to resume where you left off: pick it to go back to your step, with the same campaign (never a second one). |
+| `use cases` | Switch to another playbook at any time (first campaign, international expansion, account research, signal-based outreach, investors and partners, launch and learn). It gives you your files first, cancels anything waiting for your go, and asks before reusing your ICP and persona. While a playbook is in progress, A is to resume where you left off: pick it to go back to your step, with the same campaign (never a second one). |
 | `where am I` | The step you're on and the files so far. |
 | `stop` | Stops and gives you every file so far. Nothing is launched. |
 
@@ -53,7 +53,7 @@ Plain ChatGPT chat (without Codex) can't open this folder or run the skills: use
 
 ## In the workshop (in the room or online)
 
-Nothing is needed before the session: everything is handed out in the session, on the workshop's guide page (the access card). In the workshop, use the claude.ai route on that page: it needs no install, and installs on shared wifi or during a short online session are slow. The workshop's date, hours, time zone and goal are in `event.md`; the assistant reads them to know when to hand over your files. A two-day workshop adds a `session_2` line: day 1 ends with your files and a 10-minute homework (check 5 leads); on day 2 you upload the files (or open the same chat), type `resume`, connect your mailbox, run the final checks and press Launch in lemlist yourself. Follow `event.md` for lemlist: sign up through the workshop's link (on your access card) to start the 14-day trial; the code for the free month is added later, when you are ready to launch.
+Nothing is needed before the session: everything is handed out in the session, on the workshop's guide page (the access card). In the workshop, use the claude.ai route on that page: it needs no install, and installs on shared wifi or during a short online session are slow. The workshop's date, hours, time zone and goal are in `event.md`; the assistant reads them to know when to hand over your files. A two-day workshop adds a `session_2` line: day 1 ends with your files and a 10-minute homework (check 5 leads); on day 2 you upload the files (or open the same chat), type `resume`, connect your mailbox, run the final checks and press Launch in lemlist yourself. Then the "Launch and learn" use case: a reply-to-call drill, where your leads dropped, and a 7-day loop (`daily check` every day, `day 7 review` a week later), with an optional room-wide A/B test set by the `ab_test` line. Follow `event.md` for lemlist: sign up through the workshop's link (on your access card) to start the 14-day trial; the code for the free month is added later, when you are ready to launch.
 
 ## Start (about 5 minutes)
 
