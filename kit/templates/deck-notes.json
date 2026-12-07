@@ -70,6 +70,7 @@
  "campaign-chat": [
   "4 messages on 3 paths: LinkedIn visit and invite first; accepted within 5 days, the messages alternate LinkedIn and email; not accepted, or no LinkedIn URL, all 4 go by email. Opener, proof, ask, breakup; one ask: a 15-minute call. Days are an example.",
   "This is the skill's default tree, built with lemlist conditions. Anyone who replies leaves. Click Open in lemlist to show the real draft, then come back.",
+  "Before launch, founders add lemlist's unsubscribe link in each email step (+ Add > Add unsubscribe link); this demo draft never sends, so it has none.",
   "⟦if run.draft_note⟧⟦run.draft_note⟧⟦end⟧",
   "Claude plans first, asks voice and what to do once built, then writes. Second question (When it's built?): I could press B, Launch now. Optional: press B there to show the refusal, R to replay.",
   "Creating is not launching. Never launch this one: it is a demo under a made-up company. The campaign waits as a draft. Every email in it starts with DEMO - DO NOT SEND."

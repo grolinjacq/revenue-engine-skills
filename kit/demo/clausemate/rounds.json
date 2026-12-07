@@ -346,14 +346,14 @@
     "url": "⟦run.lemlist_url⟧"
    },
    "name": "⟦run.campaign_name⟧",
-   "meta": "⟦d.people⟧ leads · sender ⟦demo.sender⟧ (fictional) · unsubscribe link on",
+   "meta": "⟦d.people⟧ leads · sender ⟦demo.sender⟧ (fictional)",
    "steps": [
     {
      "day": "Day 0",
      "ch": [
       "LinkedIn"
      ],
-     "t": "Profile visit, then an invite with no note on day 1",
+     "t": "Profile visit · Day 1: invite with no note",
      "s": "Waits up to 5 days for the accept · no LinkedIn URL: path B"
     },
     {
