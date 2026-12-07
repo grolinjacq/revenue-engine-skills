@@ -119,6 +119,10 @@ Working on your company's real CRM? Your own CRM is always read-only here, and i
 | Lemlist and copy | `lemlist-campaign`, `icp-definer`, `persona-definer`, `pain-identifier`, `trigger-finder`, `campaign-angle-finder`, `outbound-campaign-architect`, `copywriting-first-touch`, `copywriting-follow-up`, `copywriting-vp-sequence`, `copywriting-manager-sequence`, `copywriting-ic-sequence`, `linkedin-sequence`, `copywriting-analyzer`, `copywriting-refiner`, `reply-handler` |
 | Close the loop | `close-the-loop` |
 
+## For hosts: see which startup is at which stage
+
+Set `progress_checkin` in `event.md` to your check-in form's `https://tally.so/r/...` link (`none`, a missing line or any other address turns it off). At five gates of the first campaign (setup done, ICP and persona, lead list ready, campaign paused, and launched, in the room or later at home) and whenever someone is stuck ("Needs a hand"), the assistant adds one optional line with a link; the attendee taps it and presses Send. It shares only the startup name, website, the step and a lead count, never people's names, emails or prospect data, and the assistant never calls the link itself. Check-ins are self-reported. Your host dashboard reads the form's submissions. Rules: `.claude/skills/gtm-start/references/progress-checkin.md`.
+
 ## What's inside
 
 - `SKILLS.md`: every skill you can use, grouped by tool.
