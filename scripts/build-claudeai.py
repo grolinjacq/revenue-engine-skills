@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SKILL = "gtm-start"
 
 STEP_SKILLS = [
-    "clay-build-list", "crm", "crm-lead-triage", "lemlist-campaign", "close-the-loop",
+    "clay-build-list", "clay-account-research", "clay-lookalikes", "clay-signals", "clay-enrich-list", "crm", "crm-lead-triage", "lemlist-campaign", "close-the-loop",
     "icp-definer", "persona-definer", "pain-identifier", "trigger-finder", "campaign-angle-finder",
     "copywriting-first-touch", "copywriting-follow-up", "linkedin-sequence", "reply-handler",
     "copywriting-refiner", "copywriting-vp-sequence", "copywriting-manager-sequence",

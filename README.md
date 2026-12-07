@@ -106,14 +106,14 @@ Working on your company's real CRM? Your own CRM is always read-only here, and i
 
 ## Skills at a glance
 
-44 skills in `.claude/skills/` (Claude Code); the 34 engine skills are mirrored to `.agents/skills/` for Codex. The full list, with what each does, is in `SKILLS.md`.
+48 skills in `.claude/skills/` (Claude Code); the 38 engine skills are mirrored to `.agents/skills/` for Codex. The full list, with what each does, is in `SKILLS.md`.
 
 | Group | Skills |
 |---|---|
 | Start and setup | `gtm-start` (type `start`; also the claude.ai ZIP), `hackathon-setup` (the setup and sign-in steps `gtm-start` runs), `revenue-engine` (the loop, routing, safe mode, CSV import), `make-it-ours` |
 | Any CRM | `crm`, `crm-account-brief`, `crm-contact-lookup`, `crm-call-prep`, `crm-log-call`, `crm-lead-triage`, `crm-pipeline-pulse`, `crm-audit`, `crm-scoring-design`, `crm-duplicate-detector` |
 | HubSpot | `hubspot-crm`, `hubspot-account-brief`, `hubspot-lead-triage`, and HubSpot's official sales skills: `hubspot`, `hubspot-contact-lookup`, `hubspot-call-prep`, `hubspot-pipeline-pulse`, `hubspot-log-call`, `hubspot-daily-brief`, `hubspot-follow-up`, `hubspot-import-contacts`, `hubspot-onboarding` |
-| Clay | `clay-build-list`, plus the Clay plugin's own skills |
+| Clay | `clay-build-list` (ICP to a scored lead list), `clay-account-research` (research named accounts, why now), `clay-lookalikes` (companies like your best customers), `clay-signals` (companies with a fresh buying signal), `clay-enrich-list` (fill the gaps in a list you already have), plus the Clay plugin's own skills. All five are in the claude.ai ZIP too and ask before spending credits. |
 | Lemlist and copy | `lemlist-campaign`, `icp-definer`, `persona-definer`, `pain-identifier`, `trigger-finder`, `campaign-angle-finder`, `outbound-campaign-architect`, `copywriting-first-touch`, `copywriting-follow-up`, `copywriting-vp-sequence`, `copywriting-manager-sequence`, `copywriting-ic-sequence`, `linkedin-sequence`, `copywriting-analyzer`, `copywriting-refiner`, `reply-handler` |
 | Close the loop | `close-the-loop` |
 
