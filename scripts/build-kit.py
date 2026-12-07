@@ -286,6 +286,8 @@ def build_context(cfg, secrets, market, home, data, run, missing):
     if same:
         for x in days:
             x["title"] = "Session" + x["title"][3:]
+    for x in days:   # the deck agenda shows "Day N" big, then only what follows it
+        x["sub"] = x["title"].split(" · ", 1)[1]
     keyed = {x["key"]: x for x in days[0]["items"]}
     mins = days[0]["minutes"]
     # hands-on minutes follow the agenda unless the cohort sets them
