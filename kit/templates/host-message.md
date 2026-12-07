@@ -1,6 +1,6 @@
 Subject: ⟦event.title⟧ (⟦when.guide⟧)
 
-Hi ⟦contact.first⟧,
+Hi⟦if contact.first⟧ ⟦contact.first⟧⟦end⟧,
 
 Here is the page for ⟦contact.audience⟧ ⟦if prework⟧to open before ⟦t.start⟧⟦else⟧for the session⟦end⟧: ⟦links.guide⟧
 

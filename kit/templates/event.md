@@ -5,9 +5,9 @@
 
 fork: ⟦slug⟧
 date: ⟦day1.date⟧
-session_start: ⟦day1.start⟧
+session_start: ⟦if timed⟧⟦day1.start⟧⟦else⟧<start time of session 1, HH:MM ⟦timezone_label⟧>⟦end⟧
 timezone: ⟦engine.timezone_line⟧   # the event's local time; online events: the time zone attendees are told
-session_end: ⟦day1.end⟧   # hands-on ends ⟦t.stop⟧; the skill hands over files at the next step boundary after ⟦t.stop⟧
+session_end: ⟦if timed⟧⟦day1.end⟧⟦else⟧<end time of session 1, HH:MM; ⟦day1.minutes⟧ minutes after the start>⟦end⟧   # hands-on ends ⟦t.stop⟧; the skill hands over files at the next step boundary after ⟦t.stop⟧
 ⟦each later_days⟧session_⟦.n⟧: ⟦.date⟧, ⟦.start⟧-⟦.end⟧, ⟦.kind⟧
 ⟦endeach⟧event: ⟦engine.event⟧
 host: ⟦engine.host⟧

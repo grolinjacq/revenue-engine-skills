@@ -86,7 +86,7 @@
  ],
  "close": [
   "⟦t.stop⟧ wrap. Ask 2 or 3 people to share what their list looks like.",
-  "⟦if has_launch_day⟧Tonight, on your own startup (never the Clausemate demo): download your files and check 5 leads. Tomorrow ⟦day2.start⟧: connect your mailbox and press Launch in the room.⟦else⟧Homework, on your own startup and your own campaign (never the Clausemate demo): check 5 leads, connect a mailbox, press Launch. Send me your campaign when it's live.⟦end⟧",
+  "⟦if has_launch_day⟧Tonight, on your own startup (never the Clausemate demo): download your files and check 5 leads. Tomorrow⟦if timed⟧ ⟦day2.start⟧⟦end⟧: connect your mailbox and press Launch in the room.⟦else⟧Homework, on your own startup and your own campaign (never the Clausemate demo): check 5 leads, connect a mailbox, press Launch. Send me your campaign when it's live.⟦end⟧",
   "Reminder: business contacts only, keep the unsubscribe link on, check local rules before you launch."
  ]
 }

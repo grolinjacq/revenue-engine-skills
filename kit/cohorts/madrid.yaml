@@ -7,24 +7,16 @@ city: Madrid
 home_market: spain              # kit/markets/<id>.yaml: language hint, expansion ideas, region note for attendees
 online: false
 prework: false                  # nothing sent before; set-up happens in the room
-venue: <venue name and room...>
 timezone: Europe/Madrid
 timezone_label: Madrid time
-sessions:                       # one entry per day; the 75-minute in-person format by default (times to confirm)
-  - date: <yyyy-mm-dd...>
-    start: "10:00"
-    end: "11:15"
-    kind: build
-    agenda:
-      - {key: talk, at: "10:00", label: Talk and demo, flex: 20}
-      - {key: setup, at: "10:20", label: Set up (tab 1), flex: 20}
-      - {key: start_here, at: "10:40", label: "In your assistant, type: start here", flex: 25}
-      - {key: stop, at: "11:05", label: Wrap, flex: 12}
+format: one-day                 # kit/formats/one-day.yaml: the 75-minute sprint
+dates: [<yyyy-mm-dd...>]
+# optional: venue: <name and room>, starts: ["10:00"] (else the guide shows minute marks and event.md leaves times to the host)
 event:
   title: GTM Outbound Sprint
   series: GTM Outbound Sprint
   partner_line: Plug and Play
-contact: {first: <organiser first name...>, audience: the founders}
+contact: {audience: the founders}   # optional first: <organiser first name> for the host message
 links: {}   # guide (and question_board, question_form if any) go in <private>/secrets/madrid.yaml
 release: {tag: <release tag...>}
 engine:

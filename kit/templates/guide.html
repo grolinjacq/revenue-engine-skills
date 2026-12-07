@@ -302,9 +302,9 @@ details.more>*:not(summary){margin-top:8px}
 </div>
 <section class="strip" aria-label="Session details">
 <div><p class="k">When</p><p class="v">⟦when.guide⟧</p></div>
-<div><p class="k">Where</p><p class="v">⟦venue.guide⟧</p></div>
-⟦if not online⟧<div><p class="k">WiFi</p><p class="v">⟦secret.wifi⟧</p></div>
-⟦end⟧<div><p class="k">Help</p><p class="v">⟦p.Ask⟧⟦if links.question_board⟧, or on the <a href="⟦links.question_board⟧" target="_blank" rel="noopener">question board</a>⟦end⟧</p></div>
+⟦if venue.guide⟧<div><p class="k">Where</p><p class="v">⟦venue.guide⟧</p></div>
+⟦end⟧⟦if not online⟧⟦if secret.wifi⟧<div><p class="k">WiFi</p><p class="v">⟦secret.wifi⟧</p></div>
+⟦end⟧⟦end⟧<div><p class="k">Help</p><p class="v">⟦p.Ask⟧⟦if links.question_board⟧, or on the <a href="⟦links.question_board⟧" target="_blank" rel="noopener">question board</a>⟦end⟧</p></div>
 </section>
 </header>
 </div>
