@@ -54,6 +54,7 @@ ENGINE_SKILLS = [
     "copywriting-analyzer",
     "copywriting-refiner",
     "reply-handler",
+    "outreach-tracking",
     "crm-duplicate-detector",
 ]
 

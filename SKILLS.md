@@ -70,6 +70,7 @@ The Clay plugin has around 30 more skills (tables, workflows, audiences). Ask "w
 | `copywriting-vp-sequence`, `copywriting-manager-sequence`, `copywriting-ic-sequence` | Full sequences by seniority | Lemlist |
 | `copywriting-analyzer`, `copywriting-refiner` | Score and fix the copy | Lemlist |
 | `reply-handler` | Answer a prospect's reply | Lemlist |
+| `outreach-tracking` | After launch, connect the team's lemlist to the host's live outreach tracker (one webhook, on a go; no emails or names shared) | this pack |
 | `crm-duplicate-detector` | Find duplicate contacts and companies in any CRM export | Lemlist |
 
 ## Closing the loop

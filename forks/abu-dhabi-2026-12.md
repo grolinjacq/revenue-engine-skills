@@ -32,4 +32,5 @@ claude_access: any Claude plan, Free included (upload the gtm-start skill ZIP in
 list_size: search about 20 companies, enrich and score all of them, keep up to 10 that score 5 (then 4s if needed, never lower; fewer is fine) x 2 people (about 20 people); if under 15 leads have an email, search and score 10 more companies, keeping at most 5 strong matches (at most twice)
 in_session_never: connect a mailbox (homework), start or launch a campaign, send anything, buy domains, mailboxes or credits
 help: Geoffrey (Plug and Play, host of the sprint) in the online session chat
+tracking_hook_url: none   # live outreach tracker for the host (outreach-tracking skill): the lemlist-hook address, or none. Its tracking code goes on the access card, never in this file.
 pack_version: 2026-11-30

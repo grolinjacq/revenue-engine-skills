@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Outreach Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap">
+<!--
+  Live outreach tracker for the host. Reads tracking_snapshot(<fork>) from the tracking
+  Supabase project through the viewer's own Supabase connector (artifact capability `mcp`,
+  tool execute_sql). Publish with:
+    capabilities: {mcp: {servers: [{server: "Supabase", tools: ["execute_sql"]}]}}
+  Set CONFIG below before publishing. With no project_id the page shows demo data.
+  Everything that comes from the database is set with textContent, never as markup.
+-->
+<style>
+:root{
+  --accent:#5748F5;--accent-2:#8077F0;--accent-3:#A59EF4;--accent-4:#C7C4F8;--accent-5:#EDECFC;
+  --ink:#070E34;--muted:#666E86;--line:#DFE1EB;--steel:#B5C2E1;
+  --bg:#F5F5F7;--card:#FFFFFF;--warn:#B45309;--warn-bg:#FEF3C7;--bad:#C81E1E;--bad-bg:#FDE8E8;--good:#047857;--good-bg:#DEF7EC;
+  --logo-dark:block;--logo-light:none;
+  --font:Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#F5F5F7;--muted:#B5C2E1;--line:#2A3462;--steel:#4A5584;--bg:#070E34;--card:#111A45;
+  --accent-5:#1E2563;--accent-4:#3A2BE0;--warn:#FBBF24;--warn-bg:#3B2A06;--bad:#F98080;--bad-bg:#3D0F14;--good:#6EE7B7;--good-bg:#06302A;
+  --logo-dark:none;--logo-light:block;}}
+:root[data-theme="dark"]{
+  --ink:#F5F5F7;--muted:#B5C2E1;--line:#2A3462;--steel:#4A5584;--bg:#070E34;--card:#111A45;
+  --accent-5:#1E2563;--accent-4:#3A2BE0;--warn:#FBBF24;--warn-bg:#3B2A06;--bad:#F98080;--bad-bg:#3D0F14;--good:#6EE7B7;--good-bg:#06302A;
+  --logo-dark:none;--logo-light:block;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--font)}
+header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:16px max(16px,calc((100vw - 1160px)/2));border-bottom:1px solid var(--line);background:var(--card)}
+header img{height:22px}
+.logo-dark{display:var(--logo-dark)}.logo-light{display:var(--logo-light)}
+header h1{font-size:18px;font-weight:800;margin:0;flex:1;min-width:200px}
+header h1 small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+.live{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--steel)}
+.dot.on{background:#22C55E;box-shadow:0 0 0 4px rgba(34,197,94,.18)}
+.dot.err{background:var(--bad)}
+button{font:600 13px var(--font);border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 12px;cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main{max-width:1160px;margin:0 auto;padding:16px}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;margin-bottom:16px;border-bottom:1px solid var(--line)}
+nav.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:10px 14px;color:var(--muted);white-space:nowrap}
+nav.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.banner{padding:10px 14px;border-radius:8px;margin-bottom:16px;font-size:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.banner.info{background:var(--accent-5)}.banner.warn{background:var(--warn-bg);color:var(--warn)}.banner.bad{background:var(--bad-bg);color:var(--bad)}
+.grid{display:grid;gap:12px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+.kpi .v{font-size:28px;font-weight:800;line-height:1.1}
+.kpi .l{font-size:13px;color:var(--muted);font-weight:500}
+.kpi .s{font-size:12px;color:var(--muted)}
+h2{font-size:16px;font-weight:700;margin:0 0 12px}
+h3{font-size:14px;font-weight:600;margin:0 0 8px}
+.two{grid-template-columns:2fr 1fr}
+@media (max-width:820px){.two{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:12px;font-weight:600;color:var(--muted);text-align:left;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.rank{font-weight:800;color:var(--accent);width:28px}
+.bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--accent-5);min-width:120px}
+.bar span{display:block;height:100%}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:8px 0 0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.chip{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;background:var(--accent-5);color:var(--ink);white-space:nowrap}
+.chip.s-interested{background:var(--accent);color:#fff}.chip.s-replied{background:var(--accent-2);color:#fff}
+.chip.f{background:var(--bad-bg);color:var(--bad)}.chip.ok{background:var(--good-bg);color:var(--good)}.chip.w{background:var(--warn-bg);color:var(--warn)}
+.feed{list-style:none;margin:0;padding:0;font-size:13px;max-height:520px;overflow:auto}
+.feed li{display:flex;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.feed time{color:var(--muted);font-variant-numeric:tabular-nums;min-width:48px}
+.muted{color:var(--muted)}
+select{font:500 14px var(--font);padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.funnel{display:grid;gap:6px}
+.funnel .fr{display:grid;grid-template-columns:110px 1fr 70px;gap:8px;align-items:center;font-size:13px}
+.funnel .fb{height:22px;background:var(--accent);border-radius:4px;min-width:2px}
+.winner{background:var(--ink);color:var(--bg);border:0}
+.winner .l{color:var(--accent-3)}
+.winner .v{font-size:32px}
+.empty{padding:32px;text-align:center;color:var(--muted)}
+footer{max-width:1160px;margin:0 auto;padding:16px;font-size:12px;color:var(--muted)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <img class="logo-dark" alt="Plug and Play" src="__LOGO_DARK__">
+  <img class="logo-light" alt="Plug and Play" src="__LOGO_LIGHT__">
+  <h1 id="title">Outreach tracker<small id="sub">Loading…</small></h1>
+  <div class="live"><span class="dot" id="dot"></span><span id="fresh">Not connected</span></div>
+  <button id="refresh" type="button">Refresh</button>
+</header>
+<main>
+  <div id="banner" class="banner info" hidden></div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="live" aria-selected="true">Live</button>
+    <button role="tab" data-tab="team" aria-selected="false">Startup and leads</button>
+    <button role="tab" data-tab="review" aria-selected="false">Day+7 review</button>
+    <button role="tab" data-tab="health" aria-selected="false">Hook health</button>
+  </nav>
+
+  <section id="tab-live">
+    <div class="grid kpis" id="kpis"></div>
+    <div class="grid two">
+      <div class="card">
+        <h2>Every startup, every lead stage</h2>
+        <div class="scroll"><table id="ranking"></table></div>
+        <div class="legend" id="legend"></div>
+      </div>
+      <div class="card">
+        <h2>Live activity</h2>
+        <ul class="feed" id="feed"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-team" hidden>
+    <div class="row">
+      <label for="teamSel" class="muted">Startup</label><select id="teamSel"></select>
+      <label for="campSel" class="muted">Campaign</label><select id="campSel"></select>
+      <label for="stageSel" class="muted">Stage</label><select id="stageSel"></select>
+    </div>
+    <div class="grid kpis" id="teamKpis"></div>
+    <div class="grid two">
+      <div class="card">
+        <h2>Leads <span class="muted" id="leadCount"></span></h2>
+        <div class="scroll"><table id="leads"></table></div>
+        <p class="muted" style="font-size:12px;margin:8px 0 0">Company and stage only. No names, emails or messages are stored. The list shows up to 300 leads per startup, furthest stage first.</p>
+      </div>
+      <div class="card">
+        <h2>Funnel</h2>
+        <div class="funnel" id="teamFunnel"></div>
+        <h3 style="margin-top:16px">Campaigns</h3>
+        <ul class="feed" id="campList"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-review" hidden>
+    <div class="banner info" id="reviewNote"></div>
+    <div class="grid kpis" id="reviewKpis"></div>
+    <div class="grid two">
+      <div class="card">
+        <h2>Day+7 leaderboard</h2>
+        <div class="scroll"><table id="board"></table></div>
+      </div>
+      <div class="grid" style="align-content:start">
+        <div class="card winner kpi" id="winner"></div>
+        <div class="card">
+          <h2>How points work</h2>
+          <table id="rules"></table>
+          <p class="muted" style="font-size:12px;margin:8px 0 0">Counted per lead, within each startup's first 7 days from its first send. Contacted points are capped at 200 leads. Ties go to the higher interested rate, then the higher reply rate. Top 3 stay provisional until the host checks their lemlist on screen.</p>
+        </div>
+        <div class="card">
+          <h2>Summary for the announcement</h2>
+          <p class="muted" id="summaryText" style="white-space:pre-wrap;font-size:13px;margin:0 0 8px"></p>
+          <button type="button" id="copySummary">Copy summary</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-health" hidden>
+    <div class="grid two">
+      <div class="card">
+        <h2>Last event per startup</h2>
+        <div class="scroll"><table id="silence"></table></div>
+      </div>
+      <div class="card">
+        <h2>Refused events</h2>
+        <div class="scroll"><table id="rejects"></table></div>
+        <p class="muted" style="font-size:12px;margin:8px 0 0">bad_code: wrong tracking code in the hook. team_mismatch: a second lemlist team used a startup's code. bad_team: website missing. closed: tracker already closed.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>Counts, companies and stage changes only. No emails, names, phone numbers, LinkedIn URLs or message text are stored. Data is deleted after the review.</footer>
+
+<script>
+const CONFIG = {
+  project_id: "",          // tracking Supabase project ref, e.g. "abcd1234efgh5678"; empty = demo data
+  fork: "yerevan-2026-12", // cohort id = event.md fork
+  refresh_ms: 45000
+};
+
+// stage order matches stage_rank() in schema.sql
+const STAGES = ["added","launched","contacted","opened","engaged","replied","interested"];
+const STAGE_LABEL = {added:"Added",launched:"In sequence",contacted:"Contacted",opened:"Opened",engaged:"Engaged",replied:"Replied",interested:"Interested"};
+const BAR_STAGES = [["contacted","Contacted only","#C7C4F8"],["opened","Opened","#A59EF4"],["engaged","Engaged","#8077F0"],["replied","Replied","#3A2BE0"],["interested","Interested","#070E34"]];
+const POINTS = [["contacted","Contacted",1],["accepted","LinkedIn accepted",2],["replied","Replied",5],["interested","Interested",10]];
+const CONTACT_CAP = 200;
+
+const $ = id => document.getElementById(id);
+const el = (tag, opts = {}, kids = []) => {
+  const n = document.createElement(tag);
+  if (opts.text != null) n.textContent = String(opts.text);
+  if (opts.cls) n.className = opts.cls;
+  if (opts.style) n.setAttribute("style", opts.style);
+  if (opts.title) n.title = String(opts.title);
+  for (const k of kids) if (k) n.append(k);
+  return n;
+};
+const num = v => (typeof v === "number" && isFinite(v)) ? v : 0;
+const fmt = v => num(v).toLocaleString("en-US");
+const pct = (a, b) => b ? Math.round(1000 * a / b) / 10 + "%" : "–";
+function ago(iso, now) {
+  if (!iso) return "never";
+  const s = Math.max(0, (now - Date.parse(iso)) / 1000);
+  if (s < 60) return Math.round(s) + "s ago";
+  if (s < 3600) return Math.round(s / 60) + " min ago";
+  if (s < 86400) return Math.round(s / 3600) + " h ago";
+  return Math.round(s / 86400) + " d ago";
+}
+const hhmm = iso => iso ? new Date(iso).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"}) : "";
+const dateStr = iso => iso ? new Date(iso).toLocaleString([], {day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}) : "–";
+
+let snap = null, lastOk = 0, state = {tab:"live", team:null, camp:"", stage:""};
+
+// ---------- scoring (Day+7) ----------
+function score(t) {
+  const w = t.window || {};
+  const parts = {
+    contacted: Math.min(num(w.contacted), CONTACT_CAP) * 1,
+    accepted: num(w.accepted) * 2,
+    replied: num(w.replied) * 5,
+    interested: num(w.interested) * 10
+  };
+  const total = parts.contacted + parts.accepted + parts.replied + parts.interested;
+  const c = num(w.contacted);
+  return {total, parts, intRate: c ? num(w.interested) / c : 0, repRate: c ? num(w.replied) / c : 0};
+}
+function ranked(teams) {
+  return teams.map(t => ({t, s: score(t)}))
+    .sort((a, b) => b.s.total - a.s.total || b.s.intRate - a.s.intRate || b.s.repRate - a.s.repRate || a.t.name.localeCompare(b.t.name));
+}
+
+// ---------- render ----------
+function render() {
+  if (!snap) return;
+  const now = Date.now();
+  const teams = Array.isArray(snap.teams) ? snap.teams : [];
+  $("sub").textContent = "Cohort " + (snap.fork || CONFIG.fork) + " · " + teams.length + " startups · review at day+" + num(snap.review_days || 7);
+  renderLive(teams, now);
+  renderTeam(teams);
+  renderReview(teams, now);
+  renderHealth(teams, now);
+}
+
+function kpi(label, value, sub) {
+  return el("div", {cls:"card kpi"}, [el("div", {cls:"l", text:label}), el("div", {cls:"v", text:value}), sub ? el("div", {cls:"s", text:sub}) : null]);
+}
+
+function renderLive(teams, now) {
+  const sum = k => teams.reduce((a, t) => a + num((t.funnel || {})[k]), 0);
+  const act = k => teams.reduce((a, t) => a + num((t.activity || {})[k]), 0);
+  const live = teams.filter(t => t.first_send).length;
+  $("kpis").replaceChildren(
+    kpi("Startups launched", live + " / " + teams.length),
+    kpi("Leads in campaigns", fmt(sum("leads"))),
+    kpi("Contacted", fmt(sum("contacted")), fmt(act("emails_sent")) + " emails · " + fmt(act("li_invites")) + " invites"),
+    kpi("Replied", fmt(sum("replied")), pct(sum("replied"), sum("contacted")) + " of contacted"),
+    kpi("Interested", fmt(sum("interested")), pct(sum("interested"), sum("contacted")) + " of contacted")
+  );
+  const tb = el("tbody");
+  const max = Math.max(1, ...teams.map(t => num((t.funnel || {}).contacted)));
+  ranked(teams).forEach(({t}, i) => {
+    const f = t.funnel || {};
+    const bar = el("div", {cls:"bar", style:"width:" + Math.max(8, 100 * num(f.contacted) / max) + "%"});
+    BAR_STAGES.forEach(([k, label, color], j) => {
+      const next = BAR_STAGES[j + 1] ? num(f[BAR_STAGES[j + 1][0]]) : 0;
+      const n = Math.max(0, num(f[k]) - next);
+      if (n) bar.append(el("span", {style:"background:" + color + ";width:" + (100 * n / Math.max(1, num(f.contacted))) + "%", title: label + ": " + n}));
+    });
+    const name = el("td");
+    const btn = el("button", {text:t.name || t.site, style:"border:0;background:none;padding:0;font-weight:600;color:var(--ink);text-align:left"});
+    btn.addEventListener("click", () => { state.team = t.site; state.camp = ""; state.stage = ""; setTab("team"); });
+    name.append(btn, el("div", {cls:"muted", style:"font-size:12px", text:(t.campaigns || []).length + " campaign(s) · " + (t.first_send ? "live since " + dateStr(t.first_send) : "not launched")}));
+    tb.append(el("tr", {}, [
+      el("td", {cls:"rank", text:i + 1}), name,
+      el("td", {}, [bar]),
+      el("td", {cls:"n", text:fmt(f.leads)}), el("td", {cls:"n", text:fmt(f.contacted)}),
+      el("td", {cls:"n", text:fmt(f.replied)}), el("td", {cls:"n", text:fmt(f.interested)}),
+      el("td", {cls:"n muted", text:ago(t.last_event, now)})
+    ]));
+  });
+  const head = el("tr", {}, ["#","Startup","Funnel","Leads","Contacted","Replied","Interested","Last event"].map((h, i) => el("th", {text:h, cls: i > 2 ? "n" : ""})));
+  $("ranking").replaceChildren(el("thead", {}, [head]), teams.length ? tb : el("tbody", {}, [el("tr", {}, [el("td", {cls:"empty", text:"No startup has connected yet. Teams connect with “track my campaign” after they launch."})])]));
+  $("ranking").querySelector(".empty")?.setAttribute("colspan", "8");
+  $("legend").replaceChildren(...BAR_STAGES.map(([, l, c]) => el("span", {}, [el("i", {style:"background:" + c}), document.createTextNode(l)])));
+  const feed = (snap.feed || []).map(e => el("li", {}, [el("time", {text:hhmm(e.at)}), el("strong", {text:e.team}), el("span", {text:labelEvent(e)})]));
+  $("feed").replaceChildren(...(feed.length ? feed : [el("li", {cls:"muted", text:"Waiting for the first event."})]));
+}
+
+function labelEvent(e) {
+  const map = {emailsSent:"sent an email",emailsOpened:"email opened",emailsClicked:"link clicked",emailsReplied:"got an email reply",
+    linkedinInviteDone:"sent a LinkedIn invite",linkedinInviteAccepted:"invite accepted",linkedinSent:"sent a LinkedIn message",
+    linkedinReplied:"got a LinkedIn reply",linkedinVisitDone:"visited a profile",interested:"lead marked interested",
+    notInterested:"lead marked not interested",emailsBounced:"email bounced",emailsUnsubscribed:"lead unsubscribed",leadAdded:"lead added"};
+  return map[e.type] || (e.flag ? e.type + " (" + e.flag.replace(/_/g, " ") + ")" : e.type);
+}
+
+function fillSelect(sel, opts, value) {
+  sel.replaceChildren(...opts.map(([v, l]) => { const o = el("option", {text:l}); o.value = v; if (v === value) o.selected = true; return o; }));
+}
+
+function renderTeam(teams) {
+  if (!teams.length) { $("teamKpis").replaceChildren(); $("leads").replaceChildren(el("tbody", {}, [el("tr", {}, [el("td", {cls:"empty", text:"No startup yet."})])])); return; }
+  if (!teams.find(t => t.site === state.team)) state.team = teams[0].site;
+  const t = teams.find(x => x.site === state.team);
+  fillSelect($("teamSel"), teams.map(x => [x.site, x.name || x.site]), state.team);
+  const camps = t.campaigns || [];
+  const cname = Object.fromEntries(camps.map(c => [c.id, c.name || c.id]));
+  fillSelect($("campSel"), [["", "All campaigns"], ...camps.map(c => [c.id, c.name || c.id])], state.camp);
+  fillSelect($("stageSel"), [["", "All stages"], ...STAGES.slice().reverse().map(s => [s, STAGE_LABEL[s]]), ["_flag", "Not interested / opted out / bounced"]], state.stage);
+  const f = t.funnel || {}, a = t.activity || {};
+  $("teamKpis").replaceChildren(
+    kpi("Leads", fmt(f.leads)), kpi("Contacted", fmt(f.contacted)),
+    kpi("Replied", fmt(f.replied), pct(f.replied, f.contacted)), kpi("Interested", fmt(f.interested), pct(f.interested, f.contacted)),
+    kpi("Not interested", fmt(f.not_interested), fmt(f.opted_out) + " opted out · " + fmt(f.bounced) + " bounced")
+  );
+  let leads = t.leads || [];
+  if (state.camp) leads = leads.filter(l => l.campaign === state.camp);
+  if (state.stage === "_flag") leads = leads.filter(l => l.not_interested || l.opted_out || l.bounced);
+  else if (state.stage) leads = leads.filter(l => l.stage === state.stage);
+  $("leadCount").textContent = "(" + leads.length + ")";
+  const tb = el("tbody", {}, leads.map(l => {
+    const flags = el("td");
+    if (l.not_interested) flags.append(el("span", {cls:"chip f", text:"not interested"}), " ");
+    if (l.opted_out) flags.append(el("span", {cls:"chip f", text:"opted out"}), " ");
+    if (l.bounced) flags.append(el("span", {cls:"chip w", text:"bounced"}));
+    return el("tr", {}, [el("td", {text:l.company || "Unknown company"}), el("td", {}, [el("span", {cls:"chip s-" + l.stage, text:STAGE_LABEL[l.stage] || l.stage})]),
+      flags, el("td", {cls:"muted", text:cname[l.campaign] || "–"}), el("td", {cls:"n muted", text:dateStr(l.last)})]);
+  }));
+  const head = el("tr", {}, ["Company","Stage","Flags","Campaign","Last event"].map((h, i) => el("th", {text:h, cls:i === 4 ? "n" : ""})));
+  $("leads").replaceChildren(el("thead", {}, [head]), leads.length ? tb : el("tbody", {}, [el("tr", {}, [el("td", {cls:"empty", text:"No leads match."})])]));
+  const top = Math.max(1, num(f.leads));
+  $("teamFunnel").replaceChildren(...[["leads","In campaign"],["contacted","Contacted"],["opened","Opened"],["engaged","Engaged"],["replied","Replied"],["interested","Interested"]].map(([k, l]) =>
+    el("div", {cls:"fr"}, [el("span", {text:l}), el("div", {}, [el("div", {cls:"fb", style:"width:" + (100 * num(f[k]) / top) + "%"})]), el("span", {cls:"n", text:fmt(f[k])})])));
+  $("campList").replaceChildren(...(camps.length ? camps.map(c => el("li", {}, [el("strong", {text:c.name || c.id}), el("span", {cls:"muted", text:c.first_send ? "first send " + dateStr(c.first_send) : "no send yet"})])) : [el("li", {cls:"muted", text:"No campaign seen yet."})]));
+}
+
+function renderReview(teams, now) {
+  const days = num(snap.review_days || 7);
+  const done = teams.filter(t => t.first_send && now >= Date.parse(t.first_send) + days * 864e5).length;
+  const launched = teams.filter(t => t.first_send).length;
+  $("reviewNote").textContent = launched
+    ? done + " of " + launched + " launched startups have finished their " + days + " days. Counts below only include each startup's first " + days + " days, so late starters are not penalised."
+    : "No startup has launched yet. The review counts each startup's first " + days + " days from its first send.";
+  const w = k => teams.reduce((a, t) => a + num((t.window || {})[k]), 0);
+  $("reviewKpis").replaceChildren(kpi("Contacted", fmt(w("contacted"))), kpi("LinkedIn accepted", fmt(w("accepted"))),
+    kpi("Replied", fmt(w("replied")), pct(w("replied"), w("contacted"))), kpi("Interested", fmt(w("interested")), pct(w("interested"), w("contacted"))),
+    kpi("Not interested", fmt(w("not_interested")), fmt(w("opted_out")) + " opted out"));
+  const r = ranked(teams.filter(t => t.first_send));
+  const tb = el("tbody", {}, r.map(({t, s}, i) => {
+    const wd = t.window || {};
+    const finished = now >= Date.parse(t.first_send) + days * 864e5;
+    return el("tr", {}, [el("td", {cls:"rank", text:i + 1}),
+      el("td", {}, [el("strong", {text:t.name || t.site}), el("div", {cls:"muted", style:"font-size:12px", text: finished ? "day+" + days + " reached" : "day " + Math.floor((now - Date.parse(t.first_send)) / 864e5) + " of " + days})]),
+      el("td", {cls:"n", text:fmt(wd.contacted)}), el("td", {cls:"n", text:fmt(wd.accepted)}), el("td", {cls:"n", text:fmt(wd.replied)}),
+      el("td", {cls:"n", text:fmt(wd.interested)}), el("td", {cls:"n", text:pct(wd.interested, wd.contacted)}), el("td", {cls:"n", style:"font-weight:800", text:fmt(s.total)})]);
+  }));
+  const head = el("tr", {}, ["#","Startup","Contacted","Accepted","Replied","Interested","Int. rate","Points"].map((h, i) => el("th", {text:h, cls:i > 1 ? "n" : ""})));
+  $("board").replaceChildren(el("thead", {}, [head]), r.length ? tb : el("tbody", {}, [el("tr", {}, [el("td", {cls:"empty", text:"Nothing to rank yet."})])]));
+  const win = r[0];
+  $("winner").replaceChildren(el("div", {cls:"l", text: win ? (done === launched ? "Winner" : "Leading (provisional)") : "Winner"}),
+    el("div", {cls:"v", text: win ? (win.t.name || win.t.site) : "–"}),
+    el("div", {cls:"s", text: win ? fmt(win.s.total) + " points · " + fmt((win.t.window || {}).interested) + " interested · " + fmt((win.t.window || {}).replied) + " replies" : "Appears once a startup launches."}));
+  $("rules").replaceChildren(el("tbody", {}, POINTS.map(([, l, p]) => el("tr", {}, [el("td", {text:l}), el("td", {cls:"n", text:p + " pt per lead"})]))));
+  const lines = ["Outreach sprint, day+" + days + " review (" + (snap.fork || CONFIG.fork) + ")",
+    launched + " startups launched. Together they contacted " + fmt(w("contacted")) + " leads, got " + fmt(w("replied")) + " replies (" + pct(w("replied"), w("contacted")) + ") and " + fmt(w("interested")) + " interested leads (" + pct(w("interested"), w("contacted")) + ")."];
+  r.slice(0, 3).forEach(({t, s}, i) => lines.push((i + 1) + ". " + (t.name || t.site) + ": " + fmt(s.total) + " points, " + fmt((t.window || {}).replied) + " replies, " + fmt((t.window || {}).interested) + " interested"));
+  if (done < launched) lines.push("Provisional: " + (launched - done) + " startup(s) have not reached day+" + days + " yet.");
+  $("summaryText").textContent = lines.join("\n");
+}
+
+function renderHealth(teams, now) {
+  const tb = el("tbody", {}, teams.slice().sort((a, b) => (Date.parse(a.last_event) || 0) - (Date.parse(b.last_event) || 0)).map(t => {
+    const age = t.last_event ? (now - Date.parse(t.last_event)) / 36e5 : Infinity;
+    const chip = !t.last_event ? el("span", {cls:"chip w", text:"no event yet"}) : age > 24 ? el("span", {cls:"chip w", text:"silent > 24 h"}) : el("span", {cls:"chip ok", text:"receiving"});
+    return el("tr", {}, [el("td", {text:t.name || t.site}), el("td", {cls:"muted", text:t.site}), el("td", {}, [chip]), el("td", {cls:"n muted", text:ago(t.last_event, now)}), el("td", {cls:"n", text:fmt((t.activity || {}).failed)})]);
+  }));
+  $("silence").replaceChildren(el("thead", {}, [el("tr", {}, ["Startup","Website","Status","Last event","Failed sends"].map((h, i) => el("th", {text:h, cls:i > 2 ? "n" : ""})))]), tb);
+  const rj = snap.rejects || [];
+  $("rejects").replaceChildren(el("thead", {}, [el("tr", {}, ["Website","Reason","Count","Last"].map((h, i) => el("th", {text:h, cls:i > 1 ? "n" : ""})))]),
+    el("tbody", {}, rj.length ? rj.map(x => el("tr", {}, [el("td", {text:x.site || "–"}), el("td", {}, [el("span", {cls:"chip f", text:x.reason})]), el("td", {cls:"n", text:fmt(x.n)}), el("td", {cls:"n muted", text:ago(x.last, now)})]))
+      : [el("tr", {}, [el("td", {cls:"muted", text:"None. Every hook that reached the tracker was accepted."})])]));
+}
+
+// ---------- tabs and controls ----------
+function setTab(name) {
+  state.tab = name;
+  document.querySelectorAll("nav.tabs button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === name)));
+  ["live","team","review","health"].forEach(t => $("tab-" + t).hidden = t !== name);
+  render();
+}
+document.querySelectorAll("nav.tabs button").forEach(b => b.addEventListener("click", () => setTab(b.dataset.tab)));
+$("teamSel").addEventListener("change", e => { state.team = e.target.value; state.camp = ""; render(); });
+$("campSel").addEventListener("change", e => { state.camp = e.target.value; render(); });
+$("stageSel").addEventListener("change", e => { state.stage = e.target.value; render(); });
+$("copySummary").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText($("summaryText").textContent); $("copySummary").textContent = "Copied"; }
+  catch { $("copySummary").textContent = "Select the text and copy it"; }
+  setTimeout(() => $("copySummary").textContent = "Copy summary", 2500);
+});
+
+function banner(kind, text, action) {
+  const b = $("banner");
+  if (!kind) { b.hidden = true; return; }
+  b.className = "banner " + kind; b.hidden = false;
+  b.replaceChildren(el("span", {text}));
+  if (action) { const btn = el("button", {cls:"primary", text:action[0]}); btn.addEventListener("click", action[1]); b.append(btn); }
+}
+function setStatus(kind, text) { $("dot").className = "dot " + (kind || ""); $("fresh").textContent = text; }
+setInterval(() => { if (lastOk) setStatus("on", "Live · updated " + ago(new Date(lastOk).toISOString(), Date.now())); }, 5000);
+
+// ---------- data: Supabase connector ----------
+// execute_sql returns text wrapping the JSON rows in <untrusted-data-UUID> tags. Parse only what is inside.
+function parseRows(result) {
+  let text = result && result.payload;
+  if (text && typeof text === "object") {
+    if (Array.isArray(text)) return text;
+    text = text.result ?? JSON.stringify(text);
+  }
+  if (typeof text !== "string") text = ((result && result.content) || []).filter(c => c.type === "text").map(c => c.text).join("\n");
+  try { const j = JSON.parse(text); if (typeof j === "string") text = j; else if (Array.isArray(j)) return j; else if (j && typeof j.result === "string") text = j.result; } catch {}
+  const m = text.match(/<untrusted-data-([\w-]+)>([\s\S]*?)<\/untrusted-data-\1>/);
+  return JSON.parse((m ? m[2] : text).trim());
+}
+function toSnapshot(rows) {
+  const s = rows && rows[0] && rows[0].s;
+  const v = typeof s === "string" ? JSON.parse(s) : s;
+  if (!v || !Array.isArray(v.teams)) throw new Error("no cohort");
+  return v;
+}
+
+const QUERY = () => "select tracking_snapshot('" + CONFIG.fork.replace(/[^a-z0-9-]/gi, "") + "') as s";
+let mcp = null, busy = false, timer = null;
+
+async function load(fromClick) {
+  if (busy || !mcp) return;
+  busy = true;
+  try {
+    const res = await mcp.callTool("Supabase", "execute_sql", {project_id: CONFIG.project_id, query: QUERY()}, {cache: false});
+    snap = toSnapshot(parseRows(res)); lastOk = Date.now();
+    setStatus("on", "Live · updated just now"); banner(null); render();
+  } catch (e) {
+    const code = e && e.code;
+    if (code === "approval_required") { setStatus("err", "Needs approval"); banner("warn", "The tracker reads the tracking database through your Supabase connector. Allow it once to go live.", ["Allow and load", () => load(true)]); }
+    else if (code === "needs_reauth") { snap = null; setStatus("err", "Sign in again"); banner("bad", "Your Supabase connector needs you to sign in again in claude.ai settings. Then press Refresh."); }
+    else if (code === "server_not_connected") { setStatus("err", "Supabase not connected"); banner("bad", "Connect the Supabase connector in claude.ai (Settings, Connectors) with the account that owns the tracking project, then press Refresh."); }
+    else if (code === "not_granted" || code === "blocked_by_policy") { snap = null; setStatus("err", "Not allowed"); banner("bad", "This view is not allowed to use the Supabase connector. Open the tracker in claude.ai as its owner."); }
+    else if (e && e.message === "no cohort") { setStatus("err", "No cohort"); banner("warn", "The database has no cohort called " + CONFIG.fork + ". Check the cohort row in the tracking project."); }
+    else { setStatus("err", snap ? "Update failed, showing last data" : "Update failed"); banner("warn", "Could not read the tracker just now" + (code ? " (" + code + ")" : "") + ". It retries automatically.", ["Retry", () => load(true)]); }
+    if (snap) render();
+  } finally { busy = false; }
+}
+function schedule() {
+  clearInterval(timer);
+  timer = setInterval(() => { if (!document.hidden) load(false); }, Math.max(30000, CONFIG.refresh_ms));
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden && mcp && Date.now() - lastOk > CONFIG.refresh_ms) load(false); });
+$("refresh").addEventListener("click", () => mcp ? load(true) : (snap = demo(), render()));
+
+// ---------- demo data (no project_id, or no connector) ----------
+function demo() {
+  const now = Date.now(), H = 36e5;
+  const iso = t => new Date(t).toISOString();
+  const names = [["Armlogix","armlogix.am",5.5],["Vardan AI","vardan.ai",6.2],["SevanPay","sevanpay.com",4.1],["Ararat Health","ararat.health",7.5],["Yeri Labs","yerilabs.io",2.0],["Cascade CRM","cascadecrm.am",0]];
+  const cos = ["Northwind","Globex","Initech","Umbrella","Hooli","Stark","Wayne","Acme","Wonka","Tyrell","Soylent","Cyberdyne","Vandelay","Pied Piper","Aperture","Monarch","Oscorp","Gringotts","Duff","Krusty"];
+  let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  const teams = names.map(([name, site, d], ti) => {
+    const first = d ? now - d * 24 * H : null;
+    const n = d ? 40 + Math.round(rnd() * 60) : 25;
+    const leads = Array.from({length: n}, (_, i) => {
+      const r = rnd(); const st = !d ? "added" : r < .06 ? "interested" : r < .16 ? "replied" : r < .32 ? "engaged" : r < .6 ? "opened" : r < .9 ? "contacted" : "launched";
+      return {company: cos[(i + ti * 3) % cos.length] + (i >= cos.length ? " " + (i + 1) : ""), campaign: "c" + ti + (i % 3 === 0 ? "b" : "a"), stage: st,
+        not_interested: d && r > .96, opted_out: d && r > .985, bounced: d && r > .93 && r < .94, last: iso(now - rnd() * (d || 1) * 24 * H)};
+    });
+    const c = k => leads.filter(l => STAGES.indexOf(l.stage) >= STAGES.indexOf(k)).length;
+    const f = {leads: n, contacted: c("contacted"), opened: c("opened"), engaged: c("engaged"), replied: c("replied"), interested: c("interested"),
+      not_interested: leads.filter(l => l.not_interested).length, opted_out: leads.filter(l => l.opted_out).length, bounced: leads.filter(l => l.bounced).length};
+    const k = Math.min(1, d / 7);
+    return {site, name, first_send: first ? iso(first) : null, last_event: d ? iso(now - rnd() * (ti === 4 ? 30 : 3) * H) : null, funnel: f,
+      window: {contacted: f.contacted, accepted: Math.round(f.engaged * .4), replied: Math.round(f.replied * k + f.replied * (1 - k)), interested: f.interested, not_interested: f.not_interested, opted_out: f.opted_out},
+      activity: {emails_sent: f.contacted * 2, li_invites: Math.round(f.contacted * .7), li_accepted: Math.round(f.engaged * .4), li_messages: Math.round(f.engaged * .3), third_party_replies: 0, failed: ti === 2 ? 3 : 0},
+      campaigns: [{id: "c" + ti + "a", name: "[" + name + "] CTOs Armenia", first_send: first ? iso(first) : null}, {id: "c" + ti + "b", name: "[" + name + "] Founders CEE", first_send: first ? iso(first + 2 * H) : null}],
+      leads: leads.sort((a, b) => STAGES.indexOf(b.stage) - STAGES.indexOf(a.stage))};
+  });
+  const types = ["emailsSent","emailsOpened","linkedinInviteDone","linkedinInviteAccepted","emailsReplied","interested","linkedinReplied"];
+  const feed = Array.from({length: 30}, (_, i) => { const t = teams[i % 5]; return {team: t.name, type: types[Math.floor(rnd() * types.length)], at: iso(now - i * 7 * 60000)}; });
+  return {fork: CONFIG.fork + " (demo data)", review_days: 7, generated_at: iso(now), teams, rejects: [{site: "yerilabs.io", reason: "bad_code", n: 2, last: iso(now - 5 * H)}], feed};
+}
+
+// ---------- start ----------
+(async () => {
+  if (!CONFIG.project_id) { snap = demo(); render(); setStatus("", "Demo data"); banner("info", "Demo data. The live tracker is not connected to a database yet."); return; }
+  setStatus("", "Connecting…");
+  try { mcp = window.claude && typeof window.claude.use === "function" ? await window.claude.use("mcp") : null; } catch { mcp = null; }
+  if (!mcp) { snap = demo(); render(); setStatus("err", "Open in claude.ai"); banner("warn", "Live data needs this page opened in claude.ai by the tracker owner. Showing demo data."); return; }
+  await load(false); schedule();
+})();
+</script>
+</body>
+</html>
