@@ -74,6 +74,12 @@ button{font:inherit;color:inherit}
 .deck .dark .kpi{border-color:#8077F0}
 .deck .kpi .v{font-size:132px;font-weight:800;line-height:1;letter-spacing:-.03em;color:#5748F5}
 .deck .dark .kpi .v{color:#FFFFFF}
+.deck .kpis.agenda{margin-top:48px}
+.deck .agenda .kpi{gap:0;padding-top:24px}
+.deck .agenda .sub{font-size:30px;font-weight:600;color:#666E86;margin:16px 0 28px}
+.deck .agenda ol.ag{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.deck .agenda ol.ag li{display:grid;grid-template-columns:150px 1fr;align-items:baseline;font-size:30px;font-weight:600;line-height:1.25}
+.deck .agenda ol.ag li span{color:#5748F5;font-variant-numeric:tabular-nums}
 .deck .kpi .l{font-size:30px;font-weight:600;line-height:1.25}
 .deck .dark .kpi .l{color:#B5C2E1}
 /* before / after */
@@ -392,8 +398,8 @@ html body #chat:has(.composer){padding-bottom:3.6rem}
 <img class="logo" src="__LOGO_DARK__" alt="⟦brand.alt⟧">
 <p class="eyebrow">⟦event.title⟧⟦if show.where⟧ · ⟦city⟧⟦end⟧</p>
 <h2>⟦if has_launch_day⟧⟦if same_day⟧Two sessions⟦else⟧Two days⟦end⟧, one launched campaign.⟦else⟧Your days, step by step.⟦end⟧</h2>
-<div class="kpis">
-⟦each days⟧<div class="kpi"><p class="v">⟦if same_day⟧Session⟦else⟧Day⟦end⟧ ⟦.n⟧</p><p class="l">⟦.title⟧</p>⟦each .items⟧<p class="l">⟦.at⟧ · ⟦.deck_label⟧</p>⟦endeach⟧</div>
+<div class="kpis agenda">
+⟦each days⟧<div class="kpi"><p class="v">⟦if same_day⟧Session⟦else⟧Day⟦end⟧ ⟦.n⟧</p><p class="sub">⟦.sub⟧</p><ol class="ag">⟦each .items⟧<li><span>⟦.at⟧</span>⟦.deck_label⟧</li>⟦endeach⟧</ol></div>
 ⟦endeach⟧</div>
 </section></template>
 ⟦end⟧<template data-slide="control"><section class="dark">
