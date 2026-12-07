@@ -126,6 +126,7 @@ Set `progress_checkin` in `event.md` to your check-in form's `https://tally.so/r
 - `SKILLS.md`: every skill you can use, grouped by tool.
 - `USAGE.md`: when to call which skill, the flow for the session, and fixes when something breaks.
 - `event.md`: this workshop's settings (links, trials, default stack). Each workshop's settings file is kept in `forks/` (today `tashkent.md`, `abu-dhabi-2026-12.md` and `yerevan-2026-12.md`, the current one, a two-day workshop); `FORKING.md` explains how to make one.
+- `kit/` and `scripts/build-kit.py` (for hosts): the workshop front (attendee guide and access card, slides with the replayed demo, the note to the organiser, and `event.md`) built from one cohort file per city (`kit/cohorts/`, Madrid by default). Codes, the real demo run and the host photo stay in a private folder, never in this repo; see `kit/README.md`.
 - `samples/`: the made-up data safe mode runs on, with the expected results in `samples/README.md`.
 - `scripts/build-claudeai.py` builds the claude.ai ZIP (`dist/gtm-start.zip`); `scripts/build-codex.py` rebuilds the Codex copy (`AGENTS.md`, `.agents/skills/`). `.github/workflows/` checks the Codex copy on every push; the ZIP release workflow runs only when started by hand from the Actions tab, with a tag.
 - `RULES.md`, `CLAUDE.md`, `AGENTS.md`: rules the assistant follows all day (nothing is sent without your go, everything is logged to `out/`).

@@ -1,0 +1,396 @@
+{
+ "icp": {
+  "hello": "Hi! I'm your GTM assistant. Clay and lemlist are connected. Where do we start?",
+  "prompt": "Our website is clausemate-demo.lovable.app. Read it and propose our ICP.",
+  "steps": [
+   [
+    "Web",
+    "Reading clausemate-demo.lovable.app",
+    "12 pages",
+    1100,
+    "web_fetch"
+   ],
+   [
+    "Web",
+    "Reading the /llms.txt profile",
+    "product, buyers, proof",
+    900,
+    "web_fetch"
+   ]
+  ],
+  "intro": [
+   "Your site sells AI contract review to software companies with a small legal team, today mostly in the US. Two things decide the target, so two quick questions."
+  ],
+  "asks": [
+   {
+    "q": "Which market first?",
+    "a": "⟦m.answer⟧",
+    "b": "United States, where your customers are",
+    "ifB": "(This is a scripted demo, so it carries on with answer A. In your own chat, B works too.)"
+   },
+   {
+    "q": "Company size?",
+    "a": "150 to 2,000 staff",
+    "b": "50 to 200 staff"
+   }
+  ],
+  "steps2": [
+   [
+    "Claude",
+    "Writing the ICP and two fit checks",
+    "1 ICP · 2 checks · 2 signals",
+    1100
+   ]
+  ],
+  "result": {
+   "headline": "B2B software companies ⟦m.in_where⟧, 150 to 2,000 staff, with a small legal team and lots of contracts.",
+   "blocks": [
+    {
+     "t": "Who",
+     "items": [
+      "B2B software (SaaS)",
+      "150 to 2,000 staff",
+      "⟦m.answer⟧",
+      "1 to 10 lawyers in-house"
+     ]
+    },
+    {
+     "t": "Must pass both checks",
+     "items": [
+      "Has its own legal team (counsel or legal ops on the site)",
+      "Signs many B2B contracts (MSA, order forms, enterprise plan)"
+     ]
+    },
+    {
+     "t": "Ranks higher · not a fit",
+     "items": [
+      "Bonus: a legal role open right now",
+      "Bonus: a public trust center",
+      "Not a fit: law firms, legal-tech, 2,000+ staff"
+     ]
+    }
+   ],
+   "why": "⟦m.why⟧"
+  }
+ },
+ "persona": {
+  "hello": "ICP saved. Next: who exactly do we write to?",
+  "prompt": "Who buys this at those companies? Give me the buyer personas, their pain and our proof for each, and tell me who to start with.",
+  "steps": [
+   [
+    "Claude",
+    "Reading the ICP above",
+    "same chat",
+    700
+   ],
+   [
+    "Web",
+    "Reading who the site's pages and case studies speak to",
+    "4 roles named",
+    1100,
+    "web_fetch"
+   ],
+   [
+    "Claude",
+    "Mapping who uses it, who pays and who can block it",
+    "1 user · 3 buyers",
+    1200
+   ],
+   [
+    "Claude",
+    "Matching each buyer's pain to Clausemate's proof",
+    "proof for all 3",
+    1000
+   ]
+  ],
+  "intro": [
+   "Four people touch this purchase. The General Counsel uses it every day but rarely signs. Three can say yes: the CFO for cost, the CISO for security, the CEO for speed. The CFO case is the easiest to prove with one number."
+  ],
+  "asks": [
+   {
+    "q": "Test one buyer first. Which one?",
+    "a": "The CFO: the cost case",
+    "b": "The CISO: the security case",
+    "ifB": "(This is a scripted demo, so it carries on with answer A. In your own chat, B works too.)"
+   }
+  ],
+  "steps2": [
+   [
+    "Claude",
+    "Writing the persona cards",
+    "CFO first",
+    900
+   ]
+  ],
+  "result": {
+   "headline": "One company, three buyers. Start with the CFO.",
+   "cards": [
+    {
+     "role": "CFO",
+     "pick": true,
+     "cares": "Less spent on outside law firms.",
+     "pain": "“Outside counsel bills us for NDAs our team could clear.”",
+     "proof": "40% less law-firm spend in two quarters (fictional)."
+    },
+    {
+     "role": "CISO",
+     "tag": "Next",
+     "cares": "Vendor terms checked before signing.",
+     "pain": "“I see vendor terms after they're signed.”",
+     "proof": "Contracts never leave your cloud. SOC 2 Type II (fictional)."
+    },
+    {
+     "role": "CEO",
+     "tag": "Next",
+     "cares": "Deals stop waiting on legal.",
+     "pain": "“Deals wait a week on legal.”",
+     "proof": "First review in 10 minutes, not 6 days."
+    }
+   ],
+   "note": "The General Counsel uses Clausemate every day but doesn't sign for it, so we don't write to them first."
+  }
+ },
+ "companies": {
+  "hello": "Persona saved. Ready to find companies in Clay.",
+  "prompt": "Find companies that match the ICP in Clay, run the two fit checks on each, and score them 1 to 5 with a reason.",
+  "steps": [
+   [
+    "Clay",
+    "Searching: B2B software, ⟦m.search_where⟧, 150–2,000 staff, with in-house legal",
+    "⟦d.found⟧ on page 1, more available",
+    1300,
+    "search-companies"
+   ],
+   [
+    "Claude",
+    "Running the two fit checks on public data",
+    "10 pass",
+    1100
+   ]
+  ],
+  "asks": [
+   {
+    "q": "⟦d.companies⟧ pass on public data. Keep those ⟦d.companies⟧ for the first test?",
+    "a": "Keep the ⟦d.companies⟧",
+    "b": "Load more pages first",
+    "ifB": "(This is a scripted demo, so it carries on with answer A. In your own chat, B works too.)"
+   }
+  ],
+  "steps2": [
+   [
+    "Claude",
+    "Scoring fit 1 to 5, with a reason",
+    "⟦d.score_line⟧",
+    1100
+   ],
+   [
+    "Clay",
+    "Reading the ⟦d.companies⟧ rows back",
+    "⟦d.companies⟧ rows",
+    800,
+    "get-task-context"
+   ]
+  ],
+  "result": {
+   "headline": "⟦d.companies⟧ real B2B tech companies ⟦m.in_region⟧, scored for fit with Clausemate. Top ⟦d.shown_companies⟧ shown.",
+   "tag": "⟦if run.fictional⟧· FICTIONAL sample data⟦else⟧· real Clay data⟦if show.when⟧, ⟦run.date_short⟧⟦end⟧⟦end⟧",
+   "link": {
+    "label": "Open in Clay",
+    "url": "⟦run.clay_companies_url⟧"
+   },
+   "stats": "⟦data:company_stats⟧",
+   "rows": "⟦data:company_rows⟧"
+  }
+ },
+ "people": {
+  "hello": "⟦d.companies⟧ companies scored. Now the people.",
+  "prompt": "At those companies, find the CFO or Head of Finance with their LinkedIn. Skip anyone already in one of our lemlist campaigns.",
+  "steps": [
+   [
+    "Clay",
+    "Finding finance leaders at ⟦d.companies⟧ companies",
+    "⟦d.people_line⟧",
+    1300,
+    "search-contacts"
+   ],
+   [
+    "Clay",
+    "Matching LinkedIn profiles",
+    "⟦d.linkedin⟧ of ⟦d.people⟧",
+    900,
+    "get-task-context"
+   ]
+  ],
+  "asks": [
+   {
+    "q": "Finding work emails costs Clay credits. Start with LinkedIn only?",
+    "a": "LinkedIn only for now",
+    "b": "Find emails too",
+    "ifB": "(This is a scripted demo, so it carries on with answer A. In your own chat, B works too.)"
+   }
+  ],
+  "steps2": [
+   [
+    "lemlist",
+    "Checking for people already in a campaign",
+    "0 duplicates",
+    1000,
+    "get_campaigns"
+   ],
+   [
+    "Claude",
+    "Ranking who to write to first",
+    "⟦d.people⟧ ready",
+    800
+   ]
+  ],
+  "result": {
+   "headline": "⟦d.people⟧ ⟦if run.fictional⟧sample⟦else⟧real⟦end⟧ finance leaders, ⟦d.coverage⟧, ready on LinkedIn. Top ⟦d.shown_people⟧ shown.",
+   "tag": "⟦if run.fictional⟧· FICTIONAL sample data⟦else⟧· real Clay data⟦if show.when⟧, ⟦run.date_short⟧⟦end⟧⟦end⟧",
+   "link": {
+    "label": "Open in Clay",
+    "url": "⟦run.clay_people_url⟧"
+   },
+   "stats": "⟦data:people_stats⟧",
+   "rows": "⟦data:people_rows⟧"
+  }
+ },
+ "campaign": {
+  "hello": "⟦d.people⟧ people ready. Let's write the messages and build the campaign.",
+  "prompt": "Write a 4-message email + LinkedIn sequence for these CFOs to book a 15-minute call, then build it in lemlist with the ⟦d.people⟧ people.",
+  "steps": [
+   [
+    "Claude",
+    "Reading the CFO persona and the ⟦d.people⟧ leads",
+    "cost angle · LinkedIn only so far",
+    900
+   ],
+   [
+    "Claude",
+    "Planning 4 touches over 10 days: opener, proof, ask, breakup",
+    "email + LinkedIn",
+    1000
+   ]
+  ],
+  "intro": [
+   "Plan: open with what CFOs pay outside counsel for routine contracts, prove it with one number, ask for 15 minutes, then stop. Before I write, two choices."
+  ],
+  "asks": [
+   {
+    "q": "Which voice?",
+    "a": "Short and direct, founder to founder",
+    "b": "Warmer, with more context",
+    "ifB": "(This is a scripted demo, so it carries on with answer A. In your own chat, B works too.)"
+   },
+   {
+    "q": "When it's built?",
+    "a": "Leave it as a draft for me",
+    "b": "Launch it now",
+    "ifBguard": true,
+    "ifB": "I don't launch from here. Creating is not launching: you check 5 leads, find their emails, connect your mailbox and press Launch in lemlist yourself. Building it as a draft."
+   }
+  ],
+  "steps2": [
+   [
+    "Claude",
+    "Writing 4 messages: opener, proof, ask, breakup",
+    "short, founder to founder",
+    1200
+   ],
+   [
+    "Claude",
+    "Checking the copy: one ask, no hype, under 90 words",
+    "passed",
+    800
+   ],
+   [
+    "lemlist",
+    "Creating the campaign “⟦run.campaign_name⟧”",
+    "created",
+    1100,
+    "create_campaign_with_sequence"
+   ],
+   [
+    "lemlist",
+    "Adding 4 emails, a LinkedIn visit and an invite",
+    "6 steps",
+    1000,
+    "add_sequence_step ×5"
+   ],
+   [
+    "lemlist",
+    "Adding the ⟦d.people⟧ leads (LinkedIn only)",
+    "⟦d.people⟧ added · 0 skipped",
+    1000,
+    "add_leads_to_campaign"
+   ],
+   [
+    "lemlist",
+    "Reading the campaign back",
+    "draft · nothing scheduled",
+    900,
+    "get_campaigns"
+   ]
+  ],
+  "after": [
+   [
+    "Done. It's a draft: nothing goes out until you check the leads, add emails, connect your mailbox and press Launch in lemlist.",
+    ""
+   ]
+  ],
+  "result": {
+   "headline": "4 messages on email + LinkedIn, saved as a draft in lemlist.",
+   "tag": "· real lemlist campaign⟦if show.when⟧, ⟦run.date_short⟧⟦end⟧",
+   "link": {
+    "label": "Open in lemlist",
+    "url": "⟦run.lemlist_url⟧"
+   },
+   "name": "⟦run.campaign_name⟧",
+   "meta": "⟦d.people⟧ leads · sender ⟦demo.sender⟧ (fictional) · unsubscribe link on",
+   "steps": [
+    {
+     "day": "Day 1",
+     "ch": [
+      "Email",
+      "LinkedIn"
+     ],
+     "t": "Opener email, LinkedIn visit + invite",
+     "s": "Invite with no note"
+    },
+    {
+     "day": "Day 3",
+     "ch": [
+      "Email"
+     ],
+     "t": "Proof: what customers save on outside counsel",
+     "s": "Short, one number"
+    },
+    {
+     "day": "Day 7",
+     "ch": [
+      "Email"
+     ],
+     "t": "Ask: a 15-minute call",
+     "s": "On one of their own NDAs"
+    },
+    {
+     "day": "Day 10",
+     "ch": [
+      "Email"
+     ],
+     "t": "Breakup: “I'll stop here”",
+     "s": "Anyone who replies leaves the sequence"
+    }
+   ],
+   "mail": {
+    "subject": "Routine contracts at {{companyName}}",
+    "to": "⟦d.mail_to⟧",
+    "vars": {
+     "firstName": "⟦d.mail_first⟧",
+     "companyName": "⟦d.mail_company⟧"
+    },
+    "body": "[DEMO - DO NOT SEND]\n\nHi {{firstName}},\n\nAt software companies your size, a big share of outside legal spend goes on NDAs and standard vendor paper. Clausemate reviews those against your own rules in 10 minutes, and your lawyer only approves.\n\nWorth a 15-minute look to see what it would take off {{companyName}}'s legal bill?\n\n⟦demo.sender⟧\n⟦demo.company⟧"
+   }
+  }
+ }
+}

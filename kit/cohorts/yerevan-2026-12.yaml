@@ -1,0 +1,27 @@
+# Yerevan: the two-day format (kit/formats/two-day.yaml), in person. Day 1 builds the paused campaign,
+# day 2 the founder launches it by their own click in lemlist (gtm-start "Two-session events").
+# Times, venue and WiFi are left out on purpose (Geoffrey, 7 Dec 2026: attendees already know them; keep it agnostic).
+slug: yerevan-2026-12
+city: Yerevan
+# home_market: armenia   # optional: adds local languages and ideas; left out to keep the copy agnostic (Geoffrey, 7 Dec 2026)
+online: false
+prework: false
+timezone: Asia/Yerevan
+timezone_label: Yerevan time
+format: two-day
+ab_test: "M1 · A: ends with a question · B: ends with an insight"   # the room-wide day-2 A/B (Geoffrey picked Launch and learn, 7 Dec)
+dates: [2026-12-08, 2026-12-09]
+event:
+  title: GTM Outbound Sprint
+  series: GTM Outbound Sprint
+  partner_line: Plug and Play
+contact: {audience: the founders}   # optional first: <organiser first name> for the host message
+links: {}
+release: {tag: yerevan-2026-12}
+engine:
+  event: GTM Outbound Sprint, From 0 to Campaign Launched. Plug and Play, Yerevan, in person, 2 sessions of 90 minutes, Tue 8 and Wed 9 Dec 2026
+  host: Plug and Play
+  goal: day 1, every founder ends with a lemlist campaign of about 20 leads (10 scored companies x 2 people) found in Clay for their own ideal customer, paused; day 2, their own mailbox connected, final checks passed and the campaign launched by their own click in lemlist
+  in_session_never: the assistant never connects a mailbox, starts or launches a campaign or sends anything (on day 2 the founder connects their own mailbox and presses Launch in lemlist themselves); nobody buys domains, mailboxes or credits
+  help: Geoffrey (Plug and Play, host of the sprint), in the room
+  pack_version: 2026-12-07

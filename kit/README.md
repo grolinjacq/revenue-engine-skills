@@ -1,0 +1,53 @@
+# Workshop kit: one file per city
+
+The workshop front (attendee guide and access card, slides with the replayed demo, the note to the local organiser, and the `event.md` the skills read) is built from **one cohort file**. A new city or cohort is a new file in `kit/cohorts/`, not edits across every asset.
+
+```
+kit/
+  defaults.yaml          what every workshop shares (host, brand, offers wording, demo, engine lines)
+  cohorts/<slug>.yaml    only what changes: city, dates, sessions, venue, partners, home market, links
+  markets/<id>.yaml      market packs: home market (language hint, expansion ideas) or demo market
+  demo/clausemate/       the demo script (rounds.json) and a FICTIONAL sample dataset
+  templates/             guide.html, deck.html, deck-notes.json, event.md, host-message.md
+scripts/build-kit.py     renders everything
+```
+
+## Private folder (never in this public repo)
+
+Promo links and codes, the real demo run (real companies and people) and the host photo live in a private folder, passed as `--private` (or `$WORKSHOP_KIT_PRIVATE`):
+
+```
+<private>/secrets/<slug>.yaml      clay_signup_url, clay_code, lemlist_signup_url, lemlist_code, wifi (in person), links (guide, question board: the guide holds codes)
+<private>/datasets/<dataset>/      run.yaml, companies.csv, people.csv  (a real Clay + lemlist run)
+<private>/assets/                  host-photo.jpg, brand-logos.json
+<private>/publish.yaml             the permanent artifact URLs every cohort republishes to (see "One set of artifacts")
+```
+
+Needs Python 3.9+ and `pip install pyyaml qrcode` (on Windows also `tzdata`). The script refuses any `--out` inside this repo (every output can hold codes or real demo people), and stops if `event.md` or `host-message.md` would contain a code, a promo link or a private link. A strict build checks every output first and writes nothing if anything is unknown or a required secret (codes, sign-up links, WiFi in person) is blank.
+
+## One set of artifacts (Geoffrey, 7 Dec 2026)
+
+Keep the portfolio lean: every cohort is published as a **new version of the same artifacts**, never as new ones. `<private>/publish.yaml` lists them; a strict build fills the guide link from it (and stops if the secrets file names another), and its report says which file goes to which URL. Draft and fictional-data builds are marked NOT FOR PUBLISHING. The guide URL (and so the deck's QR code) stays the same from one cohort to the next. Republish only after the previous cohort no longer needs its version.
+
+## New workshop in 4 steps
+
+With no cohort argument the script builds Madrid, the default.
+
+1. `cp kit/cohorts/madrid.yaml kit/cohorts/<city>-<yyyy-mm>.yaml` and change what differs: `slug`, `city`, `home_market`, `online`, `prework`, `timezone`, `timezone_label`, `format` and `dates` (or your own `sessions`), optionally `venue` and `starts`, `event`, `contact`, `release.tag`, `engine` (event, host, goal, help), optionally `progress_checkin` (host check-in form) and `tracking_hook_url` (outreach tracking endpoint, once deployed; its tracking code stays in the secrets file). Leave unknowns as `<...>`. Times may be quoted or not.
+2. Add `<private>/secrets/<slug>.yaml` (copy an existing one: the Clay and lemlist offers are the same for every cohort) and set `links.guide` there (the permanent guide URL from `publish.yaml`). Add `wifi` only if you want it on the guide.
+3. Draft: `python3 scripts/build-kit.py kit/cohorts/<slug>.yaml --private <private> --out <private>/out/<slug> --draft`. Unknown values show as `<...>` or `⟪missing⟫`; `build-report.md` lists them. Without `--private` a draft uses the FICTIONAL sample dataset, labelled as such: never present that deck.
+4. Final: the same command without `--draft`. It lists every unknown value at once and writes nothing until they are filled. Add `--write-event-md` to update `event.md` and `forks/<slug>.md` (review with `git diff`; undo with `git checkout -- event.md`). Cut the release tag first (FORKING.md: the guide's download link points to it), then republish `guide.html` and `deck.html` to the artifacts in `publish.yaml`, then send `host-message.md`.
+
+Formats (Geoffrey, 7 Dec 2026): a cohort usually says `format: one-day` (the 75-minute sprint) or `format: two-day` (build, then launch) plus `dates: [...]`; the agendas live in `kit/formats/`. Start times (`starts: ["10:00", ...]`), `venue` and `wifi` are optional: without them the guide and deck show each day as "Day 1 · 90 min" with minute marks, there is no Where or WiFi row, and `event.md` leaves the times as `<...>` for the host (the engine never invents them). A cohort can still list its own `sessions` instead of a format.
+
+Two-day workshops: list both days under `sessions` (day 2 with `kind: launch`), or use `format: two-day`. The guide shows one timeline per day (with optional `notes_html` under each), the launch-day wording replaces "press Launch later" (mailbox and Launch on day 2), the deck gets an agenda slide for both days and a "tonight / tomorrow" close, and `event.md` gets a `session_2:` line. The two-day format also splits both outputs into Day 1 and Day 2: the guide gets a "Day 2 · Launch" tab (six launch steps) after "Day 1 · Build", and the deck gets eight Day 2 slides after the close (open the deck at `#d2-cover` to start day 2). One-day builds get none of it. Day 2 is "Launch and learn" (Geoffrey, 7 Dec 2026): launch at the start, then one room-wide A/B, a reply-to-call drill, where leads dropped, and a day 2 to day 7 loop; three backup theory slides follow the close for a room that can't launch. An optional cohort key `ab_test` (one line) names the A/B on the experiment slide and in `event.md`. Agenda items may carry a `short:` label: the deck agenda slide shows it (the guide keeps the full label).
+
+Agnostic by default (Geoffrey, 7 Dec 2026): published copy names no program, city, date or time. `show: {when: true, where: true}` in a cohort brings back the dates, times, city and venue (the Abu Dhabi regression cohort does). `event.md` still gets the real dates and times when known, because the engine needs them. Hands-on minutes come from day 1's agenda (guide: setup to stop; deck: start here to stop) unless set.
+
+## The demo
+
+The deck replays a real run for the fictional seller Clausemate. The market (`demo.market`) and the dataset (`demo.dataset`) are independent of the city: by default (Geoffrey, 7 Dec 2026) every cohort replays the GCC run of 30 Nov 2026 (Clay workbook "Clausemate demo · GCC CFOs", lemlist draft "Clausemate · CFO · GCC"). Stats, rows, counts and the run date (shown only when `show.when` is on) are computed from the dataset, so a new run only needs new CSVs and a `run.yaml`. The employee column of the v2 dataset holds Clay's size bands, and the "what they do" line is our summary (Clay files most of them as IT Services): the speaker notes say so. Before each event, open the Clay tables and the lemlist draft from the deck and check they still exist and match (the build warns when the run is over 30 days old). The deck notes take what is known about the real lemlist draft from `draft_note` in the dataset's `run.yaml`: keep it free of dates and names.
+
+## Regression
+
+Building `kit/cohorts/abu-dhabi-2026-12.yaml` with the private folder reproduces the published Abu Dhabi guide and `forks/abu-dhabi-2026-12.md` byte for byte. The deck differs only by the review fixes of 7 Dec 2026 (the LinkedIn QR label, "at most one person per company", "9 of 10 companies", "first name and surname initial"). Re-check after any template change against the baselines kept in the private folder (`<private>/regression/abu-dhabi/guide-ad.html` and `gtm-sprint-abu-dhabi-deck.html`; `event.md` compares with `forks/abu-dhabi-2026-12.md`).
