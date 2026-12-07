@@ -7,7 +7,7 @@ fork: yerevan-2026-12
 date: 2026-12-08
 session_start: <...>   # unknown on purpose: start time of session 1, HH:MM Yerevan time, fill it in before the event if you want the skill to know it
 timezone: Asia/Yerevan (UTC+4)   # the event's local time; online events: the time zone attendees are told
-session_end: <...>   # unknown on purpose: 90 minutes after the start; hands-on ends minute 80; the skill hands over files at the next step boundary after minute 80
+session_end: <...>   # unknown on purpose: 90 minutes after the start; hands-on ends minute 80; nothing stops on its own: the founder types stop
 session_2: 2026-12-09, <...>-<...>, launch
 event: GTM Outbound Sprint, From 0 to Campaign Launched. Plug and Play, Yerevan, in person, 2 sessions of 90 minutes, Tue 8 and Wed 9 Dec 2026
 host: Plug and Play
