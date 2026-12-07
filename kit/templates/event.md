@@ -5,9 +5,9 @@
 
 fork: ⟦slug⟧
 date: ⟦day1.date⟧
-session_start: ⟦day1.start⟧
+session_start: ⟦if timed⟧⟦day1.start⟧⟦else⟧<...>   # unknown on purpose: start time of session 1, HH:MM ⟦timezone_label⟧, fill it in before the event if you want the skill to know it⟦end⟧
 timezone: ⟦engine.timezone_line⟧   # the event's local time; online events: the time zone attendees are told
-session_end: ⟦day1.end⟧   # hands-on ends ⟦t.stop⟧; the skill hands over files at the next step boundary after ⟦t.stop⟧
+session_end: ⟦if timed⟧⟦day1.end⟧⟦else⟧<...>⟦end⟧   # ⟦if not timed⟧unknown on purpose: ⟦day1.minutes⟧ minutes after the start; ⟦end⟧hands-on ends ⟦t.stop⟧; the skill hands over files at the next step boundary after ⟦t.stop⟧
 ⟦each later_days⟧session_⟦.n⟧: ⟦.date⟧, ⟦.start⟧-⟦.end⟧, ⟦.kind⟧
 ⟦endeach⟧event: ⟦engine.event⟧
 host: ⟦engine.host⟧
@@ -35,5 +35,6 @@ in_session_never: ⟦engine.in_session_never⟧
 help: ⟦engine.help⟧
 ⟦if tracking_hook_url⟧tracking_hook_url: ⟦tracking_hook_url⟧
 ⟦end⟧pack_version: ⟦engine.pack_version⟧
-⟦if progress_checkin⟧progress_checkin: ⟦progress_checkin⟧   # host milestone check-in form (public form link, not a code); none = off
+⟦if ab_test⟧ab_test: ⟦ab_test⟧   # the room-wide day-2 A/B (one variable)
+⟦end⟧⟦if progress_checkin⟧progress_checkin: ⟦progress_checkin⟧   # host milestone check-in form (public form link, not a code); none = off
 ⟦end⟧

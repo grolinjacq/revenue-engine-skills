@@ -237,63 +237,80 @@ def build_context(cfg, secrets, market, home, data, run, missing):
     c["p"] = PHRASES[online]
     tz = cfg["timezone"]
     days = []
+    timed = all(x.get("timed") for x in cfg["sessions"])   # real times known (event.md gets them)
+    clock = timed and bool(cfg.get("show", {}).get("when"))   # times shown in published copy
     for i, s in enumerate(cfg["sessions"]):
         d = parse_date(s["date"], missing)
         items = []
         for it in s.get("agenda") or []:
             items.append({
-                "key": it.get("key", ""), "at": it["at"], "label": it["label"],
+                "key": it.get("key", ""), "at": it["at"], "off": it["off"], "label": it["label"], "deck_label": it.get("short") or it["label"],
                 "flex": it.get("flex", it.get("minutes", 15)), "acc": bool(it.get("acc", it.get("key") == "start_here")),
                 "aria": it.get("aria", DEFAULT_ARIA.get(it.get("key"), str(it["label"]).lower())),
             })
-        mins = int((hm(s["end"]) - hm(s["start"])).total_seconds() // 60)
+        mins = s["minutes"]
+        start, end = (s["start"], s["end"]) if timed else ("<...>", "<...>")
+        if not clock:
+            for x in items:
+                x["at"] = f"min {x['off']}"
+        when_t = day_short(d) + " · " if cfg.get("show", {}).get("when") else ""
         days.append({
-            "n": i + 1, "date": "<date...>" if d in DRAFT_DATES else d.isoformat(), "date_obj": d, "start": s["start"], "end": s["end"],
+            "n": i + 1, "date": "<date...>" if d in DRAFT_DATES else d.isoformat(), "date_obj": d, "start": start, "end": end,
             "kind": s.get("kind", "build"), "launch": s.get("kind") == "launch", "items": items, "minutes": mins,
             "aria": ", ".join(f"{x['at']} {x['aria']}" for x in items),
-            "title": f"Day {i + 1} · {day_short(d)}, {s['start']} to {s['end']}",
+            "title": f"Day {i + 1} · {day_short(d)}, {s['start']} to {s['end']}" if clock else f"Day {i + 1} · {when_t}{mins} min",
             "notes_html": s.get("notes_html", ""),
         })
+    c["timed"] = timed
+    c["clock"] = clock
     c["days"] = days
     c["multi_day"] = len(days) > 1
     c["day1"] = days[0]
     c["later_days"] = days[1:]
     c["day2"] = days[1] if len(days) > 1 else {}
     c["guide"].setdefault("dnc_langs", home.get("dnc_langs") or "English, Spanish, French, German, Arabic")
+    c["guide"].setdefault("example_country", "your target country")
+    c["guide"].setdefault("mixed_lang_example", "a country with two business languages: titles in both")
     c["has_launch_day"] = any(x["launch"] for x in days)
-    keyed = {x["key"]: x["at"] for x in days[0]["items"]}
+    keyed = {x["key"]: x for x in days[0]["items"]}
     mins = days[0]["minutes"]
     # hands-on minutes follow the agenda unless the cohort sets them
     def span(a, b):
-        return int((hm(keyed[b]) - hm(keyed[a])).total_seconds() // 60) if a in keyed and b in keyed else None
+        return keyed[b]["off"] - keyed[a]["off"] if a in keyed and b in keyed else None
     for part, a_, b_ in (("guide", "setup", "stop"), ("deck", "start_here", "stop")):
         if not c[part].get("hands_on_minutes"):
             c[part]["hands_on_minutes"] = span(a_, b_) or c[part].get("hands_on_default", 30)
+    def mark(key, fallback):
+        if clock:
+            return keyed[key]["at"] if key in keyed else fallback
+        return f"minute {keyed[key]['off']}" if key in keyed else fallback
     c["t"] = {
-        "start": days[0]["start"], "end": days[0]["end"],
-        "setup": keyed.get("setup", days[0]["start"]), "start_here": keyed.get("start_here", days[0]["start"]),
-        "stop": keyed.get("stop", days[0]["end"]),
+        "start": days[0]["start"] if clock else "the start", "end": days[0]["end"] if clock else "the end",
+        "setup": mark("setup", days[0]["start"] if clock else "the start"),
+        "start_here": mark("start_here", days[0]["start"] if clock else "the start"),
+        "stop": mark("stop", days[0]["end"] if clock else "the end"),
         "length_words": "one-hour" if mins == 60 else f"{mins}-minute",
     }
     d0 = days[0]["date_obj"]
-    utc = utc_label(tz, d0, days[0]["start"])
+    utc = utc_label(tz, d0, days[0]["start"] if timed else "12:00")
     hint = ""
-    if online and cfg.get("timezone_compare"):
+    if online and clock and cfg.get("timezone_compare"):
         base = dt.datetime.combine(d0, hm(c["t"]["start_here"]).time()).replace(tzinfo=ZoneInfo(tz))
         parts = [f"{base.astimezone(ZoneInfo(z)):%H:%M} in {city_of(z)}" for z in cfg["timezone_compare"]]
         hint = f"{c['t']['start_here']} {cfg['timezone_label']} is " + ", ".join(parts)
     c["tz"] = {"label": cfg["timezone_label"], "utc": utc, "hint": hint,
-               "suffix": (" " + cfg["timezone_label"]) if online else ""}
+               "suffix": (" " + cfg["timezone_label"]) if (online and clock) else ""}
+    def when_day(x):
+        return f"{day_short(x['date_obj'])}, {x['start']} to {x['end']}" if clock else f"{day_short(x['date_obj'])}, {x['minutes']} min"
+    guide_when = " and ".join(when_day(x) for x in days)
     if len(days) == 1:
-        guide_when = f"{day_short(d0)}, {days[0]['start']} to {days[0]['end']}"
         deck_when = day_short(d0) + ("" if d0 in DRAFT_DATES else f" {d0.year}")
     else:
-        guide_when = " and ".join(f"{day_short(x['date_obj'])}, {x['start']} to {x['end']}" for x in days)
-        deck_when = " and ".join(day_short(x["date_obj"]) for x in days) + f" {d0.year}"
-    if online:
+        deck_when = " and ".join(day_short(x["date_obj"]) for x in days) + ("" if d0 in DRAFT_DATES else f" {d0.year}")
+    if online and clock:
         guide_when += f" {cfg['timezone_label']} ({utc})"
     c["when"] = {"guide": guide_when, "deck": deck_when}
-    c["venue"] = {"guide": cfg["venue"], "deck": cfg.get("venue_deck") or ("Online" if online else cfg["city"])}
+    c["venue"] = {"guide": cfg.get("venue") or "", "deck": cfg.get("venue_deck") or ("Online" if online else cfg.get("city") or "In person")}
     c["secret"] = secrets
     c["m"] = dict(market)
     if cfg.get("demo", {}).get("deck_note"):
@@ -401,12 +418,38 @@ def js(o):
     return json.dumps(o, ensure_ascii=False).replace("</", "<\\/")
 
 
+def apply_format(cfg):
+    """format: one-day | two-day (kit/formats/<id>.yaml) + dates (+ optional starts) -> sessions."""
+    f = cfg.get("format")
+    if not f or cfg.get("sessions"):
+        return []
+    fp = os.path.join(KIT, "formats", f"{f}.yaml")
+    if not os.path.exists(fp):
+        return [f"format '{f}': no kit/formats/{f}.yaml"]
+    days = load_yaml(fp).get("sessions") or []
+    dates = cfg.get("dates") or []
+    starts = cfg.get("starts") or []
+    if not isinstance(dates, list) or len(dates) != len(days):
+        return [f"format {f} has {len(days)} day(s): give dates as a list of {len(days)} (dates: [yyyy-mm-dd, ...])"]
+    if starts and (not isinstance(starts, list) or len(starts) != len(days)):
+        return [f"starts: give {len(days)} start times, or leave starts out"]
+    out = []
+    for i, d in enumerate(days):
+        day = json.loads(json.dumps(d))
+        day["date"] = dates[i]
+        if starts:
+            day["start"] = starts[i]
+        out.append(day)
+    cfg["sessions"] = out
+    return []
+
+
 def check_cohort(cfg):
     """Stop early, with a message a host can act on, on a cohort file that can't build."""
     errs = []
-    for k in ("slug", "city", "home_market", "timezone", "timezone_label", "venue", "sessions"):
+    for k in ("slug", "timezone", "timezone_label", "sessions"):
         if k not in cfg:
-            errs.append(f"missing key '{k}' (see kit/cohorts/madrid.yaml)")
+            errs.append(f"missing key '{k}' (give format + dates, or sessions; see kit/cohorts/madrid.yaml and kit/README.md)")
     if errs:
         return errs
     try:
@@ -421,24 +464,54 @@ def check_cohort(cfg):
     if not cfg["sessions"]:
         errs.append("sessions: at least one day is needed")
     for i, ss in enumerate(cfg["sessions"] or [], 1):
-        for k in ("date", "start", "end"):
-            if k not in ss:
-                errs.append(f"sessions day {i}: missing '{k}'")
-        if "start" in ss and "end" in ss:
-            ss["start"], ss["end"] = hhmm(ss["start"], f"day {i} start"), hhmm(ss["end"], f"day {i} end")
+        if "date" not in ss:
+            errs.append(f"sessions day {i}: missing 'date'")
+        # times are optional (Geoffrey, 7 Dec 2026): without start/end a day is shown by its length and minute marks
+        if "start" in ss:
+            ss["start"] = hhmm(ss["start"], f"day {i} start")
+            if "end" not in ss and ss.get("minutes"):
+                h, m = map(int, ss["start"].split(":")); e = h * 60 + m + int(ss["minutes"])
+                ss["end"] = f"{e // 60 % 24:02d}:{e % 60:02d}"
+        if "end" in ss:
+            ss["end"] = hhmm(ss["end"], f"day {i} end")
+        ss["timed"] = "start" in ss and "end" in ss
+        if ("start" in ss) != ("end" in ss):
+            errs.append(f"sessions day {i}: give both start and end (or minutes), or neither")
+        if ss["timed"]:
             if ss["end"] <= ss["start"]:
                 errs.append(f"sessions day {i}: end {ss['end']} is not after start {ss['start']}")
+            ss["minutes"] = int((hm(ss["end"]) - hm(ss["start"])).total_seconds() // 60)
+        elif not isinstance(ss.get("minutes"), int) or ss["minutes"] <= 0:
+            errs.append(f"sessions day {i}: with no start and end, give minutes (the length of the day)")
         if ss.get("kind", "build") not in ("build", "launch"):
             errs.append(f"sessions day {i}: kind must be build or launch")
         if not ss.get("agenda"):
-            errs.append(f"sessions day {i}: agenda is empty (copy the four items from kit/cohorts/madrid.yaml)")
+            errs.append(f"sessions day {i}: agenda is empty (use format: one-day or two-day, or copy a format's agenda)")
         for it in ss.get("agenda") or []:
-            if "at" not in it or "label" not in it:
-                errs.append(f"sessions day {i}: every agenda item needs at and label ({it})")
+            if "label" not in it or ("at" not in it and "offset" not in it):
+                errs.append(f"sessions day {i}: every agenda item needs a label and an offset (or at) ({it})")
                 continue
-            it["at"] = hhmm(it["at"], f"day {i} agenda {it.get('key', it['label'])}")
-            if "start" in ss and "end" in ss and not (ss["start"] <= it["at"] <= ss["end"]):
-                errs.append(f"sessions day {i}: agenda time {it['at']} is outside {ss['start']}-{ss['end']}")
+            what = f"day {i} agenda {it.get('key', it['label'])}"
+            if "offset" in it:
+                if not isinstance(it["offset"], int) or it["offset"] < 0:
+                    errs.append(f"{what}: offset must be whole minutes from the start")
+                    continue
+                it["off"] = it["offset"]
+                if ss["timed"]:
+                    h, m = map(int, ss["start"].split(":")); t_ = h * 60 + m + it["off"]
+                    it["at"] = f"{t_ // 60 % 24:02d}:{t_ % 60:02d}"
+            else:
+                if not ss["timed"]:
+                    errs.append(f"{what}: a clock time needs the day's start and end; use offset instead")
+                    continue
+                it["at"] = hhmm(it["at"], what)
+                it["off"] = int((hm(it["at"]) - hm(ss["start"])).total_seconds() // 60)
+            if not ss["timed"]:
+                it["at"] = f"min {it['off']}"
+            if isinstance(ss.get("minutes"), int) and not (0 <= it["off"] <= ss["minutes"]):
+                errs.append(f"{what}: {it['at']} is outside the day")
+    if len({bool(x.get("timed")) for x in cfg["sessions"] or []}) > 1:
+        errs.append("sessions: give start times for every day or for none")
     dates = [x.get("date") for x in cfg["sessions"] or [] if isinstance(x.get("date"), dt.date)]
     if dates != sorted(set(dates)):
         errs.append("sessions: dates must be different and in order")
@@ -472,13 +545,16 @@ def main():
     if not os.path.exists(cohort_path):
         sys.exit(f"cohort file not found: {a.cohort}")
     cfg = deep_merge(load_yaml(os.path.join(KIT, "defaults.yaml")), load_yaml(cohort_path))
-    errs = check_cohort(cfg)
+    errs = apply_format(cfg) or check_cohort(cfg)
     if errs:
         sys.exit("cohort file problems:\n- " + "\n- ".join(errs))
-    cfg["event"].setdefault("eyebrow", f"{cfg['event']['series']} · {cfg['event']['partner_line']} · {cfg['city']}")
+    # agnostic by default (Geoffrey, 7 Dec 2026): no city, date or time in published copy unless show.where / show.when
+    show = cfg.setdefault("show", {})
+    show.setdefault("when", False); show.setdefault("where", False)
+    cfg["event"].setdefault("eyebrow", f"{cfg['event']['series']} · {cfg['event']['partner_line']}" + (f" · {cfg['city']}" if show["where"] and cfg.get("city") else ""))
     cfg["guide"].setdefault("storage_key", f"{cfg['slug']}-checks")
     cfg["deck"].setdefault("title", "GTM Sprint Deck")   # one permanent deck artifact: the title doesn't change per city
-    cfg.setdefault("contact", {"first": "<organiser first name...>", "audience": "the founders"})
+    cfg.setdefault("contact", {"audience": "the founders"})   # contact.first is optional: "Hi," without it
     out = os.path.abspath(a.out)
     priv = os.path.abspath(os.path.expanduser(a.private)) if a.private else None
     if priv and not os.path.isdir(priv):
@@ -509,10 +585,9 @@ def main():
         v = secrets.get(k)
         if v is None or not str(v).strip() or str(v).strip().upper() in ("TBD", "TODO", "XXX", "?"):
             early.append(f"secret {k} is empty or a placeholder ({v!r})")
-    if not cfg.get("online"):
-        w = secrets.get("wifi")
-        if w is None or not str(w).strip() or str(w).strip().upper() in ("TBD", "TODO", "XXX", "?"):
-            early.append(f"secret wifi is empty or a placeholder ({w!r}) for an in-person cohort")
+    w = secrets.get("wifi")   # optional (Geoffrey, 7 Dec 2026): no wifi, no WiFi row
+    if w is not None and str(w).strip().upper() in ("", "TBD", "TODO", "XXX", "?"):
+        early.append(f"secret wifi is a placeholder ({w!r}): give the real one or remove the key")
     only = set(x.strip() for x in a.only.split(","))
     bad_only = only - {"guide", "deck", "event", "message"}
     if bad_only:
@@ -527,7 +602,7 @@ def main():
             sys.exit(f"{what} '{mid}': no kit/markets/{mid}.yaml (copy one of the market packs there)")
         return load_yaml(mp)
     market = market_pack(demo["market"], "demo.market")
-    home = market_pack(cfg["home_market"], "home_market")
+    home = market_pack(cfg["home_market"], "home_market") if cfg.get("home_market") else {}
     ds_path = a.dataset or P("datasets", demo.get("dataset"))
     if not ds_path or not os.path.isdir(ds_path):
         if not a.draft:
@@ -570,6 +645,8 @@ def main():
         report.append(f"- WARNING: the demo run is {run['age_days']} days older than the session; before the event open the Clay tables and the lemlist draft from the deck and check they still exist (kit/README.md, dry run).")
 
     problems = [f"unknown value: {x}" for x in unknown_dates] + early
+    if not ctx.get("timed"):
+        report.append("- event.md: session times left as <...> on purpose (no start times in the cohort). The skill then says \"the time your host gave you\" and sets no stop time. Add `starts:` to the cohort to give it real times.")
     def collect(name, text, escaped=False):
         hits = set(m.group(0) for m in UNKNOWN.finditer(text) if '="' not in m.group(0))   # skip HTML tags
         if escaped:

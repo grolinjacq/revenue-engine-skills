@@ -1,6 +1,14 @@
 # Abu Dhabi, NEXUS cohort, online, Tue 1 Dec 2026. Kept as the record of that session and as the
 # regression test of the kit: building this file must reproduce the published guide and deck.
 slug: abu-dhabi-2026-12
+show: {when: true, where: true}   # regression record: printed its date, time and place
+host:
+  today: Plug and Play EMEA Accelerator
+  chips:
+    - {t: Claude Community, s: "Ambassador, Madrid"}
+    - {t: Clay Club, s: "Host, Madrid"}
+    - {t: Pitchless, s: Founder community}
+  about_note: "Today I am here for the Plug and Play EMEA Accelerator. On the side I run the Claude Community and the Clay Club in Madrid, and Pitchless, a founder community, so my weeks are spent with founders finding customers with AI."
 city: Abu Dhabi
 home_market: uae
 online: true
@@ -36,6 +44,8 @@ guide:
   setup_minutes: 15
   storage_key: nexus-sprint-checks
   dnc_langs: "English, Russian, Uzbek, Kazakh, Turkish, German, Arabic"   # as published on 1 Dec (regression)
+  example_country: Kazakhstan
+  mixed_lang_example: "Kazakhstan: Russian and Kazakh titles"
 deck:
   title: GTM Sprint Abu Dhabi Deck
   eyebrow: AI Sprint 6 · GTM Hackathon

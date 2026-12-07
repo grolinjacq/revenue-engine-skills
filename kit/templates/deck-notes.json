@@ -25,17 +25,17 @@
   "The lemlist campaign is the stretch goal: great if you get there, fine if you finish it tonight."
  ],
  "agenda": [
-  "⟦if multi_day⟧⟦if has_launch_day⟧Day 1 builds the paused campaign. Day 2: connect the work mailbox, check, and press Launch in the room. Nobody launches on day 1.⟦else⟧Walk through the days: what each one adds. Nobody launches in the room.⟦end⟧⟦end⟧"
+  "⟦if multi_day⟧⟦if has_launch_day⟧Day 1 builds the paused campaign. Day 2: connect the work mailbox, check, and press Launch⟦if not online⟧ in the room⟦end⟧. Nobody launches on day 1.⟦else⟧Walk through the days: what each one adds. Nobody launches in the room.⟦end⟧⟦end⟧"
  ],
  "control": [
   "~45 s. Claude stops and asks before it spends Clay credits.",
   "The campaign is saved as a draft. If a box asks to launch, start, send or connect a mailbox: deny. Never click 'Always allow'.",
-  "Before launch you check 5 leads by hand. Launch is your click, inside lemlist, ⟦if has_launch_day⟧on day 2, in the room⟦else⟧later⟦end⟧.",
+  "Before launch you check 5 leads by hand. Launch is your click, inside lemlist, ⟦if has_launch_day⟧on day 2⟦if not online⟧, in the room⟦end⟧⟦else⟧later⟦end⟧.",
   "Business contacts only, lemlist's unsubscribe link stays on, and check the rules where your prospects are before you launch."
  ],
  "demo": [
   "~20 s. Same 5 prompts you'll use. This is a scripted simulation inside the slides: nothing is live, no risk of a stall. If I press B, it carries on with A and says so.",
-  "Clausemate is made up. The companies and people are real: I ran this in Clay and lemlist ⟦run.when_paren⟧, and the buttons open the real table and campaign."
+  "Clausemate is made up. The companies and people are real: I ran this in Clay and lemlist⟦if show.when⟧ ⟦run.when_paren⟧⟦end⟧, and the buttons open the real table and campaign."
  ],
  "clausemate": [
   "~40 s. Clausemate: AI contract review. A contract waits 6 days in the legal queue; Clausemate does the first review in 10 minutes, and their lawyer approves.",
@@ -56,7 +56,7 @@
  ],
  "companies-chat": [
   "Point at the question: Claude checks with you before it narrows the list. The credit question comes at the next step.",
-  "~1:30. This is a replay of a real run I did ⟦run.when_paren⟧: real Clay search, real companies. ⟦d.found⟧ on the first page, ⟦d.companies⟧ pass both checks.",
+  "~1:30. This is a replay of a real run I did⟦if show.when⟧ ⟦run.when_paren⟧⟦end⟧: real Clay search, real companies. ⟦d.found⟧ on the first page, ⟦d.companies⟧ pass both checks.",
   "Scores are fit for the made-up Clausemate, not a judgement of these companies. Click Open in Clay to show the real table, then come back to this tab.",
   "⟦if run.bands⟧Clay sizes companies in bands, so a 51-200 or 1,001-5,000 band can overlap the 150 to 2,000 range. The 'what they do' line is our one-line summary; Clay files most of them as IT Services.⟦end⟧"
  ],
@@ -69,7 +69,7 @@
  ],
  "campaign-chat": [
   "4 messages, 2 channels, over 10 days: opener, proof, ask, breakup. One ask: a 15-minute call. Days are an example; space them as you like.",
-  "Day 0 email plus a LinkedIn visit and invite; then email. Anyone who replies leaves. Click Open in lemlist to show the real draft, then come back.",
+  "Day 1 email plus a LinkedIn visit and invite; then email. Anyone who replies leaves. Click Open in lemlist to show the real draft, then come back.",
   "⟦if run.draft_note⟧⟦run.draft_note⟧⟦end⟧",
   "Claude plans first, asks voice and what to do once built, then writes. Second question (When it's built?): I could press B, Launch now. Optional: press B there to show the refusal, R to replay.",
   "Creating is not launching. Never launch this one: it is a demo under a made-up company. The campaign waits as a draft. Every email in it starts with DEMO - DO NOT SEND."
@@ -86,7 +86,67 @@
  ],
  "close": [
   "⟦t.stop⟧ wrap. Ask 2 or 3 people to share what their list looks like.",
-  "⟦if has_launch_day⟧Tonight, on your own startup (never the Clausemate demo): download your files and check 5 leads. Tomorrow ⟦day2.start⟧: connect your mailbox and press Launch in the room.⟦else⟧Homework, on your own startup and your own campaign (never the Clausemate demo): check 5 leads, connect a mailbox, press Launch. Send me your campaign when it's live.⟦end⟧",
+  "⟦if has_launch_day⟧Tonight, on your own startup (never the Clausemate demo): download your files and check 5 leads. Tomorrow⟦if clock⟧ ⟦day2.start⟧⟦end⟧: connect your mailbox and press Launch⟦if not online⟧ in the room⟦end⟧.⟦else⟧Homework, on your own startup and your own campaign (never the Clausemate demo): check 5 leads, connect a mailbox, press Launch. Send me your campaign when it's live.⟦end⟧",
   "Reminder: business contacts only, keep the unsubscribe link on, check local rules before you launch."
+ ],
+ "d2-cover": [
+  "⟦if has_launch_day⟧Welcome back. Yesterday was build day, today is launch day.⟦end⟧",
+  "⟦if has_launch_day⟧Goal for this session: every campaign live by the founder's own click, or a launch-by date for those not ready.⟦end⟧",
+  "⟦if has_launch_day⟧Anyone who didn't finish yesterday: no stress, the assistant finishes the build first when you type resume.⟦end⟧"
+ ],
+ "d2-recap": [
+  "⟦if has_launch_day⟧Quick recap: ICP, list, sequence, paused campaign. All of that exists in your lemlist right now.⟦end⟧",
+  "⟦if has_launch_day⟧Ask: who checked their 5 leads last night? Wrong ones get removed in step 2 today.⟦end⟧"
+ ],
+ "d2-resume": [
+  "⟦if has_launch_day⟧Same chat as yesterday if you can. New chat: upload every file from yesterday, then type resume.⟦end⟧",
+  "⟦if has_launch_day⟧No files? The assistant finds your campaign in lemlist and asks you to confirm it's yours.⟦end⟧",
+  "⟦if has_launch_day⟧Day-1 catch-up happens here: it finishes the build, then goes to the launch steps.⟦end⟧"
+ ],
+ "d2-ready": [
+  "⟦if has_launch_day⟧Step 1 mailbox: connect your work email in lemlist yourself. Gmail or a brand-new domain lands in spam: the assistant tells you and you decide.⟦end⟧",
+  "⟦if has_launch_day⟧Step 2 clean list: wrong leads, opt-outs, bounces removed, by name, on your go.⟦end⟧",
+  "⟦if has_launch_day⟧Step 3 preview: three real emails. Step 4: lemlist's readiness check must pass.⟦end⟧",
+  "⟦if has_launch_day⟧Admin approval stuck after about 8 minutes? ⟦p.Ask⟧. Worst case you launch at home.⟦end⟧"
+ ],
+ "d2-experiment": [
+  "⟦if has_launch_day⟧Same variable for everyone, one change only. lemlist splits 50/50 when it accepts the A/B (https://help.lemlist.com/en/articles/4494106-how-to-a-b-test-a-sequence-step); if it refuses (a campaign that already has leads can), half the room uses A and half uses B.⟦end⟧",
+  "⟦if has_launch_day⟧Then each founder writes their decision rule: what result at day 7 makes them change the list, the ask, or nothing.⟦end⟧"
+ ],
+ "d2-launch": [
+  "⟦if has_launch_day⟧This is the one thing Claude will never do for you. If it asks to approve a launch, press No.⟦end⟧",
+  "⟦if has_launch_day⟧In lemlist: open the campaign, press Launch. Then type launched so the assistant records it and never pauses it.⟦end⟧",
+  "⟦if has_launch_day⟧Not ready today? Fine: the assistant gives you a launch-by date.⟦end⟧"
+ ],
+ "d2-window": [
+  "⟦if has_launch_day⟧That's why we launch at the start: the first hour falls inside this session.⟦end⟧",
+  "⟦if has_launch_day⟧Expect bounces, out-of-office replies and LinkedIn accepts more than real replies. Each one teaches something.⟦end⟧",
+  "⟦if has_launch_day⟧Source: Smartlead, reply timing across 850M emails: https://www.smartlead.ai/benchmarks/how-long-to-wait-for-cold-email-reply⟦end⟧"
+ ],
+ "d2-drill": [
+  "⟦if has_launch_day⟧Claude writes 5 practice replies from your own leads' files and drafts every answer; you send real ones yourself. You leave with your reply library.⟦end⟧",
+  "⟦if has_launch_day⟧Stop: the sender goes on the do-not-contact list at once; the assistant offers the lemlist unsubscribe, and until you say go later steps can still send.⟦end⟧"
+ ],
+ "d2-funnel": [
+  "⟦if has_launch_day⟧Example numbers. Few kept: ICP or fit checks too narrow. Few emails: other titles, or enrich. Bounces: check deliverability before launch. Wrong person replying: persona.⟦end⟧",
+  "⟦if has_launch_day⟧Claude writes v2-plan.md.⟦end⟧"
+ ],
+ "d2-loop": [
+  "⟦if has_launch_day⟧The day-7 review reads back the decision rule written today.⟦end⟧",
+  "⟦if has_launch_day⟧With the outreach tracker on, the room's board shows the pooled experiment and the day-7 results.⟦end⟧"
+ ],
+ "d2-close": [
+  "⟦if has_launch_day⟧Count of launched campaigns, if you track it.⟦end⟧",
+  "⟦if has_launch_day⟧Thank the room. Next touchpoint: the day-7 review.⟦end⟧"
+ ],
+ "d2-t-replies": [
+  "⟦if has_launch_day⟧Backup, only if the room can't launch (no mailbox, network down). Source: Smartlead, https://www.smartlead.ai/benchmarks/how-long-to-wait-for-cold-email-reply⟦end⟧"
+ ],
+ "d2-t-ab": [
+  "⟦if has_launch_day⟧Backup. About 1,000 sends per variant and 5-7 days for reply rate: Instantly, https://www.instantly.ai/blog/email-sequence-a-b-testing-a-guide-to-statistically-valid-experiments/⟦end⟧",
+  "⟦if has_launch_day⟧lemlist: set the A/B before launch, 50/50 split, judge on replies: https://help.lemlist.com/en/articles/4494106-how-to-a-b-test-a-sequence-step⟦end⟧"
+ ],
+ "d2-t-iterate": [
+  "⟦if has_launch_day⟧Backup. List, then copy, then ask, then channel. Decision rule written before the results.⟦end⟧"
  ]
 }

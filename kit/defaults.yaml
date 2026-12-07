@@ -5,14 +5,16 @@ host:
   name: Geoffrey Rolin
   first: Geoffrey
   org: Plug and Play
-  today: Plug and Play EMEA Accelerator
+  today: Plug and Play
   linkedin: https://www.linkedin.com/in/geoffreyrolinjacquemyns
   photo: host-photo.jpg            # in <private>/assets/
   chips:
-    - {t: Claude Community, s: "Ambassador, Madrid"}
-    - {t: Clay Club, s: "Host, Madrid"}
+    - {t: Claude Community, s: Ambassador}
+    - {t: Clay Club, s: Host}
     - {t: Pitchless, s: Founder community}
-  about_note: "Today I am here for the Plug and Play EMEA Accelerator. On the side I run the Claude Community and the Clay Club in Madrid, and Pitchless, a founder community, so my weeks are spent with founders finding customers with AI."
+  about_note: "I work with Plug and Play. On the side I run the Claude Community, the Clay Club and Pitchless, a founder community, so my weeks are spent with founders finding customers with AI."
+
+show: {when: false, where: false}   # agnostic copy (Geoffrey, 7 Dec 2026): a cohort sets true to print its date/time or city/venue
 
 brand:
   logos: brand-logos.json          # in <private>/assets/ (Plug and Play logos as data URIs, from the plugify-it skill)

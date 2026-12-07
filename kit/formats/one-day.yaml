@@ -1,0 +1,10 @@
+# One-day format: the 75-minute in-person sprint (Madrid default). Offsets in minutes from the start;
+# a cohort may add a start time, or leave it out (minute marks are shown, event.md leaves times to the host).
+sessions:
+  - kind: build
+    minutes: 75
+    agenda:
+      - {key: talk, offset: 0, label: Talk and demo, flex: 20}
+      - {key: setup, offset: 20, label: Set up (tab 1), flex: 20}
+      - {key: start_here, offset: 40, label: "In your assistant, type: start here", flex: 25}
+      - {key: stop, offset: 65, label: Wrap, flex: 12}
