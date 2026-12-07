@@ -313,8 +313,9 @@ details.more>*:not(summary){margin-top:8px}
 <div class="wrap" role="tablist">
 <a href="#start" role="tab" id="t-start" aria-controls="tab-start" aria-selected="true">Start here</a>
 <a href="#setup" role="tab" id="t-setup" aria-controls="tab-setup" aria-selected="false">1. Set up</a>
-<a href="#skill" role="tab" id="t-skill" aria-controls="tab-skill" aria-selected="false">2. How the workshop works</a>
-<a href="#first" role="tab" id="t-first" aria-controls="tab-first" aria-selected="false">3. Your first campaign</a>
+<a href="#skill" role="tab" id="t-skill" aria-controls="tab-skill" aria-selected="false">2. ⟦if has_launch_day⟧Day 1 · Build⟦else⟧How the workshop works⟦end⟧</a>
+⟦if has_launch_day⟧<a href="#launch" role="tab" id="t-launch" aria-controls="tab-launch" aria-selected="false">Day 2 · Launch</a>
+⟦end⟧<a href="#first" role="tab" id="t-first" aria-controls="tab-first" aria-selected="false">3. Your first campaign</a>
 <a href="#more" role="tab" id="t-more" aria-controls="tab-more" aria-selected="false">4. More playbooks</a>
 <a href="#stack" role="tab" id="t-stack" aria-controls="tab-stack" aria-selected="false">5. Stack and costs</a>
 </div>
@@ -462,7 +463,7 @@ details.more>*:not(summary){margin-top:8px}
 </div>
 </section>
 
-<div class="pager"><a class="btn ghost" href="#start">← Back</a><a class="btn next" href="#skill">Next: 2. How the workshop works →</a></div>
+<div class="pager"><a class="btn ghost" href="#start">← Back</a><a class="btn next" href="#skill">Next: 2. ⟦if has_launch_day⟧Day 1 · Build⟦else⟧How the workshop works⟦end⟧ →</a></div>
 </section>
 
 <!-- ================= TAB 2: HOW THE SKILL WORKS ================= -->
@@ -637,8 +638,69 @@ details.more>*:not(summary){margin-top:8px}
 <p class="muted small">The full workspace for Claude Code and Codex has 44 skills, with more for CRM and HubSpot: <a href="https://github.com/grolinjacq/revenue-engine-skills/blob/main/SKILLS.md" target="_blank" rel="noopener">see the list on GitHub</a>.</p>
 </section>
 
-<div class="pager"><a class="btn ghost" href="#setup">← Back</a><a class="btn next" href="#first">Next: 3. Your first campaign →</a></div>
+<div class="pager"><a class="btn ghost" href="#setup">← Back</a>⟦if has_launch_day⟧<a class="btn next" href="#launch">Next: Day 2 · Launch →</a>⟦else⟧<a class="btn next" href="#first">Next: 3. Your first campaign →</a>⟦end⟧</div>
+</section>⟦if has_launch_day⟧
+<!-- ================= DAY 2: LAUNCH (two-day format only) ================= -->
+<section class="tab" id="tab-launch" data-tab="launch" role="tabpanel" aria-labelledby="t-launch" hidden>
+<div class="purpose"><p class="eyebrow">What this is for</p><p>Yesterday you built it. Today it goes live, by your own click. Same chat, or a new chat with yesterday’s files uploaded: type <code>resume</code>.</p></div>
+
+<section class="panel" aria-labelledby="d2-h">
+<h2 id="d2-h">Day 2 · Launch: six steps</h2>
+<ol class="steps">
+<li class="stp"><details>
+<summary class="stp-h"><span class="tag">Step 1 of 6</span><h4>Your sending mailbox</h4></summary>
+<dl>
+<dt>Assistant</dt><dd>Checks which mailbox lemlist will send from.</dd>
+<dt>You</dt><dd>Connect your work email in lemlist yourself. ⟦p.Ask⟧ if your company admin must approve it.</dd>
+<dt>You get</dt><dd>The mailbox named, and a plain warning if it is Gmail or a brand-new domain.</dd>
+</dl>
+</details></li>
+<li class="stp"><details>
+<summary class="stp-h"><span class="tag">Step 2 of 6</span><h4>Clean the list</h4></summary>
+<dl>
+<dt>Assistant</dt><dd>Re-checks opt-outs, bounces and last night’s 5 leads, and lists any to remove by name.</dd>
+<dt>You</dt><dd>Type <code>go, remove N leads</code>, only if it lists some.</dd>
+<dt>You get</dt><dd>The final lead count and your updated do-not-contact file.</dd>
+</dl>
+</details></li>
+<li class="stp"><details>
+<summary class="stp-h"><span class="tag">Step 3 of 6</span><h4>What they’ll receive</h4></summary>
+<dl>
+<dt>Assistant</dt><dd>Checks the copy for placeholders and shows 3 real emails.</dd>
+<dt>You</dt><dd>A, if they look right.</dd>
+<dt>You get</dt><dd>No surprises in anyone’s inbox.</dd>
+</dl>
+</details></li>
+<li class="stp"><details>
+<summary class="stp-h"><span class="tag">Step 4 of 6</span><h4>Ready to send</h4></summary>
+<dl>
+<dt>Assistant</dt><dd>Runs lemlist’s readiness check and explains each problem.</dd>
+<dt>You</dt><dd>Check the sending days and hours in lemlist; connect LinkedIn if you use it.</dd>
+<dt>You get</dt><dd>A green light.</dd>
+</dl>
+</details></li>
+<li class="stp goal"><details open>
+<summary class="stp-h"><span class="tag">Step 5 of 6</span><h4>Launch: your click</h4></summary>
+<dl>
+<dt>Assistant</dt><dd>Tells you exactly what launching does, in numbers. It never launches.</dd>
+<dt>You</dt><dd>In lemlist, open your campaign, press <b>Launch</b>, then type <code>launched</code>.</dd>
+<dt>You get</dt><dd>A live campaign.</dd>
+</dl>
+</details></li>
+<li class="stp"><details>
+<summary class="stp-h"><span class="tag">Step 6 of 6</span><h4>Keep going</h4></summary>
+<dl>
+<dt>Assistant</dt><dd>Gives your free-period end date, the daily 10-minute reply check, and what the stack costs after.</dd>
+<dt>You</dt><dd>Name who checks replies.</dd>
+<dt>You get</dt><dd>A plan for the next weeks.</dd>
+</dl>
+</details></li>
+</ol>
+<p class="note">Not ready today? The assistant gives you a launch-by date and what’s left; come back any time with your files and type <code>resume</code>. Asked to approve a launch, a start or a send? Press No: launching is always your own click in lemlist.</p>
 </section>
+
+<div class="pager"><a class="btn ghost" href="#skill">← Back</a><a class="btn next" href="#first">Next: 3. Your first campaign →</a></div>
+</section>⟦end⟧
 
 <!-- ================= TAB 3: FIRST CAMPAIGN ================= -->
 <section class="tab" id="tab-first" data-tab="first" role="tabpanel" aria-labelledby="t-first" hidden>
@@ -861,7 +923,7 @@ Don't change anything in the CRM. Tell me how many rows you removed, for each re
 
 </section></div></details>
 </div>
-<div class="pager"><a class="btn ghost" href="#skill">← Back</a><a class="btn next" href="#more">Next: 4. More playbooks →</a></div>
+<div class="pager"><a class="btn ghost" href="#⟦if has_launch_day⟧launch⟦else⟧skill⟦end⟧">← Back</a><a class="btn next" href="#more">Next: 4. More playbooks →</a></div>
 </section>
 
 <!-- ================= TAB 4: MORE PLAYBOOKS ================= -->
@@ -1471,7 +1533,7 @@ Use a different fact in every note. Then check them against a quality list and f
 <script>
 (function(){
   /* Tabs, driven by the URL hash so the browser back button works */
-  var TABS=['start','setup','skill','first','more','stack'];
+  var TABS=['start','setup','skill',⟦if has_launch_day⟧'launch',⟦end⟧'first','more','stack'];
   var panels={}, links={};
   TABS.forEach(function(t){panels[t]=document.getElementById('tab-'+t);links[t]=document.getElementById('t-'+t);});
   var current=null;

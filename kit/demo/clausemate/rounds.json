@@ -349,7 +349,7 @@
    "meta": "⟦d.people⟧ leads · sender ⟦demo.sender⟧ (fictional) · unsubscribe link on",
    "steps": [
     {
-     "day": "Day 0",
+     "day": "Day 1",
      "ch": [
       "Email",
       "LinkedIn"
@@ -389,7 +389,7 @@
      "firstName": "⟦d.mail_first⟧",
      "companyName": "⟦d.mail_company⟧"
     },
-    "body": "[DEMO - DO NOT SEND]\n\nHi {{firstName}},\n\nAt software companies your size, a big share of outside legal spend goes on NDAs and standard vendor paper. Clausemate reviews those against your own rules in 10 minutes, and your lawyer only approves.\n\nWorth a 15-minute look at what it would take off {{companyName}}'s legal bill?\n\n⟦demo.sender⟧"
+    "body": "[DEMO - DO NOT SEND]\n\nHi {{firstName}},\n\nAt software companies your size, a big share of outside legal spend goes on NDAs and standard vendor paper. Clausemate reviews those against your own rules in 10 minutes, and your lawyer only approves.\n\nWorth a 15-minute look to see what it would take off {{companyName}}'s legal bill?\n\n⟦demo.sender⟧\n⟦demo.company⟧"
    }
   }
  }
