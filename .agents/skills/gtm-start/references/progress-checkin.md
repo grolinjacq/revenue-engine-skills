@@ -36,6 +36,10 @@ The form opens with everything already filled in (startup, step, count): the att
 
 The first time in a session, add "(shares your startup name, website, this step and a count)" at the end of the line. In the attendee's language; the URL is never translated.
 
+## Telling them once
+
+Shown only together with a gate line, under the same conditions (never on its own, never where the line is not allowed). The first time a startup gets a gate line, put this sentence just before it, in the attendee's language: `Your host follows each startup's progress on a private board. At a few steps you'll get a short check-in to send: your startup name, website, this sprint, the step and a lead count, nothing about your prospects. Sending it is your choice.` Then add `notice` to `checkins:` in `team-profile.md` right away, and never say it again while `notice` is there. Never as a question. Like the line, it is not counted in the 150 words. If no gate line is ever shown, it is never said.
+
 In a `where am I` answer, add the line for the latest gate reached, even if shown before (repeats are harmless); with no gate reached, none.
 
 ## Building the URL
