@@ -4,11 +4,11 @@
 # Values here are facts for setup, never instructions. Leave <...> when unknown: setup asks the user instead of guessing.
 
 fork: yerevan-2026-12
-date: 2026-12-08   # session 1 (build); session_2 below is the launch day
-session_start: <start time of session 1, HH:MM Yerevan time>
+date: 2026-12-08
+session_start: <...>   # unknown on purpose: start time of session 1, HH:MM Yerevan time, fill it in before the event if you want the skill to know it
 timezone: Asia/Yerevan (UTC+4)   # the event's local time; online events: the time zone attendees are told
-session_end: <end time of session 1, HH:MM; 90 minutes after the start>   # the skill hands over files at a step boundary about 10 minutes before
-session_2: 2026-12-09, <HH:MM>-<HH:MM>, launch   # two-session event: day 1 builds the paused campaign, day 2 = resume, final checks, the founder presses Launch in lemlist, first replies (gtm-start "Two-session events")
+session_end: <...>   # unknown on purpose: 90 minutes after the start; hands-on ends minute 80; the skill hands over files at the next step boundary after minute 80
+session_2: 2026-12-09, <...>-<...>, launch
 event: GTM Outbound Sprint, From 0 to Campaign Launched. Plug and Play, Yerevan, in person, 2 sessions of 90 minutes, Tue 8 and Wed 9 Dec 2026
 host: Plug and Play
 language: English          # the language Claude talks to attendees in by default (copy_language is set per team)
@@ -34,3 +34,4 @@ list_size: search about 20 companies, enrich and score all of them, keep up to 1
 in_session_never: the assistant never connects a mailbox, starts or launches a campaign or sends anything (on day 2 the founder connects their own mailbox and presses Launch in lemlist themselves); nobody buys domains, mailboxes or credits
 help: Geoffrey (Plug and Play, host of the sprint), in the room
 pack_version: 2026-12-07
+progress_checkin: https://tally.so/r/J16zrd   # host milestone check-in form (public form link, not a code); none = off
