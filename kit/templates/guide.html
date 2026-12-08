@@ -327,7 +327,7 @@ details.more>*:not(summary){margin-top:8px}
 
 <!-- ================= TAB 0: START HERE ================= -->
 <section class="tab" id="tab-start" data-tab="start" role="tabpanel" aria-labelledby="t-start">
-<div class="purpose"><p class="eyebrow">What this is for</p><p>Your map: what you will build today, the agenda, and what each tab holds.</p></div>
+<div class="purpose"><p class="eyebrow">What this is for</p><p>Your map: what you will build today and what each tab holds.</p></div>
 
 <section class="panel" aria-labelledby="map-h">
 <h2 id="map-h">What you build today</h2>
@@ -341,22 +341,6 @@ details.more>*:not(summary){margin-top:8px}
 <p class="fit-foot"><span>About ⟦guide.hands_on_minutes⟧ minutes hands-on</span>⟦if has_launch_day⟧<span>About 20 scored prospects</span><span>Paused campaign</span>⟦else⟧<span>Scored prospect list</span><span>First outreach plan</span>⟦end⟧</p>
 </section>
 
-<section class="panel" aria-labelledby="agenda">
-<h2 id="agenda">Today</h2>
-⟦each days⟧⟦if multi_day⟧<h3 style="margin:14px 0 6px">⟦.title⟧</h3>
-⟦end⟧<div class="tl" role="img" aria-label="⟦.aria⟧">
-⟦each .items⟧<div class="tl-s⟦if .acc⟧ acc⟦end⟧" style="flex:⟦.flex⟧"><b>⟦.at⟧</b>⟦.label⟧</div>
-⟦endeach⟧</div>⟦if .notes_html⟧
-<div class="day-notes">⟦.notes_html⟧</div>⟦end⟧⟦endeach⟧
-<ul>
-<li><b>Aim today:</b> ⟦if has_launch_day⟧your campaign paused in lemlist: about 20 scored prospects from your own ideal customer and an email + LinkedIn sequence, ready for you to launch ⟦ld.on_day2⟧. The whole build takes most founders about 110 minutes and ⟦ld.day1⟧ has about ⟦guide.hands_on_minutes⟧ hands-on, so many finish it at the start of ⟦ld.day2⟧: that’s planned for.⟦else⟧⟦guide.aim⟧ The full path takes about 90 minutes and the hands-on part is about ⟦guide.hands_on_minutes⟧, so most founders finish at home with the files the assistant gives them.⟦end⟧⟦if prior.name⟧ Have your ideal-customer notes from the ⟦prior.name⟧ at hand: they save the most time.⟦end⟧</li>
-⟦if prework⟧<li><b>Before ⟦t.start⟧:</b> do tab 1 (Set up): Clay and lemlist sign-ups, the skill, your connections. Don’t type start here yet. Not done in time? Do it at ⟦t.setup⟧ with everyone.</li>
-⟦end⟧⟦if timed⟧<li><b>At ⟦t.stop⟧⟦tz.suffix⟧, type <code>stop</code>:</b> the assistant gives you your files and the step to resume at.</li>⟦else⟧<li><b>When your host calls time, finish your current step, then type <code>stop</code>:</b> the assistant gives you your files and the step to resume at. Download them.</li>⟦end⟧
-<li><b>The assistant never launches.</b> If a window asks you to approve a launch, start or send, click Deny.</li>
-</ul>
-<p class="muted small">In Set up, step 3 has one tab per assistant: Claude, ChatGPT (through Codex), or Claude Code. Pick the one you use.</p>
-</section>
-
 <section class="panel" aria-labelledby="toc-h">
 <h2 id="toc-h">What’s in this guide</h2>
 <ol class="toc">
@@ -366,7 +350,7 @@ details.more>*:not(summary){margin-top:8px}
 ⟦if has_launch_day⟧<li><a href="#launch"><span class="n">4</span><span><span class="t">⟦ld.Day2⟧ · Launch</span><span class="d">Six steps to a live campaign, launched by your own click.</span></span></a></li>
 ⟦end⟧<li><a href="#first"><span class="n">⟦if has_launch_day⟧5⟦else⟧4⟦end⟧</span><span><span class="t">Your first campaign</span><span class="d">The one prompt to paste, plus every step if you run it by hand.</span></span></a></li>
 <li><a href="#more"><span class="n">⟦if has_launch_day⟧6⟦else⟧5⟦end⟧</span><span><span class="t">More playbooks</span><span class="d">Four more use cases, one prompt each. For after your first campaign.</span></span></a></li>
-<li><a href="#stack"><span class="n">⟦if has_launch_day⟧7⟦else⟧6⟦end⟧</span><span><span class="t">Stack and costs</span><span class="d">What is free, what it costs later, and the CSV route if a tool won’t connect.</span></span></a></li>
+<li><a href="#stack"><span class="n">⟦if has_launch_day⟧7⟦else⟧6⟦end⟧</span><span><span class="t">Stack and costs</span><span class="d">What is free and what it costs later.</span></span></a></li>
 </ol>
 </section>
 
@@ -463,7 +447,6 @@ details.more>*:not(summary){margin-top:8px}
 <p><b>Codex:</b> start Codex in the folder (<code>cd</code> into it, then <code>codex</code>), trust the folder when asked, run <code>codex mcp login lm</code>, then type <code>set me up</code>.</p>
 </div>
 <p><b>Then, whichever route:</b> open a new chat and type <b>start here</b> (in Claude Code or Codex: <b>set me up</b>). What Claude asks and what to answer: <a href="#skill">2. ⟦if has_launch_day⟧⟦ld.Day1⟧ · Build⟦else⟧How the workshop works⟦end⟧</a>.</p>
-<p class="note">A tool won’t connect? <a href="#csv-route">Use the CSV route</a> (in ⟦if has_launch_day⟧7⟦else⟧6⟦end⟧. Stack and costs).</p>
 </div>
 </section>
 
@@ -517,7 +500,7 @@ details.more>*:not(summary){margin-top:8px}
 <dl>
 <dt>Assistant</dt><dd>Reads each tool you connected in <a href="#setup">1. Set up</a> and names the account it found, for example “Clay, workspace Acme”.</dd>
 <dt>You</dt><dd>The assistant may ask permission to use Clay and lemlist: allow it, here and in steps 3 to 5 it only reads and searches. Read the account name. Answer A only if that account is your own company’s. If it is someone else’s, answer B: you sign up with the links in Set up instead.</dd>
-<dt>You get</dt><dd>Tools confirmed. A tool that won’t connect goes by <a href="#csv-route">CSV file</a>, and the assistant tells you which steps change. Without lemlist you still get your leads and your sequence as files, and you create the campaign at home.</dd>
+<dt>You get</dt><dd>Tools confirmed. A tool that won’t connect goes by CSV file, and the assistant tells you which steps change. Without lemlist you still get your leads and your sequence as files, and you create the campaign at home.</dd>
 </dl>
 </details></li>
 <li class="stp"><details open>
@@ -616,17 +599,6 @@ details.more>*:not(summary){margin-top:8px}
 <tr><td><code>use cases</code></td><td>Switches to another playbook. Pick one by letter or by name. To come back, type it again and pick “Resume”.</td></tr>
 </tbody></table></div>
 <p class="muted" style="font-size:15px">Everything else, say it in your own words and your own language: “make it shorter”, “use simpler words”, “email only”, “change the buyer”. The words <code>all good</code>, <code>wrap up</code> and <code>resume</code> in this guide work the same way: plain words the assistant understands, nothing to memorise.</p>
-</section>
-
-<section class="panel" aria-labelledby="never">
-<h2 id="never">What it will never do</h2>
-<ul>
-<li>Send an email or a LinkedIn message, or launch a campaign. You launch it yourself in lemlist, ⟦if has_launch_day⟧⟦ld.on_day2⟧⟦else⟧later⟦end⟧.</li>
-<li>Create your campaign on a simple “A” or “ok”. It waits for the full phrase with your number.</li>
-<li>Connect a mailbox or buy anything.</li>
-<li>Guess an email address, or contact anyone who asked to be removed.</li>
-</ul>
-<p class="note">Asked to approve a launch, a start, a send, a resume, a mailbox connection or a purchase? Click Deny. Launched by mistake? Pause the campaign in lemlist at once and tell ⟦host.first⟧, the host⟦if online⟧, in the session chat⟦end⟧.</p>
 </section>
 
 <div class="pager"><a class="btn ghost" href="#setup">← Back</a><a class="btn next" href="#zip">Next: 3. What’s in the ZIP →</a></div>
@@ -1424,7 +1396,7 @@ Use a different fact in every note. Then check them against a quality list and f
 
 <!-- ================= TAB 5: STACK AND COSTS ================= -->
 <section class="tab" id="tab-stack" data-tab="stack" role="tabpanel" aria-labelledby="t-stack" hidden>
-<div class="purpose"><p class="eyebrow">What this is for</p><p>What is free today, what it costs later depending on how many people you reach, and the CSV route if a tool won’t connect.</p></div>
+<div class="purpose"><p class="eyebrow">What this is for</p><p>What is free today and what it costs later, depending on how many people you reach.</p></div>
 <div class="stk">
 <section class="panel" aria-labelledby="cost-h">
   <p class="eyebrow">Checked 16 to 18 Nov 2026 · USD list prices</p>
@@ -1473,7 +1445,7 @@ Use a different fact in every note. Then check them against a quality list and f
     <li><b>Clay:</b> planning figure of 5 to 20 credits per lead. Clay’s own examples run from about 1 credit (profile plus work email) to 6 to 20 (a fully enriched record), so your real use depends on how much you enrich. Launch is $185 a month with 2,500 credits, Growth $495 with 6,000; extra credits from $0.05 each. The ⟦offers.clay_credits⟧ workshop credits cover 100 to 400 leads once.</li>
     <li><b>lemlist:</b> Email plan $69, Multichannel (with LinkedIn steps) $109, monthly billing. The price does not change with lead count; what changes is how many mailboxes you need. Rule of thumb, not a lemlist figure: about 50 emails a day per mailbox, 4 emails per lead. Extra mailboxes are billed by your email provider.</li>
     <li><b>LinkedIn:</b> one account sends roughly 100 invitations a week (rule of thumb), so above about 400 leads a month the rest go by email only.</li>
-    <li><b>Cheaper:</b> replace Clay with a free list tool (Apollo free, Prospeo free) and the CSV route below, and the 100-lead column drops to about $69 to $89.</li>
+    <li><b>Cheaper:</b> replace Clay with a free list tool (Apollo free, Prospeo free), and the 100-lead column drops to about $69 to $89.</li>
     <li>Annual billing is about 10 to 20% lower. Taxes and local prices may differ.</li>
   </ul></details>
 </section>
@@ -1491,22 +1463,10 @@ Use a different fact in every note. Then check them against a quality list and f
   <p class="fine" style="margin-top:10px">ChatGPT prices and alternative-tool prices come from third-party pages, not vendor pricing pages. Treat them as indicative; local prices ⟦if home.name_the⟧in ⟦home.name_the⟧ ⟦end⟧may differ.</p>
 </section>
 
-<section class="panel" id="csv-route" aria-labelledby="csv-h">
-  <h2 id="csv-h">CSV route: when a tool won’t connect</h2>
-  <p>A CSV is a spreadsheet file. Same result as the connected route, with more clicking.</p>
-  <ol class="fit" aria-label="Build the list in the Clay app, export it as a CSV file, ask your assistant to write the messages, import both into lemlist and leave the campaign paused.">
-  <li class="fit-b clay"><span class="fit-n" aria-hidden="true"></span><span class="fit-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></span><span class="fit-k">Clay app</span><b>Build and enrich your leads</b><span class="d">20 or more</span></li>
-  <li class="fit-b you"><span class="fit-n" aria-hidden="true"></span><span class="fit-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19.5h14"/></svg></span><span class="fit-k">Export</span><b>Download the CSV</b><span class="d">email, name, company, LinkedIn</span></li>
-  <li class="fit-b acc"><span class="fit-n" aria-hidden="true"></span><span class="fit-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg></span><span class="fit-k">Your assistant</span><b>Writes the messages</b><span class="d">paste the CSV in for a check</span></li>
-  <li class="fit-b goal"><span class="fit-n" aria-hidden="true"></span><span class="fit-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></span><span class="fit-k">lemlist</span><b>Import, leave paused</b><span class="d">launch at home</span></li>
-  </ol>
-  <details class="more"><summary>Exact columns and what to do if the export is blocked</summary><p>Columns: <code>email, firstName, lastName, companyName, linkedinUrl</code> plus one personalisation column. Clay’s free plan allows 200 rows per table. CSV export on a free or promo Clay account is not yet verified: if it is blocked, ask your assistant, with Clay connected, to output the leads as a CSV block. In lemlist: new campaign, import the CSV, paste the messages, leave it paused; connect your mailbox and launch at home.</p></details>
-</section>
-
 <details class="fold"><summary>Details: connectors, region and the mailbox risk</summary><div class="foldbody">
   <ul>
-    <li><b>Claude Free:</b> Clay is in Claude's connector directory (a free Claude account is enough). lemlist goes in as a custom connector, and Free allows exactly <b>one</b> custom connector, so lemlist takes that slot. If it doesn’t connect, use the CSV route below.</li>
-    <li><b>Use Claude (the free plan should work) or Codex / Claude Code, not plain ChatGPT chat.</b> Plain ChatGPT chat can’t load the skill: use Codex, which comes with ChatGPT Free and Go. If a connector won’t work, the CSV route below gets you to the same paused campaign.</li>
+    <li><b>Claude Free:</b> Clay is in Claude's connector directory (a free Claude account is enough). lemlist goes in as a custom connector, and Free allows exactly <b>one</b> custom connector, so lemlist takes that slot. If it doesn’t connect, your assistant gives you the files to import into lemlist yourself.</li>
+    <li><b>Use Claude (the free plan should work) or Codex / Claude Code, not plain ChatGPT chat.</b> Plain ChatGPT chat can’t load the skill: use Codex, which comes with ChatGPT Free and Go. If a connector won’t work, your assistant gives you the files to import yourself.</li>
     <li><b>Region:</b> ⟦if home.anthropic_supported⟧⟦home.name_the⟧ is on Anthropic's supported list.⟦else⟧⟦if home.name_the⟧check that ⟦home.name_the⟧ is on Anthropic's supported list before you start.⟦else⟧check that your country is on Anthropic's supported list before you start.⟦end⟧⟦end⟧</li>
     <li><b>Credits cover 20 leads with the link.</b> A new Clay account created through the link in <a href="#s1">1. Set up</a> gets about ⟦offers.clay_credits⟧ free credits, and Clay says each chat interaction uses 20 to 100. lemlist's startup offer for ⟦offers.lemlist_via⟧ attendees (link and code in <a href="#setup">1. Set up</a>) gives one month of Multichannel free. Sending costs no credits (lemlist blog).</li>
     <li><b>Biggest real-world risk is the mailbox, not the AI plan.</b> Launching needs a work-domain mailbox connected to lemlist. Without one, stop at a validated, paused campaign; deliverability setup is out of scope for today.</li>
