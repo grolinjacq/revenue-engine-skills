@@ -462,6 +462,25 @@ html body #chat:has(.composer){padding-bottom:3.6rem}
 </div>
 </section></template>
 
+<template data-slide="plva"><section>
+<img class="logo" src="__LOGO_DARK__" alt="⟦brand.alt⟧">
+<p class="eyebrow">Before 5 · Campaign: how the sequence is built</p>
+<h2>P-L-V-A, spread over the steps.</h2>
+<div class="kpis" style="margin-top:48px">
+<div class="kpi"><p class="v">P</p><p class="l"><b>Pitch</b><br>The problem you solve, for whom</p></div>
+<div class="kpi"><p class="v">L</p><p class="l"><b>Legitimacy</b><br>Why believe you</p></div>
+<div class="kpi"><p class="v">V</p><p class="l"><b>Value</b><br>The result, in numbers</p></div>
+<div class="kpi"><p class="v">A</p><p class="l"><b>Ask</b><br>The exact next step</p></div>
+</div>
+<div class="flow" style="margin-top:56px">
+<div class="node" style="padding:28px 32px;gap:12px"><p class="t">Note</p><p class="s">Earn the accept</p></div><div class="conn"></div>
+<div class="node" style="padding:28px 32px;gap:12px"><p class="t">M1 · P + L</p><p class="s">Opener, soft question</p></div><div class="conn"></div>
+<div class="node" style="padding:28px 32px;gap:12px"><p class="t">M2 · V</p><p class="s">Proof</p></div><div class="conn"></div>
+<div class="node on" style="padding:28px 32px;gap:12px"><p class="t">M3 · A</p><p class="s">15-minute call</p></div><div class="conn"></div>
+<div class="node" style="padding:28px 32px;gap:12px"><p class="t">M4</p><p class="s">Breakup, door open</p></div>
+</div>
+</section></template>
+
 <template data-slide="recap"><section class="dark">
 <img class="logo" src="__LOGO_LIGHT__" alt="⟦brand.alt⟧">
 <p class="eyebrow">What just happened</p>
@@ -693,7 +712,7 @@ html body #chat:has(.composer){padding-bottom:3.6rem}
 
   // ---------- running order ----------
   var STOPS=["cover","about","bridge","engine","goal",⟦if multi_day⟧"agenda",⟦end⟧"control","demo","clausemate",
-    "icp-chat","persona-chat","companies-chat","people-chat","campaign-chat","recap","yourturn","close"⟦if has_launch_day⟧,"d2-cover","d2-recap","d2-resume","d2-ready","d2-practice","d2-rule","d2-launch","d2-window","d2-desk","d2-loop",⟦if has_d2_replay⟧"d2-demo","sort-chat","answer-chat","review-chat",⟦end⟧"d2-close","d2-t-replies","d2-t-ab","d2-t-iterate"⟦end⟧];
+    "icp-chat","persona-chat","companies-chat","people-chat","plva","campaign-chat","recap","yourturn","close"⟦if has_launch_day⟧,"d2-cover","d2-recap","d2-resume","d2-ready","d2-practice","d2-rule","d2-launch","d2-window","d2-desk","d2-loop",⟦if has_d2_replay⟧"d2-demo","sort-chat","answer-chat","review-chat",⟦end⟧"d2-close","d2-t-replies","d2-t-ab","d2-t-iterate"⟦end⟧];
   var GROUPS=[["icp","persona","companies","people","campaign"]⟦if has_d2_replay⟧,["sort","answer","review"]⟦end⟧];
   var ROUNDS=[].concat.apply([],GROUPS);
   function groupOf(q){ for(var i=0;i<GROUPS.length;i++) if(GROUPS[i].indexOf(q)>=0) return GROUPS[i]; return ROUNDS; }

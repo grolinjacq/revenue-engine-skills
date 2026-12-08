@@ -75,6 +75,12 @@
   "Claude plans first, asks voice and what to do once built, then writes. Second question (When it's built?): I could press B, Launch now. Optional: press B there to show the refusal, R to replay.",
   "Creating is not launching. Never launch this one: it is a demo under a made-up company. The campaign waits as a draft. Every email in it starts with DEMO - DO NOT SEND."
  ],
+ "plva": [
+  "~45 s. Before prompt 5: the skill builds every first campaign on P-L-V-A. Pitch, Legitimacy, Value, Ask.",
+  "The four ingredients are spread across the steps, never crammed into one message. M2 to M4 go out only if there is no reply, so each message stands alone.",
+  "Note: usually blank. M1 opens a conversation: pitch, a hint of legitimacy, a soft question, no link. M2 is the proof: one quantified result. M3 asks for the 15-minute call. M4 closes politely.",
+  "Watch for it in the next prompt: the same four messages go by email, or by LinkedIn plus email once the invite is accepted."
+ ],
  "recap": [
   "~30 s. Website in, draft campaign out. Live it takes about 10 minutes of chat, longer with approvals.",
   "⟦if has_launch_day⟧Your target ⟦ld.day1⟧: the campaign paused in lemlist, about 20 people.⟦else⟧Your target: the prospect list and the sequence. The lemlist campaign if time allows.⟦end⟧"
