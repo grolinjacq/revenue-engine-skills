@@ -143,6 +143,30 @@
   "⟦if has_launch_day⟧7 days after launch: type day 7 review. It reads back your rule, proposes one change for a NEW campaign, and says plainly how small the numbers are.⟦end⟧",
   "⟦if has_launch_day⟧⟦if checkins⟧Your host sends a one-tap check-in on days 3, 5 and 7 after launch.⟦end⟧⟦end⟧"
  ],
+ "d2-demo": [
+  "⟦if has_d2_replay⟧~20 s. A replay, not a live run: it works without WiFi. Same demo startup as day 1, imagined one week after launch.⟦end⟧",
+  "⟦if has_d2_replay⟧Every reply here is made up, written to show one of each kind. No real person wrote them, and the demo campaign was never launched.⟦end⟧",
+  "⟦if has_d2_replay⟧Say it out loud: a real first week usually brings fewer replies than this, often none in the first days. The method is the point: sort, answer, read.⟦end⟧"
+ ],
+ "sort-chat": [
+  "⟦if has_d2_replay⟧~1:30. One command: daily check. Claude reads lemlist (read only) and sorts replies by what each one needs. The replies are made up; nothing was launched.⟦end⟧",
+  "⟦if has_d2_replay⟧Order matters: stops and bounces first, then interested, then questions and objections, then not now.⟦end⟧",
+  "⟦if has_d2_replay⟧The stop: written to dnc.csv at once, before any question. The question is only whether Claude also blocks them in lemlist, on a typed go with the person's name (go, unsubscribe <name>).⟦end⟧",
+  "⟦if has_d2_replay⟧5 people are silent. Hold that thought: day 7 shows why most of that silence means nothing yet.⟦end⟧"
+ ],
+ "answer-chat": [
+  "⟦if has_d2_replay⟧~1:30. Still the same daily check: in a real chat it carries on by itself, one reply per message, each ending 'A: I sent it; B: change it'. The replay shows the three side by side. Drafts only: the founder sends each one.⟦end⟧",
+  "⟦if has_d2_replay⟧Interested: answer the question asked, then one easy next step. Objection: agree with what is true, one line on the difference, no pushing. Claude writes only from the founder's files: check every fact before sending.⟦end⟧",
+  "⟦if has_d2_replay⟧Not now is not a no: a short thanks, then the founder chooses to end that lead's sequence (go, end <name>: lemlist shows what it will do, they confirm, it cannot be undone) or let it run. A real no gets no answer at all. If the room picks B at a question, the replay writes nothing to lemlist, as in a real chat; the result screen still shows answer A.⟦end⟧",
+  "⟦if has_d2_replay⟧Every daily check ends the same way: download the updated files. A new chat keeps nothing, and tomorrow's check needs dnc.csv and daily-log.md.⟦end⟧"
+ ],
+ "review-chat": [
+  "⟦if has_d2_replay⟧~2 min. This is the slide to slow down on: reading replies AND reading silence.⟦end⟧",
+  "⟦if has_d2_replay⟧Silence is not one thing. 4 of the 5 silent people did not accept the LinkedIn invite, so their first email went out on day 6: one message, one day ago. Their sequence runs to day 16. Only one person is silent after two messages.⟦end⟧",
+  "⟦if has_d2_replay⟧The rule was set before launch (under 2 replies: change who I target). 4 replies, 3 of them conversations, so the target stays. A stop is a reply too, but it says nothing good about the target: read what the replies say, not only how many. The rule is not triggered, so Claude adds 'no change from this evidence: keep this campaign running; next campaign, same target and ask' to v2-plan.md. The note shown comes from what one reply said and is the founder's call, not a rule. Deciding the rule first stops you from explaining the numbers after the fact.⟦end⟧",
+  "⟦if has_d2_replay⟧The note comes from what a reply said, not from a count: the number drew a doubt (how do you measure it?), so the next campaign says how it is measured. Do not credit the proof email: the people who got it had accepted on LinkedIn first, so they were warmer anyway. For a NEW campaign with new people; the running sequence is never edited.⟦end⟧",
+  "⟦if has_d2_replay⟧9 people is a small number: a direction, not proof. Never call a winner on a list this size. The daily check runs until day 7. The last email is due on day 16, so the founder's card adds one last daily check on day 18: read the email path again then.⟦end⟧"
+ ],
  "d2-close": [
   "⟦if has_launch_day⟧Count of launched campaigns, if you track it.⟦end⟧",
   "⟦if has_launch_day⟧Not launched today: the assistant gives a launch-by date and the same loop.⟦end⟧",
