@@ -19,7 +19,7 @@ Gates belong to the first campaign (and its two-session launch day). Other playb
 | `icp` | the first message of campaign step 3, after the persona is saved | ICP and persona ready | none |
 | `list` | the first message of campaign step 6 (the lead count is final: no top-up question is left) | Lead list ready | leads going in |
 | `paused` | the step 7 message right after the campaign is read back paused or draft | Campaign paused | leads in the campaign |
-| `launched` | the first message after the founder says they pressed Launch and a lemlist read shows it running: on a two-session event's launch day, Launch step 6's message or the "yes, I launched it" answer when the campaign is found running; or later at home | Launched | leads in the campaign |
+| `launched` | the first message after the founder says they pressed Launch and a lemlist read shows it running: on a two-session event's launch day, the "Live!" message after `launched` once a read shows it running (Launch step 5); or later at home | Launched | leads in the campaign |
 | `help` | every time the user says they are stuck or asks for the host or a mentor; and once per step, without being asked, when the same step has failed twice | Needs a hand | none |
 
 The `help` command (the list of commands) is not a `help` gate. With `list` at 0 leads, skip `list`.
@@ -38,7 +38,7 @@ The first time in a session, add "(shares your startup name, website, this step 
 
 ## Telling them once
 
-Shown only together with a gate line, under the same conditions (never on its own, never where the line is not allowed). The first time a startup gets a gate line, put this sentence just before it, in the attendee's language: `Your host follows each startup's progress on a private board. At a few steps you'll get a short check-in to send: your startup name, website, this sprint, the step and a lead count, nothing about your prospects. Sending it is your choice.` Then add `notice` to `checkins:` in `team-profile.md` right away, and never say it again while `notice` is there. Never as a question. Like the line, it is not counted in the 150 words. If no gate line is ever shown, it is never said.
+Shown only together with a gate line, under the same conditions (never on its own, never where the line is not allowed). The first time a startup gets a gate line, put this sentence right after it (the 📍 line stays the first line), in the attendee's language: `Your host follows each startup's progress on a private board. At a few steps you'll get a short check-in to send: your startup name, website, this sprint, the step and a lead count, nothing about your prospects. Sending it is your choice.` Then add `notice` to `checkins:` in `team-profile.md` right away, and never say it again while `notice` is there. Never as a question. Like the line, it is not counted in the 150 words. If no gate line is ever shown, it is never said.
 
 In a `where am I` answer, add the line for the latest gate reached, even if shown before (repeats are harmless); with no gate reached, none.
 
