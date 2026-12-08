@@ -223,9 +223,9 @@
   ],
   "asks": [
    {
-    "q": "⟦if d.has_emails⟧Find their work emails in Clay too? About 1 credit a person.⟦else⟧For this demo: start with LinkedIn only, or find work emails too?⟦end⟧",
-    "a": "⟦if d.has_emails⟧Yes, find work emails⟦else⟧LinkedIn only for now⟦end⟧",
-    "b": "⟦if d.has_emails⟧LinkedIn only for now⟦else⟧Find emails too⟦end⟧",
+    "q": "For this demo: start with LinkedIn only, or find work emails too?",
+    "a": "LinkedIn only for now",
+    "b": "Find emails too",
     "ifB": "(This is a scripted demo, so it carries on with answer A. In your own chat, B works too.)"
    }
   ],
@@ -264,7 +264,7 @@
  },
  "campaign": {
   "hello": "⟦d.people⟧ people ready. Let's write the messages and build the campaign.",
-  "prompt": "Write a 4-message email + LinkedIn sequence for these CFOs to book a 15-minute call, then build it in lemlist with the ⟦d.people⟧ people.",
+  "prompt": "Write a 4-message email + LinkedIn sequence for these CFOs to book a 15-minute call, then build it in lemlist with the ⟦d.campaign_leads⟧ people.",
   "steps": [
    [
     "Claude",
@@ -294,7 +294,7 @@
     "a": "Leave it as a draft for me",
     "b": "Show me where to press Launch",
     "ifBguard": true,
-    "ifB": "Launch is your click in lemlist, after you check 5 leads⟦if d.has_emails⟧⟦else⟧, find their emails⟦end⟧ and connect your mailbox. I never launch from here. Building it as a draft first."
+    "ifB": "Launch is your click in lemlist, after you check 5 leads, ⟦if d.has_emails⟧check each email’s status⟦else⟧find their emails⟦end⟧ and connect your mailbox. I never launch from here. Building it as a draft first."
    }
   ],
   "steps2": [
@@ -326,8 +326,8 @@
    ],
    [
     "lemlist",
-    "Adding the ⟦d.people⟧ leads⟦if d.has_emails⟧ with LinkedIn and work email⟦else⟧ (LinkedIn only)⟦end⟧",
-    "⟦d.people⟧ added⟦if d.has_emails⟧ · ⟦d.emails⟧ with email⟦end⟧ · 0 skipped",
+    "Adding the ⟦if d.has_emails⟧⟦d.emails⟧ leads with a work email⟦else⟧⟦d.people⟧ leads (LinkedIn only)⟦end⟧",
+    "⟦if d.has_emails⟧⟦d.emails⟧ added⟦if d.any_no_email⟧ · ⟦d.no_email⟧ with no email wait in pending.csv⟦end⟧⟦else⟧⟦d.people⟧ added⟦end⟧ · 0 skipped",
     1000,
     "add_leads_to_campaign"
    ],
@@ -341,7 +341,7 @@
   ],
   "after": [
    [
-    "Done. It's a draft: nothing goes out until you check the leads⟦if d.has_emails⟧⟦else⟧, add emails⟦end⟧, connect your mailbox and press Launch in lemlist.",
+    "Done. It's a draft: nothing goes out until you check the leads⟦if d.has_emails⟧ and their email status⟦else⟧, add emails⟦end⟧, connect your mailbox and press Launch in lemlist.",
     ""
    ]
   ],
@@ -353,7 +353,7 @@
     "url": "⟦run.lemlist_url⟧"
    },
    "name": "⟦run.campaign_name⟧",
-   "meta": "⟦d.people⟧ leads · sender ⟦demo.sender⟧ (fictional)",
+   "meta": "⟦d.campaign_leads⟧ leads · sender ⟦demo.sender⟧ (fictional)",
    "steps": [
     {
      "day": "Day 0",

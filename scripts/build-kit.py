@@ -379,8 +379,10 @@ def load_dataset(folder, session_date):
     people_line = f"{np_} people · " + (f"{none} {plural(none, 'company has', 'companies have')} none listed" if none else "one per company")
     linked = sum(1 for p in people if p.get("linkedin", "").strip().lower() in ("yes", "y", "1", "true", "✓"))
     for p in people:
-        if "@" in (p.get("email") or ""):
-            raise SystemExit(f"dataset: people.csv holds an email address for {p['name']}. Write yes or leave it blank: the deck is public and never shows addresses.")
+        if any("@" in (v or "") for v in p.values()):
+            raise SystemExit(f"dataset: people.csv holds an @ for {p['name']}. In the email column write yes or leave it blank: the deck is public and never shows addresses.")
+        if (p.get("email") or "").strip().lower() not in ("", "yes", "y", "1", "true", "✓", "no", "n", "0", "false"):
+            raise SystemExit(f"dataset: people.csv email for {p['name']} must be yes or blank.")
     emailed = sum(1 for p in people if (p.get("email") or "").strip().lower() in ("yes", "y", "1", "true", "✓"))
     shown_c, shown_p = min(7, n), min(7, np_)
     first = people[0]
@@ -395,7 +397,7 @@ def load_dataset(folder, session_date):
     })
     d = {
         "found": str(run["found"]), "companies": str(n), "people": str(np_), "linkedin": str(linked),
-        "emails": str(emailed), "has_emails": emailed > 0, "emails_all": emailed == np_, "no_email": str(np_ - emailed),
+        "emails": str(emailed), "has_emails": emailed > 0, "any_no_email": 0 < emailed < np_, "campaign_leads": str(emailed or np_), "no_email": str(np_ - emailed),
         "score_line": score_line, "people_line": people_line,
         "shown_companies": str(shown_c), "shown_people": str(shown_p),
         "mail_first": first["name"].split()[0], "mail_company": first["company"],
@@ -408,7 +410,7 @@ def load_dataset(folder, session_date):
         "company_stats": [[d["found"], "found on page 1"], [d["companies"], "pass both checks"], [d["n5"], "score 5"], [credits, "credits spent"]],
         "company_rows": [[r["company"], r["city"], r["employees"], r["what"], int(r["score"])] for r in comps[:shown_c]],
         "people_stats": [[d["companies"], "companies"], [d["people"], run.get("people_label", "finance leaders")], [d["linkedin"], "on LinkedIn"]] + ([[d["emails"], "with work email"]] if emailed else []) + [[str(run.get("credits_spent_people", credits)), "credits spent"]],
-        "people_rows": [[p["name"], p["title"], p["company"], "✓ found" if (p.get("email") or "").strip().lower() in ("yes", "y", "1", "true", "✓") else "to find",
+        "people_rows": [[p["name"], p["title"], p["company"], "✓ found" if (p.get("email") or "").strip().lower() in ("yes", "y", "1", "true", "✓") else ("none found" if emailed else "to find"),
                          "✓" if p.get("linkedin", "").strip().lower() in ("yes", "y", "1", "true", "✓") else "–",
                          f"Fit {score[p['company']]} · {p['fit_note']}"] for p in people[:shown_p]],
     }
@@ -703,7 +705,9 @@ def main():
         outputs["guide.html"] = g
     if "deck" in only:
         rounds = json.load(open(os.path.join(KIT, "demo", demo.get("pack", "clausemate"), "rounds.json"), encoding="utf-8"))
-        if not data.get("has_emails"):  # no email run in this dataset: the replay skips the email step
+        if data.get("has_emails"):  # as in the skill: the email lookup runs with the people search, with no question
+            rounds["people"]["asks"] = []
+        else:  # no email run in this dataset: the replay skips the email step
             rounds["people"]["steps2"] = [x for x in rounds["people"]["steps2"] if x[1] != "Finding work emails"]
         # Day 2 replay (two-session formats only): a made-up week of replies for the same demo campaign.
         d2_path = os.path.join(KIT, "demo", demo.get("pack", "clausemate"), "rounds-day2.json")
