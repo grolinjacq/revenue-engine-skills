@@ -393,13 +393,20 @@ details.more>*:not(summary){margin-top:8px}
 <section class="panel setstep" aria-labelledby="s2">
 <span class="n" aria-hidden="true">2</span>
 <div class="body">
-<h2 id="s2">lemlist: free trial now, free month later</h2>
+<h2 id="s2">lemlist: free trial now, free month with the code</h2>
 <ol>
 <li>Create your account through the ⟦offers.lemlist_via⟧ link with your <b>work email</b> (no company email? use a personal one):<br><a class="btn inl" href="⟦secret.lemlist_signup_url⟧" target="_blank" rel="noopener">lemlist offer</a><br>This starts lemlist’s free trial; no card needed. Don’t create a second account with the same email. Note your lemlist team name: you pick it in step 3.</li>
-<li>⟦if has_launch_day⟧<b>Usually not needed:</b> the free month, with the workshop code. Only if your lemlist trial ends before your campaign’s last message; the assistant checks that date with you at launch step 4.⟦else⟧<b>At home, not now:</b> the free month, with the workshop code. Skip this ⟦p.during⟧.⟦end⟧
-<details class="more"><summary>How to add the code, the card and the renewal date</summary><p>In lemlist, Settings, then Billing &amp; Users, then Subscription, Manage. Use the coupon button at the top right, enter the code, and pick <b>Multichannel, Monthly</b>.</p>
-<div class="copyrow" style="margin-top:8px"><code id="lm-code">⟦secret.lemlist_code⟧</code><button type="button" data-copy="lm-code">Copy code</button></div>
-<p>⟦if has_launch_day⟧The free trial runs 14 days from sign-up, which usually covers a campaign launched ⟦ld.on_day2⟧. Add the code only if launch step 4 shows the trial ends first.⟦else⟧The free trial runs 14 days from sign-up, so add the code later, when you are ready to launch.⟦end⟧ Applying the code asks for a card. Before you confirm, check that the total shows the code applied, and put the renewal date (one month later) in your calendar. It then renews at about $109 a month plus tax unless you downgrade or cancel under Billing &amp; Users. Code refused, or you’d rather not add a card? Stay on the free trial and launch within it. Gmail and other personal addresses don’t get the trial’s free credits. Already have a lemlist account for your company? Use it and skip the offer, which is for new teams only. What it all costs after the free period: <a href="#stack">⟦if has_launch_day⟧7⟦else⟧6⟦end⟧. Stack and costs</a>.</p></details></li>
+<li><b>The free month, with the workshop code.</b> ⟦if has_launch_day⟧Optional: the 14-day trial from sign-up usually covers a campaign launched ⟦ld.on_day2⟧. Redeem it now only if you want the extra month.⟦else⟧Optional ⟦p.during⟧: the 14-day trial is enough for today. Redeem it when you are ready to launch.⟦end⟧ It asks for a card.
+<ol class="redeem">
+<li>In lemlist, open <b>Settings</b>, then <b>Billing &amp; Users</b>. In the Products tab, under Subscription, click <b>Manage</b>.</li>
+<li>Click the <b>coupon button</b> at the top right and paste the code:
+<div class="copyrow" style="margin-top:8px"><code id="lm-code">⟦secret.lemlist_code⟧</code><button type="button" data-copy="lm-code">Copy code</button></div></li>
+<li>Pick <b>Multichannel, Monthly</b>. Check that the total shows the code applied, then confirm with your card.</li>
+</ol>
+<p class="note"><b>Code refused, or no card?</b> Stay on the 14-day free trial and launch within it. Nothing else changes.</p>
+<p class="note"><b>Don’t want to be billed after the free month?</b> Put a reminder in your calendar now, a few days before the month ends. If you don’t want to keep lemlist, cancel under Settings, Billing &amp; Users once your campaign has finished sending, and before that date. Otherwise it renews at about $109 a month plus tax.</p>
+<details class="more"><summary>Who the offer is for</summary>
+<p>⟦if has_launch_day⟧At launch step 4 the assistant checks whether your trial ends before your campaign’s last message; if it does, redeem the code then. ⟦end⟧Gmail and other personal addresses don’t get the trial’s free credits. Already have a lemlist account for your company? Use it and skip the offer, which is for new teams only. What it all costs after the free period: <a href="#stack">⟦if has_launch_day⟧7⟦else⟧6⟦end⟧. Stack and costs</a>.</p></details></li>
 <li><b>Short on time?</b> Clay comes first. lemlist is only needed for the paused campaign at the end: if it isn’t connected when the assistant asks, answer B and carry on; you connect it at home.</li>
 <li>⟦if has_launch_day⟧⟦ld.Day1⟧: don’t connect a mailbox ⟦p.during⟧, even if lemlist’s onboarding asks (skip that step; ⟦ld.tonight⟧ is optional). ⟦ld.Day2⟧: you connect the work mailbox you already send from (Google or Outlook)⟦if not online⟧ in the room⟦end⟧, with the host. A brand-new address lands in spam.⟦else⟧Don’t connect any mailbox ⟦p.during⟧, even if lemlist’s onboarding asks (skip that step). Only after the paused campaign is checked, connect the work mailbox you already send from (Google or Outlook). A brand-new address lands in spam.⟦end⟧</li>
 </ol>
