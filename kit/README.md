@@ -20,6 +20,7 @@ Promo links and codes, the real demo run (real companies and people) and the hos
 ```
 <private>/secrets/<slug>.yaml      clay_signup_url, clay_code, lemlist_signup_url, lemlist_code, wifi (in person), links (guide, question board: the guide holds codes)
 <private>/datasets/<dataset>/      run.yaml, companies.csv, people.csv  (a real Clay + lemlist run)
+                                   people.csv `email` column: `yes` or blank, never the address (the build stops on an `@`). With at least one `yes` the deck demo shows the Clay work-email step; run.yaml `credits_spent_people` = what that step cost.
 <private>/assets/                  host-photo.jpg, brand-logos.json
 <private>/publish.yaml             the permanent artifact URLs every cohort republishes to (see "One set of artifacts")
 ```

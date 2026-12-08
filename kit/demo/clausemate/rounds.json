@@ -204,7 +204,7 @@
  },
  "people": {
   "hello": "⟦d.companies⟧ companies scored. Now the people.",
-  "prompt": "At those companies, find the CFO or Head of Finance with their LinkedIn. Skip anyone already in one of our lemlist campaigns.",
+  "prompt": "At those companies, find the CFO or Head of Finance with their LinkedIn⟦if d.has_emails⟧ and work email⟦end⟧. Skip anyone already in one of our lemlist campaigns.",
   "steps": [
    [
     "Clay",
@@ -223,13 +223,20 @@
   ],
   "asks": [
    {
-    "q": "For this demo: start with LinkedIn only, or find work emails too?",
-    "a": "LinkedIn only for now",
-    "b": "Find emails too",
+    "q": "⟦if d.has_emails⟧Find their work emails in Clay too? About 1 credit a person.⟦else⟧For this demo: start with LinkedIn only, or find work emails too?⟦end⟧",
+    "a": "⟦if d.has_emails⟧Yes, find work emails⟦else⟧LinkedIn only for now⟦end⟧",
+    "b": "⟦if d.has_emails⟧LinkedIn only for now⟦else⟧Find emails too⟦end⟧",
     "ifB": "(This is a scripted demo, so it carries on with answer A. In your own chat, B works too.)"
    }
   ],
   "steps2": [
+   [
+    "Clay",
+    "Finding work emails",
+    "⟦d.emails⟧ of ⟦d.people⟧ found",
+    1200,
+    "add-contact-data-points"
+   ],
    [
     "lemlist",
     "Checking for people already in a campaign",
@@ -245,7 +252,7 @@
    ]
   ],
   "result": {
-   "headline": "⟦d.people⟧ ⟦if run.fictional⟧sample⟦else⟧real⟦end⟧ finance leaders, ⟦d.coverage⟧, ready on LinkedIn. Top ⟦d.shown_people⟧ shown.",
+   "headline": "⟦d.people⟧ ⟦if run.fictional⟧sample⟦else⟧real⟦end⟧ finance leaders, ⟦d.coverage⟧, ⟦if d.has_emails⟧⟦d.linkedin⟧ on LinkedIn and ⟦d.emails⟧ with a work email⟦else⟧ready on LinkedIn⟦end⟧. Top ⟦d.shown_people⟧ shown.",
    "tag": "⟦if run.fictional⟧· FICTIONAL sample data⟦else⟧· real Clay data⟦if show.when⟧, ⟦run.date_short⟧⟦end⟧⟦end⟧",
    "link": {
     "label": "Open in Clay",
@@ -262,7 +269,7 @@
    [
     "Claude",
     "Reading the CFO persona and the ⟦d.people⟧ leads",
-    "cost angle · LinkedIn only so far",
+    "cost angle · ⟦if d.has_emails⟧⟦d.emails⟧ of ⟦d.people⟧ with email⟦else⟧LinkedIn only so far⟦end⟧",
     900
    ],
    [
@@ -287,7 +294,7 @@
     "a": "Leave it as a draft for me",
     "b": "Show me where to press Launch",
     "ifBguard": true,
-    "ifB": "Launch is your click in lemlist, after you check 5 leads, find their emails and connect your mailbox. I never launch from here. Building it as a draft first."
+    "ifB": "Launch is your click in lemlist, after you check 5 leads⟦if d.has_emails⟧⟦else⟧, find their emails⟦end⟧ and connect your mailbox. I never launch from here. Building it as a draft first."
    }
   ],
   "steps2": [
@@ -319,8 +326,8 @@
    ],
    [
     "lemlist",
-    "Adding the ⟦d.people⟧ leads (LinkedIn only)",
-    "⟦d.people⟧ added · 0 skipped",
+    "Adding the ⟦d.people⟧ leads⟦if d.has_emails⟧ with LinkedIn and work email⟦else⟧ (LinkedIn only)⟦end⟧",
+    "⟦d.people⟧ added⟦if d.has_emails⟧ · ⟦d.emails⟧ with email⟦end⟧ · 0 skipped",
     1000,
     "add_leads_to_campaign"
    ],
@@ -334,7 +341,7 @@
   ],
   "after": [
    [
-    "Done. It's a draft: nothing goes out until you check the leads, add emails, connect your mailbox and press Launch in lemlist.",
+    "Done. It's a draft: nothing goes out until you check the leads⟦if d.has_emails⟧⟦else⟧, add emails⟦end⟧, connect your mailbox and press Launch in lemlist.",
     ""
    ]
   ],

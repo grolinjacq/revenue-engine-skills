@@ -29,7 +29,7 @@ demo:
   company: Clausemate
   sender: Nadia
   market: gcc                       # kit/markets/<market>.yaml (Geoffrey, 7 Dec 2026: keep the GCC Clay workbook)
-  dataset: clausemate-gcc-2026-11-30-v2   # <private>/datasets/<dataset>/ (v2: employee bands as in the live Clay table)
+  dataset: clausemate-gcc-2026-11-30-v3   # <private>/datasets/<dataset>/ (v3: v2 plus the Clay work-email run of 8 Dec, also loaded in the lemlist draft)
 
 guide:
   title: GTM Starter Kit     # the permanent guide artifact's title (Geoffrey, 7 Dec 2026)
