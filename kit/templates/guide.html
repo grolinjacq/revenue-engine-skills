@@ -124,15 +124,16 @@ th{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
 .uc{border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;min-width:0;text-decoration:none;color:var(--fg)}
 a.uc:hover{border-color:var(--accent)}
 
-/* Playbook library (tabs 3 and 4) */
+/* Playbook library */
 .lib{display:flex;flex-direction:column;gap:28px;font-size:15px;line-height:1.55}
 .lib .eyebrow{font-size:12px}
 .lib h2{font-size:24px}
 .lib h3{font-size:16.5px}
-.lib .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-.lib .fact{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;min-width:0}
-.lib .fact b{display:block;font-size:.95rem;margin-bottom:2px}
-.lib .fact span{color:var(--muted);font-size:.88rem}
+.lib .facts,#tab-zip .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.lib .fact,#tab-zip .fact{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;min-width:0}
+.lib .fact b,#tab-zip .fact b{display:block;font-size:.95rem;margin-bottom:2px}
+.lib .fact span,#tab-zip .fact span{color:var(--muted);font-size:.88rem}
+#tab-zip .facts{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
 .lib .modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 .lib .mode{border-radius:8px;padding:14px 16px;border:1px solid var(--line);background:var(--surface);min-width:0}
 .lib .mode.safe{background:var(--tint);border-color:transparent}
@@ -314,10 +315,11 @@ details.more>*:not(summary){margin-top:8px}
 <a href="#start" role="tab" id="t-start" aria-controls="tab-start" aria-selected="true">Start here</a>
 <a href="#setup" role="tab" id="t-setup" aria-controls="tab-setup" aria-selected="false">1. Set up</a>
 <a href="#skill" role="tab" id="t-skill" aria-controls="tab-skill" aria-selected="false">2. ⟦if has_launch_day⟧⟦ld.Day1⟧ · Build⟦else⟧How the workshop works⟦end⟧</a>
-⟦if has_launch_day⟧<a href="#launch" role="tab" id="t-launch" aria-controls="tab-launch" aria-selected="false">3. ⟦ld.Day2⟧ · Launch</a>
-⟦end⟧<a href="#first" role="tab" id="t-first" aria-controls="tab-first" aria-selected="false">⟦if has_launch_day⟧4⟦else⟧3⟦end⟧. Your first campaign</a>
-<a href="#more" role="tab" id="t-more" aria-controls="tab-more" aria-selected="false">⟦if has_launch_day⟧5⟦else⟧4⟦end⟧. More playbooks</a>
-<a href="#stack" role="tab" id="t-stack" aria-controls="tab-stack" aria-selected="false">⟦if has_launch_day⟧6⟦else⟧5⟦end⟧. Stack and costs</a>
+<a href="#zip" role="tab" id="t-zip" aria-controls="tab-zip" aria-selected="false">3. What’s in the ZIP</a>
+⟦if has_launch_day⟧<a href="#launch" role="tab" id="t-launch" aria-controls="tab-launch" aria-selected="false">4. ⟦ld.Day2⟧ · Launch</a>
+⟦end⟧<a href="#first" role="tab" id="t-first" aria-controls="tab-first" aria-selected="false">⟦if has_launch_day⟧5⟦else⟧4⟦end⟧. Your first campaign</a>
+<a href="#more" role="tab" id="t-more" aria-controls="tab-more" aria-selected="false">⟦if has_launch_day⟧6⟦else⟧5⟦end⟧. More playbooks</a>
+<a href="#stack" role="tab" id="t-stack" aria-controls="tab-stack" aria-selected="false">⟦if has_launch_day⟧7⟦else⟧6⟦end⟧. Stack and costs</a>
 </div>
 </nav>
 
@@ -360,10 +362,11 @@ details.more>*:not(summary){margin-top:8px}
 <ol class="toc">
 <li><a href="#setup"><span class="n">1</span><span><span class="t">Set up</span><span class="d">Accounts, codes, the skill and your connections. About ⟦guide.setup_minutes⟧ minutes.</span></span></a></li>
 <li><a href="#skill"><span class="n">2</span><span><span class="t">⟦if has_launch_day⟧⟦ld.Day1⟧ · Build⟦else⟧How the workshop works⟦end⟧</span><span class="d">What your assistant asks, what to answer and what you get at each step.</span></span></a></li>
-⟦if has_launch_day⟧<li><a href="#launch"><span class="n">3</span><span><span class="t">⟦ld.Day2⟧ · Launch</span><span class="d">Six steps to a live campaign, launched by your own click.</span></span></a></li>
-⟦end⟧<li><a href="#first"><span class="n">⟦if has_launch_day⟧4⟦else⟧3⟦end⟧</span><span><span class="t">Your first campaign</span><span class="d">The one prompt to paste, plus every step if you run it by hand.</span></span></a></li>
-<li><a href="#more"><span class="n">⟦if has_launch_day⟧5⟦else⟧4⟦end⟧</span><span><span class="t">More playbooks</span><span class="d">Four more use cases, one prompt each. For after your first campaign.</span></span></a></li>
-<li><a href="#stack"><span class="n">⟦if has_launch_day⟧6⟦else⟧5⟦end⟧</span><span><span class="t">Stack and costs</span><span class="d">What is free, what it costs later, and the CSV route if a tool won’t connect.</span></span></a></li>
+<li><a href="#zip"><span class="n">3</span><span><span class="t">What’s in the ZIP</span><span class="d">The 24 skills, the playbooks and the practice files inside the download.</span></span></a></li>
+⟦if has_launch_day⟧<li><a href="#launch"><span class="n">4</span><span><span class="t">⟦ld.Day2⟧ · Launch</span><span class="d">Six steps to a live campaign, launched by your own click.</span></span></a></li>
+⟦end⟧<li><a href="#first"><span class="n">⟦if has_launch_day⟧5⟦else⟧4⟦end⟧</span><span><span class="t">Your first campaign</span><span class="d">The one prompt to paste, plus every step if you run it by hand.</span></span></a></li>
+<li><a href="#more"><span class="n">⟦if has_launch_day⟧6⟦else⟧5⟦end⟧</span><span><span class="t">More playbooks</span><span class="d">Four more use cases, one prompt each. For after your first campaign.</span></span></a></li>
+<li><a href="#stack"><span class="n">⟦if has_launch_day⟧7⟦else⟧6⟦end⟧</span><span><span class="t">Stack and costs</span><span class="d">What is free, what it costs later, and the CSV route if a tool won’t connect.</span></span></a></li>
 </ol>
 </section>
 
@@ -412,7 +415,7 @@ details.more>*:not(summary){margin-top:8px}
 <li>⟦if has_launch_day⟧<b>Usually not needed:</b> the free month, with the workshop code. Only if your lemlist trial ends before your campaign’s last message; the assistant checks that date with you at launch step 4.⟦else⟧<b>At home, not now:</b> the free month, with the workshop code. Skip this ⟦p.during⟧.⟦end⟧
 <details class="more"><summary>How to add the code, the card and the renewal date</summary><p>In lemlist, Settings, then Billing &amp; Users, then Subscription, Manage. Use the coupon button at the top right, enter the code, and pick <b>Multichannel, Monthly</b>.</p>
 <div class="copyrow" style="margin-top:8px"><code id="lm-code">⟦secret.lemlist_code⟧</code><button type="button" data-copy="lm-code">Copy code</button></div>
-<p>⟦if has_launch_day⟧The free trial runs 14 days from sign-up, which usually covers a campaign launched ⟦ld.on_day2⟧. Add the code only if launch step 4 shows the trial ends first.⟦else⟧The free trial runs 14 days from sign-up, so add the code later, when you are ready to launch.⟦end⟧ Applying the code asks for a card. Before you confirm, check that the total shows the code applied, and put the renewal date (one month later) in your calendar. It then renews at about $109 a month plus tax unless you downgrade or cancel under Billing &amp; Users. Code refused, or you’d rather not add a card? Stay on the free trial and launch within it. Gmail and other personal addresses don’t get the trial’s free credits. Already have a lemlist account for your company? Use it and skip the offer, which is for new teams only. What it all costs after the free period: <a href="#stack">⟦if has_launch_day⟧6⟦else⟧5⟦end⟧. Stack and costs</a>.</p></details></li>
+<p>⟦if has_launch_day⟧The free trial runs 14 days from sign-up, which usually covers a campaign launched ⟦ld.on_day2⟧. Add the code only if launch step 4 shows the trial ends first.⟦else⟧The free trial runs 14 days from sign-up, so add the code later, when you are ready to launch.⟦end⟧ Applying the code asks for a card. Before you confirm, check that the total shows the code applied, and put the renewal date (one month later) in your calendar. It then renews at about $109 a month plus tax unless you downgrade or cancel under Billing &amp; Users. Code refused, or you’d rather not add a card? Stay on the free trial and launch within it. Gmail and other personal addresses don’t get the trial’s free credits. Already have a lemlist account for your company? Use it and skip the offer, which is for new teams only. What it all costs after the free period: <a href="#stack">⟦if has_launch_day⟧7⟦else⟧6⟦end⟧. Stack and costs</a>.</p></details></li>
 <li><b>Short on time?</b> Clay comes first. lemlist is only needed for the paused campaign at the end: if it isn’t connected when the assistant asks, answer B and carry on; you connect it at home.</li>
 <li>⟦if has_launch_day⟧⟦ld.Day1⟧: don’t connect a mailbox ⟦p.during⟧, even if lemlist’s onboarding asks (skip that step; ⟦ld.tonight⟧ is optional). ⟦ld.Day2⟧: you connect the work mailbox you already send from (Google or Outlook)⟦if not online⟧ in the room⟦end⟧, with the host. A brand-new address lands in spam.⟦else⟧Don’t connect any mailbox ⟦p.during⟧, even if lemlist’s onboarding asks (skip that step). Only after the paused campaign is checked, connect the work mailbox you already send from (Google or Outlook). A brand-new address lands in spam.⟦end⟧</li>
 </ol>
@@ -460,7 +463,7 @@ details.more>*:not(summary){margin-top:8px}
 <p><b>Codex:</b> start Codex in the folder (<code>cd</code> into it, then <code>codex</code>), trust the folder when asked, run <code>codex mcp login lm</code>, then type <code>set me up</code>.</p>
 </div>
 <p><b>Then, whichever route:</b> open a new chat and type <b>start here</b> (in Claude Code or Codex: <b>set me up</b>). What Claude asks and what to answer: <a href="#skill">2. ⟦if has_launch_day⟧⟦ld.Day1⟧ · Build⟦else⟧How the workshop works⟦end⟧</a>.</p>
-<p class="note">A tool won’t connect? <a href="#csv-route">Use the CSV route</a> (in ⟦if has_launch_day⟧6⟦else⟧5⟦end⟧. Stack and costs).</p>
+<p class="note">A tool won’t connect? <a href="#csv-route">Use the CSV route</a> (in ⟦if has_launch_day⟧7⟦else⟧6⟦end⟧. Stack and costs).</p>
 </div>
 </section>
 
@@ -626,6 +629,22 @@ details.more>*:not(summary){margin-top:8px}
 <p class="note">Asked to approve a launch, a start, a send, a resume, a mailbox connection or a purchase? Click Deny. Launched by mistake? Pause the campaign in lemlist at once and tell ⟦host.first⟧, the host⟦if online⟧, in the session chat⟦end⟧.</p>
 </section>
 
+<div class="pager"><a class="btn ghost" href="#setup">← Back</a><a class="btn next" href="#zip">Next: 3. What’s in the ZIP →</a></div>
+</section>
+<!-- ================= WHAT'S IN THE ZIP ================= -->
+<section class="tab" id="tab-zip" data-tab="zip" role="tabpanel" aria-labelledby="t-zip" hidden>
+<div class="purpose"><p class="eyebrow">What this is for</p><p>See what you download in <code>gtm-start.zip</code>. Nothing to do here: <code>start here</code> uses it all for you.</p></div>
+
+<section class="panel" aria-labelledby="zip-h">
+<h2 id="zip-h">Four parts</h2>
+<div class="facts">
+  <div class="fact"><b>24 skills</b><span><code>gtm-start</code> runs the path when you type <code>start here</code> and calls the other 23. Listed below.</span></div>
+  <div class="fact"><b>6 playbooks</b><span>Your first campaign⟦if has_launch_day⟧, launch and learn⟦end⟧ and the use cases in tab ⟦if has_launch_day⟧6⟦else⟧5⟦end⟧.</span></div>
+  <div class="fact"><b>Practice files</b><span>Made-up companies and leads, so a test run never touches real people.</span></div>
+  <div class="fact"><b>Workshop settings</b><span><code>event.md</code>: the dates and links for this workshop. No codes or passwords: those stay on this page.</span></div>
+</div>
+</section>
+
 <section class="panel" aria-labelledby="skills">
 <h2 id="skills">Inside the ZIP: 24 skills</h2>
 <p>You never call them by name. <code>start here</code> runs the guide, and the guide picks the right skill at each step.</p>
@@ -639,7 +658,7 @@ details.more>*:not(summary){margin-top:8px}
 <p class="muted small">The full workspace has 48 skills in Claude Code (38 in Codex), with more for CRM and HubSpot: <a href="https://github.com/grolinjacq/revenue-engine-skills/blob/main/SKILLS.md" target="_blank" rel="noopener">see the list on GitHub</a>.</p>
 </section>
 
-<div class="pager"><a class="btn ghost" href="#setup">← Back</a>⟦if has_launch_day⟧<a class="btn next" href="#launch">Next: 3. ⟦ld.Day2⟧ · Launch →</a>⟦else⟧<a class="btn next" href="#first">Next: ⟦if has_launch_day⟧4⟦else⟧3⟦end⟧. Your first campaign →</a>⟦end⟧</div>
+<div class="pager"><a class="btn ghost" href="#skill">← Back</a>⟦if has_launch_day⟧<a class="btn next" href="#launch">Next: 4. ⟦ld.Day2⟧ · Launch →</a>⟦else⟧<a class="btn next" href="#first">Next: 4. Your first campaign →</a>⟦end⟧</div>
 </section>⟦if has_launch_day⟧
 <!-- ================= DAY 2: LAUNCH (two-day format only) ================= -->
 <section class="tab" id="tab-launch" data-tab="launch" role="tabpanel" aria-labelledby="t-launch" hidden>
@@ -702,7 +721,7 @@ details.more>*:not(summary){margin-top:8px}
 <p class="note">Not ready today? The assistant gives you a launch-by date and what’s left; come back any time with your files and type <code>resume</code>. Asked to approve a launch, a start, a resume, a send, a mailbox connection or a purchase? Click Deny: launching is always your own click in lemlist.</p>
 </section>
 
-<div class="pager"><a class="btn ghost" href="#skill">← Back</a><a class="btn next" href="#first">Next: ⟦if has_launch_day⟧4⟦else⟧3⟦end⟧. Your first campaign →</a></div>
+<div class="pager"><a class="btn ghost" href="#zip">← Back</a><a class="btn next" href="#first">Next: ⟦if has_launch_day⟧5⟦else⟧4⟦end⟧. Your first campaign →</a></div>
 </section>⟦end⟧
 
 <!-- ================= TAB 3: FIRST CAMPAIGN ================= -->
@@ -933,7 +952,7 @@ Don't change anything in the CRM. Tell me how many rows you removed, for each re
 
 </section></div></details>
 </div>
-<div class="pager"><a class="btn ghost" href="#⟦if has_launch_day⟧launch⟦else⟧skill⟦end⟧">← Back</a><a class="btn next" href="#more">Next: ⟦if has_launch_day⟧5⟦else⟧4⟦end⟧. More playbooks →</a></div>
+<div class="pager"><a class="btn ghost" href="#⟦if has_launch_day⟧launch⟦else⟧zip⟦end⟧">← Back</a><a class="btn next" href="#more">Next: ⟦if has_launch_day⟧6⟦else⟧5⟦end⟧. More playbooks →</a></div>
 </section>
 
 <!-- ================= TAB 4: MORE PLAYBOOKS ================= -->
@@ -1400,7 +1419,7 @@ Use a different fact in every note. Then check them against a quality list and f
   <p class="soon">Event outreach (speakers and exhibitors before and after a conference), reply handling with CRM clean-up, and inbound lead routing. Same format: one prompt each.</p>
 </section>
 </div>
-<div class="pager"><a class="btn ghost" href="#first">← Back</a><a class="btn next" href="#stack">Next: ⟦if has_launch_day⟧6⟦else⟧5⟦end⟧. Stack and costs →</a></div>
+<div class="pager"><a class="btn ghost" href="#first">← Back</a><a class="btn next" href="#stack">Next: ⟦if has_launch_day⟧7⟦else⟧6⟦end⟧. Stack and costs →</a></div>
 </section>
 
 <!-- ================= TAB 5: STACK AND COSTS ================= -->
@@ -1543,7 +1562,7 @@ Use a different fact in every note. Then check them against a quality list and f
 <script>
 (function(){
   /* Tabs, driven by the URL hash so the browser back button works */
-  var TABS=['start','setup','skill',⟦if has_launch_day⟧'launch',⟦end⟧'first','more','stack'];
+  var TABS=['start','setup','skill','zip',⟦if has_launch_day⟧'launch',⟦end⟧'first','more','stack'];
   var panels={}, links={};
   TABS.forEach(function(t){panels[t]=document.getElementById('tab-'+t);links[t]=document.getElementById('t-'+t);});
   var current=null;
