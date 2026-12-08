@@ -121,7 +121,7 @@ Two people per company gives up to 30 leads, and about 20 to 24 after the clean-
 ```
 
 Prompt: Using Clay, at each approved company find up to 2 people with the persona titles: [PASTE PERSONA BLOCK]. Find their work email and LinkedIn URL.
-If Clay finds nobody at a company (common for clinics, shops and family firms whose buyers aren't on LinkedIn): look for the decision-maker for its size (up to 10 people the owner, up to 50 the founder or managing director) on its team or about page, imprint or a public registry, keep a name only with the URL of the page that names them, and get the email from Clay by name and company domain; never guess an email and never use info@ or contact@. For these people, end the first message with "Are you the right person for [problem], or is it someone else on your team?"
+If Clay finds nobody at a company (common for clinics, shops and family firms whose buyers aren't on LinkedIn): look for the decision-maker for its size (up to 10 people the owner, up to 50 the founder or managing director) on its team or about page, imprint or a public registry, keep a name only with the URL of the page that names them (open every one to check), and get the email from Clay by name and company domain; keep only an email on the company's own domain, never guess one and never use info@ or contact@. Add the columns role_source (clay or web), role_source_url and m1_question; for web people, m1_question is "Are you the right person for [problem], or is it someone else on your team?" and it closes the first message.
 Before spending any credits, tell me how many you'll use and wait for my "go".
 Give me a CSV with these columns: email, first_name, last_name, job_title, company_name, company_domain, linkedin_url, country, employees, industry, personalization (one true, specific fact about the company with a source, or blank).
 ```
@@ -131,7 +131,7 @@ Clay not connected? Do it in the Clay app
 - First delete from your Clay table every company you removed, every customer and every company in dnc.csv (or select only the approved rows). Run the next steps only on those rows.
 - In your company table: add Find People at this company, with the persona titles (English and local).
 - Enrich: Work Email, then LinkedIn profile.
-- Nobody found at a company? Add a Claygent column that returns the owner or managing director's name, title and the URL of the page that names them, open a few of those URLs to check, then run the work email waterfall on full name + company domain.
+- Nobody found at a company? Add a Claygent column with this prompt: "Find the full name and job title of the owner, founder or managing director of /Company Name (/Company Domain). Use only public pages: the company's team, about or imprint page, a public company registry, a press article or a conference speaker page. Return the name, the title and the exact URL of the page that names them, or blank if no page does." Open every URL it returns and keep only names you see there. Then run the work email waterfall on full name + company domain, and keep only emails on the company's domain.
 - Export the CSV and paste it into the chat: "Here's my Clay export. Put it in the column format from step 4."
 Check your Clay credits first. A found email costs credits.
 
