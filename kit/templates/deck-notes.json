@@ -62,9 +62,9 @@
  ],
  "people-chat": [
   "At most one person per company: the CFO or Head of Finance. Real people, public B2B profiles. ⟦d.people⟧ found for ⟦d.companies⟧ companies.",
-  "LinkedIn only for this demo: in your own chat, approving the companies table starts the people and email lookup. Claude also skips anyone already in a lemlist campaign, plus past no's and opt-outs.",
+  "⟦if d.has_emails⟧The same step finds each person's work email in Clay, with no extra question: ⟦d.emails⟧ of ⟦d.people⟧ found here⟦if run.credits_spent_people⟧ (about ⟦run.credits_spent_people⟧ Clay credits for this demo run; in your own chat this step is sized to the workshop credits)⟦end⟧. No email found? That person waits in pending.csv and stays out of the campaign. Claude also skips anyone already in a lemlist campaign, plus past no's and opt-outs.⟦else⟧LinkedIn only for this demo: in your own chat, approving the companies table starts the people and email lookup. Claude also skips anyone already in a lemlist campaign, plus past no's and opt-outs.⟦end⟧",
   "Before any launch: open 5 of these by hand and check they are real and right.",
-  "~1:30. Real people, shown as first name and surname initial; the sender name ⟦demo.sender⟧ is made up. No emails collected, nothing sent; ⟦run.cleanup_note⟧ Please no screenshots of this view.",
+  "~1:30. Real people, shown as first name and surname initial; the sender name ⟦demo.sender⟧ is made up. ⟦if d.has_emails⟧Work emails are in Clay and the lemlist draft only, never on this page. Nothing sent;⟦else⟧No emails collected, nothing sent;⟦end⟧ ⟦run.cleanup_note⟧ Please no screenshots of this view.",
   "No CRM? Skip that check: Claude dedupes against your own list."
  ],
  "campaign-chat": [
