@@ -26,10 +26,10 @@ The `help` command (the list of commands) is not a `help` gate. With `list` at 0
 
 ## The line
 
-One line, just above the closing line (the closing line stays last). It is not counted in the 150 words, like a gate or a count. Never put it in a message that asks for a typed go (`go, create paused, N leads`), in a `stop`, wrap-up or day-1 handover message, or in place of the step's question.
+One line, the first line of the message, before the step's content, so it is the first thing they see (the closing line still stays last). It is not counted in the 150 words, like a gate or a count. Never put it in a message that asks for a typed go (`go, create paused, N leads`), in a `stop`, wrap-up or day-1 handover message, or in place of the step's question.
 
 - Claude Code (workspace, macOS or Linux): open the form for them, so all they do is press Send. Say `📍 Opening your check-in for the host: press Send in the browser tab, then come back here.` and run `open "<URL>"` (macOS) or `xdg-open "<URL>"` (Linux) as its own command. If the command fails or is refused, or on Windows, show the terminal line below instead. In a `where am I` repeat, show the line, never open it.
-- claude.ai chat and the Codex app: `📍 Tell your host where you are: [one tap, then press Send](URL)`
+- claude.ai chat and the Codex app: `📍 **Your host is following the room live: [tap here, then press Send](URL)** (5 seconds)`
 - Codex or Claude Code in a terminal, when the form can't be opened for them: `📍 Tell your host where you are (open, then press Send):` then the bare URL on the next line.
 
 The form opens with everything already filled in (startup, step, count): the attendee only presses Send.
