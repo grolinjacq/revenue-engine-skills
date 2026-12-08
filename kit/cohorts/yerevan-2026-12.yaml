@@ -17,7 +17,7 @@ event:
   partner_line: Plug and Play
 contact: {audience: the founders}   # optional first: <organiser first name> for the host message
 links: {}
-release: {tag: yerevan-2026-12-v4}
+release: {tag: yerevan-2026-12-v5}
 engine:
   event: GTM Outbound Sprint, From 0 to Campaign Launched. Plug and Play, Yerevan, in person, 2 sessions of 90 minutes, Tue 8 and Wed 9 Dec 2026
   host: Plug and Play
