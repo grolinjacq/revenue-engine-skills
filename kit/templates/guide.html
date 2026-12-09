@@ -301,13 +301,13 @@ details.more>*:not(summary){margin-top:8px}
 <h1>⟦event.title⟧</h1>
 <p class="lead">⟦if prework⟧Before ⟦t.start⟧: do tab 1, Set up (about ⟦guide.setup_minutes⟧ minutes), so the session goes to your own prospect list. After the demo, come back here and type start here.⟦else⟧Everything for ⟦if has_launch_day⟧⟦if same_day⟧both sessions⟦else⟧both days⟦end⟧⟦else⟧today’s workshop⟦end⟧, in the order you need it.⟦end⟧ For this ⟦guide.group_word⟧ only: please don’t share this page or its links publicly.</p>
 </div>
-<section class="strip" aria-label="Session details">
+⟦if strip⟧<section class="strip" aria-label="Session details">
 ⟦if show.when⟧<div><p class="k">When</p><p class="v">⟦when.guide⟧</p></div>
 ⟦end⟧⟦if show.where⟧⟦if venue.guide⟧<div><p class="k">Where</p><p class="v">⟦venue.guide⟧</p></div>
 ⟦end⟧⟦end⟧⟦if not online⟧⟦if secret.wifi⟧<div><p class="k">WiFi</p><p class="v">⟦secret.wifi⟧</p></div>
 ⟦end⟧⟦end⟧<div><p class="k">Help</p><p class="v">⟦p.Ask⟧⟦if links.question_board⟧, or on the <a href="⟦links.question_board⟧" target="_blank" rel="noopener">question board</a>⟦end⟧</p></div>
 </section>
-</header>
+⟦end⟧</header>
 </div>
 
 <nav class="tabbar" aria-label="Guide sections">

@@ -328,6 +328,9 @@ def build_context(cfg, secrets, market, home, data, run, missing):
     c["when"] = {"guide": guide_when, "deck": deck_when}
     c["venue"] = {"guide": cfg.get("venue") or "", "deck": cfg.get("venue_deck") or ("Online" if online else cfg.get("city") or "In person")}
     c["secret"] = secrets
+    # header strip (Geoffrey, 9 Dec 2026): shown only when it has session details; a strip with "Help" alone is dropped
+    sh = cfg.get("show", {})
+    c["strip"] = bool(sh.get("when") or (sh.get("where") and c["venue"]["guide"]) or (not online and secrets.get("wifi")))
     c["m"] = dict(market)
     if cfg.get("demo", {}).get("deck_note"):
         c["m"]["deck_note"] = cfg["demo"]["deck_note"]
