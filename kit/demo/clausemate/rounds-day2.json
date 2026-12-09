@@ -120,7 +120,7 @@
      "cls": "later",
      "via": "LinkedIn · after message 1",
      "quote": "Budget is closed until next quarter.",
-     "do": "A short thanks, then decide: end their sequence or let it run."
+     "do": "A short thanks that says when you'll follow up, then decide: end their sequence or let it run."
     }
    ]
   },
@@ -214,7 +214,7 @@
      "kind": "Not now",
      "cls": "later",
      "quote": "Budget is closed until next quarter.",
-     "draft": "Thanks for telling me, that helps."
+     "draft": "Thanks for telling me, that helps. I'll check back next quarter, once budgets reopen."
     }
    ],
    "foot": "The stop gets no draft: a no gets no answer. Check every fact before you send."
