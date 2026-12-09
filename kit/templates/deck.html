@@ -339,7 +339,7 @@ html body #chat:has(.composer){padding-bottom:3.6rem}
 <div id="progress"></div>
 <div id="notes" hidden></div>
 <div id="help" hidden></div>
-<div id="ctls"><button class="ctl" id="bReset" type="button" aria-label="Reset the demo to the start" title="Reset the demo to the start">↺ Reset</button><button class="ctl" id="bPrev" type="button" aria-label="Previous">←</button><button class="ctl" id="bNotes" type="button" aria-label="Speaker notes">Notes</button><button class="ctl" id="bNext" type="button" aria-label="Next">→</button></div>
+<div id="ctls"><button class="ctl" id="bReset" type="button" aria-label="Reset the demo to the start" title="Reset the demo to the start">↺ Reset</button>⟦if has_launch_day⟧<button class="ctl" id="bDay2" type="button" aria-label="Jump to ⟦ld.Day2⟧" title="Jump to the start of ⟦ld.Day2⟧">⟦ld.Day2⟧</button>⟦end⟧<button class="ctl" id="bPrev" type="button" aria-label="Previous">←</button><button class="ctl" id="bNotes" type="button" aria-label="Speaker notes">Notes</button><button class="ctl" id="bNext" type="button" aria-label="Next">→</button></div>
 
 <!-- ================= SLIDES ================= -->
 <template data-slide="cover"><section class="dark">
@@ -921,6 +921,7 @@ html body #chat:has(.composer){padding-bottom:3.6rem}
   document.getElementById("bPrev").addEventListener("click",function(e){ e.currentTarget.blur(); prev(); });
   document.getElementById("bNext").addEventListener("click",function(e){ e.currentTarget.blur(); next(); });
   document.getElementById("bNotes").addEventListener("click",function(e){ e.currentTarget.blur(); toggleNotes(); });
+  var bD2=document.getElementById("bDay2"); if(bD2) bD2.addEventListener("click",function(e){ e.currentTarget.blur(); var i=STOPS.indexOf("d2-cover"); if(i>=0) go(i); });
   document.getElementById("bReset").addEventListener("click",function(e){ e.currentTarget.blur(); ROUNDS.forEach(function(q){ resetRound(q); }); var n=document.getElementById("notes"); if(!n.hidden) toggleNotes(); go(0); });
   window.addEventListener("resize",fitDeck);
   var h=(location.hash||"").slice(1), i0=STOPS.indexOf(h); if(i0>0) at=i0;
