@@ -163,7 +163,7 @@
  "answer-chat": [
   "⟦if has_d2_replay⟧~1:30. Still the same daily check: in a real chat it carries on by itself, one reply per message, each ending 'A: I sent it; B: change it'. The replay shows the three side by side. Drafts only: the founder sends each one.⟦end⟧",
   "⟦if has_d2_replay⟧Interested: answer the question asked, then one easy next step. Objection: agree with what is true, one line on the difference, no pushing. Claude writes only from the founder's files: check every fact before sending.⟦end⟧",
-  "⟦if has_d2_replay⟧Not now is not a no: a short thanks, then the founder chooses to end that lead's sequence (go, end <name>: lemlist shows what it will do, they confirm, it cannot be undone) or let it run. A real no gets no answer at all. If the room picks B at a question, the replay writes nothing to lemlist, as in a real chat; the result screen still shows answer A.⟦end⟧",
+  "⟦if has_d2_replay⟧Not now is not a no: a short thanks that says when you'll follow up (the time they gave, else in a few months), then the founder chooses to end that lead's sequence (go, end <name>: lemlist shows what it will do, they confirm, it cannot be undone) or let it run. A real no gets no answer at all. If the room picks B at a question, the replay writes nothing to lemlist, as in a real chat; the result screen still shows answer A.⟦end⟧",
   "⟦if has_d2_replay⟧Every daily check ends the same way: download the updated files. A new chat keeps nothing, and tomorrow's check needs dnc.csv and daily-log.md.⟦end⟧"
  ],
  "review-chat": [
@@ -186,6 +186,6 @@
   "⟦if has_launch_day⟧lemlist's A/B: set before any leads are in, 50/50 split, judged on replies (https://help.lemlist.com/en/articles/4494106-how-to-a-b-test-a-sequence-step). Our campaigns already have leads, so the room test uses host-assigned groups instead.⟦end⟧"
  ],
  "d2-t-iterate": [
-  "⟦if has_launch_day⟧Backup. List, then copy, then ask, then channel. Decision rule written before the results.⟦end⟧"
+  "⟦if has_launch_day⟧Backup. List (who you target), then message (what you say), then ask (the next step you propose), then channel. Decision rule written before the results.⟦end⟧"
  ]
 }
