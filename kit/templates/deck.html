@@ -291,10 +291,13 @@ td.yes{color:var(--good);font-weight:600}
 .rrow small{display:block;color:var(--muted);font-size:var(--t-cap);margin-top:.25rem}
 .rq{margin:0;font-size:var(--t-sub);font-style:italic}
 .rdo{margin:0;font-weight:600}
-.badge.k-stop{background:var(--ink)}
-.badge.k-hot{background:var(--violet)}
-.badge.k-ask{background:var(--violet-050);color:var(--ink)}
-.badge.k-later{background:var(--warn-soft);color:var(--ink)}
+/* reply badges: every pair is 4.5:1 or better in light and dark, and each pill has an edge against the row */
+.badge[class*="k-"]{font-size:.8rem;font-weight:700;box-shadow:inset 0 0 0 1.5px var(--kb,transparent)}
+.badge.k-stop{background:var(--ink);color:var(--surface)}
+.badge.k-hot{background:var(--violet-700);color:#fff}
+#chat .badge.k-hot{background:#A9502F}
+.badge.k-ask{background:var(--violet-050);color:var(--ink);--kb:var(--vt)}
+.badge.k-later{background:var(--surface);color:var(--ink);--kb:var(--muted)}
 pre.draft{margin:0;font-family:var(--font);font-size:.95rem;line-height:1.45;white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:.7rem;padding:.7rem .9rem}
 .card.tight{padding:.8rem 1.2rem;gap:.45rem}
 .card.tight h3{margin:0}
@@ -339,7 +342,7 @@ html body #chat:has(.composer){padding-bottom:3.6rem}
 <div id="progress"></div>
 <div id="notes" hidden></div>
 <div id="help" hidden></div>
-<div id="ctls"><button class="ctl" id="bReset" type="button" aria-label="Reset the demo to the start" title="Reset the demo to the start">↺ Reset</button><button class="ctl" id="bPrev" type="button" aria-label="Previous">←</button><button class="ctl" id="bNotes" type="button" aria-label="Speaker notes">Notes</button><button class="ctl" id="bNext" type="button" aria-label="Next">→</button></div>
+<div id="ctls"><button class="ctl" id="bReset" type="button" aria-label="Reset the demo to the start" title="Reset the demo to the start">↺ Reset</button>⟦if has_launch_day⟧<button class="ctl" id="bDay2" type="button" aria-label="Jump to ⟦ld.Day2⟧" title="Jump to the start of ⟦ld.Day2⟧">⟦ld.Day2⟧</button>⟦end⟧<button class="ctl" id="bPrev" type="button" aria-label="Previous">←</button><button class="ctl" id="bNotes" type="button" aria-label="Speaker notes">Notes</button><button class="ctl" id="bNext" type="button" aria-label="Next">→</button></div>
 
 <!-- ================= SLIDES ================= -->
 <template data-slide="cover"><section class="dark">
@@ -696,7 +699,7 @@ html body #chat:has(.composer){padding-bottom:3.6rem}
 <h2>Change one thing per cycle.</h2>
 <div class="flow" style="margin-top:64px">
 <div class="node"><p class="t">List</p></div><div class="conn"></div>
-<div class="node"><p class="t">Copy</p></div><div class="conn"></div>
+<div class="node"><p class="t">Message</p></div><div class="conn"></div>
 <div class="node"><p class="t">Ask</p></div><div class="conn"></div>
 <div class="node"><p class="t">Channel</p></div>
 </div>
@@ -921,6 +924,7 @@ html body #chat:has(.composer){padding-bottom:3.6rem}
   document.getElementById("bPrev").addEventListener("click",function(e){ e.currentTarget.blur(); prev(); });
   document.getElementById("bNext").addEventListener("click",function(e){ e.currentTarget.blur(); next(); });
   document.getElementById("bNotes").addEventListener("click",function(e){ e.currentTarget.blur(); toggleNotes(); });
+  var bD2=document.getElementById("bDay2"); if(bD2) bD2.addEventListener("click",function(e){ e.currentTarget.blur(); var i=STOPS.indexOf("d2-cover"); if(i>=0) go(i); });
   document.getElementById("bReset").addEventListener("click",function(e){ e.currentTarget.blur(); ROUNDS.forEach(function(q){ resetRound(q); }); var n=document.getElementById("notes"); if(!n.hidden) toggleNotes(); go(0); });
   window.addEventListener("resize",fitDeck);
   var h=(location.hash||"").slice(1), i0=STOPS.indexOf(h); if(i0>0) at=i0;
