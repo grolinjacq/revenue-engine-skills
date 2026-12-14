@@ -62,6 +62,15 @@ b,strong{font-weight:600}
 .tabbar .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-top:10px;padding-bottom:10px;-webkit-overflow-scrolling:touch}
 .tabbar .wrap::-webkit-scrollbar{display:none}
 .tabbar a{flex:none;white-space:nowrap;text-decoration:none;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:600}
+.setfold>summary{cursor:pointer;list-style:none}
+.setfold>summary::-webkit-details-marker{display:none}
+.setfold>summary h2{margin-bottom:4px}
+.setfold>summary h2::after{content:" ▸";color:var(--muted);font-size:.8em}
+.setfold[open]>summary h2::after{content:" ▾"}
+.setfold-hint{display:inline-block;color:var(--accent-text);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:600;margin-bottom:8px}
+.setstep{scroll-margin-top:72px}
+.setfold[open] .setfold-hint{display:none}
+.tabbar .tabsep{flex:none;align-self:center;white-space:nowrap;font-size:12.5px;font-weight:600;color:var(--muted);padding:0 2px 0 10px;border-left:1px solid var(--line);margin-left:4px}
 .tabbar a[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#FFFFFF}
 .tabbar a:focus-visible,.btn:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,.toc a:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px}
 
@@ -299,7 +308,7 @@ details.more>*:not(summary){margin-top:8px}
 <div>
 <p class="eyebrow">⟦event.eyebrow⟧</p>
 <h1>⟦event.title⟧</h1>
-<p class="lead">⟦if prework⟧Before ⟦t.start⟧: do tab 1, Set up (about ⟦guide.setup_minutes⟧ minutes), so the session goes to your own prospect list. After the demo, come back here and type start here.⟦else⟧Everything for ⟦if has_launch_day⟧⟦if same_day⟧both sessions⟦else⟧both days⟦end⟧⟦else⟧today’s workshop⟦end⟧, in the order you need it.⟦end⟧ For this ⟦guide.group_word⟧ only: please don’t share this page or its links publicly.</p>
+<p class="lead">⟦if prework⟧Before ⟦t.start⟧: do <a href="#s1">Set up, step 1</a> only (add the skill, a few minutes). Don’t type start here yet: after the demo, type it in a new chat, and Claude walks you through Clay and lemlist.⟦else⟧Do one thing here: <a href="#s1">Set up, step 1</a>. Then follow Claude in your chat: it tells you when to come back for a link or a code. Everything else on this page is reference.⟦end⟧ For this ⟦guide.group_word⟧ only: please don’t share this page or its links publicly.</p>
 </div>
 ⟦if strip⟧<section class="strip" aria-label="Session details">
 ⟦if show.when⟧<div><p class="k">When</p><p class="v">⟦when.guide⟧</p></div>
@@ -314,12 +323,13 @@ details.more>*:not(summary){margin-top:8px}
 <div class="wrap" role="tablist">
 <a href="#start" role="tab" id="t-start" aria-controls="tab-start" aria-selected="true">Start here</a>
 <a href="#setup" role="tab" id="t-setup" aria-controls="tab-setup" aria-selected="false">1. Set up</a>
-<a href="#skill" role="tab" id="t-skill" aria-controls="tab-skill" aria-selected="false">2. ⟦if has_launch_day⟧⟦ld.Day1⟧ · Build⟦else⟧How the workshop works⟦end⟧</a>
-<a href="#zip" role="tab" id="t-zip" aria-controls="tab-zip" aria-selected="false">3. What’s in the ZIP</a>
-⟦if has_launch_day⟧<a href="#launch" role="tab" id="t-launch" aria-controls="tab-launch" aria-selected="false">4. ⟦ld.Day2⟧ · Launch</a>
-⟦end⟧<a href="#first" role="tab" id="t-first" aria-controls="tab-first" aria-selected="false">⟦if has_launch_day⟧5⟦else⟧4⟦end⟧. Your first campaign</a>
-<a href="#more" role="tab" id="t-more" aria-controls="tab-more" aria-selected="false">⟦if has_launch_day⟧6⟦else⟧5⟦end⟧. More playbooks</a>
-<a href="#stack" role="tab" id="t-stack" aria-controls="tab-stack" aria-selected="false">⟦if has_launch_day⟧7⟦else⟧6⟦end⟧. Stack and costs</a>
+<span class="tabsep" aria-hidden="true">Reference and FAQ:</span>
+<a href="#skill" role="tab" id="t-skill" aria-controls="tab-skill" aria-selected="false">⟦if has_launch_day⟧⟦ld.Day1⟧ · Build⟦else⟧How the workshop works⟦end⟧</a>
+<a href="#zip" role="tab" id="t-zip" aria-controls="tab-zip" aria-selected="false">What’s in the ZIP</a>
+⟦if has_launch_day⟧<a href="#launch" role="tab" id="t-launch" aria-controls="tab-launch" aria-selected="false">⟦ld.Day2⟧ · Launch</a>
+⟦end⟧<a href="#first" role="tab" id="t-first" aria-controls="tab-first" aria-selected="false">Your first campaign</a>
+<a href="#more" role="tab" id="t-more" aria-controls="tab-more" aria-selected="false">More playbooks</a>
+<a href="#stack" role="tab" id="t-stack" aria-controls="tab-stack" aria-selected="false">Stack and costs</a>
 </div>
 </nav>
 
@@ -327,7 +337,17 @@ details.more>*:not(summary){margin-top:8px}
 
 <!-- ================= TAB 0: START HERE ================= -->
 <section class="tab" id="tab-start" data-tab="start" role="tabpanel" aria-labelledby="t-start">
-<div class="purpose"><p class="eyebrow">What this is for</p><p>Your map: what you will build today and what each tab holds.</p></div>
+<div class="purpose"><p class="eyebrow">What this is for</p><p>Your map: what you will build today, and the one thing to do on this page.</p></div>
+
+<section class="panel" aria-labelledby="follow-h">
+<h2 id="follow-h">Follow Claude, not this page</h2>
+<ol>
+<li><b>Now:</b> <a href="#s1">Set up, step 1</a>. Add the skill (the ZIP)⟦if prework⟧. Type <b>start here</b> in a new chat only in the session, after the demo.⟦else⟧ and type <b>start here</b> in a new chat.⟦end⟧</li>
+<li><b>Then:</b> answer Claude, one question at a time. When it needs your Clay or lemlist account, it sends you to Set up, step 2 or 3, for the link or the code. Come back only then.</li>
+</ol>
+<p class="note">Don’t work ahead on this page: doing steps in parallel is how setups break. The tabs after Set up are reference and FAQ, for questions and for after the session. Claude didn’t send you to Clay after the questions about your company? Open <a href="#s2">Set up, step 2</a> yourself, or ask ⟦host.first⟧.</p>
+<a class="btn" href="#s1">Go to Set up, step 1</a>
+</section>
 
 <section class="panel" aria-labelledby="map-h">
 <h2 id="map-h">What you build today</h2>
@@ -344,14 +364,18 @@ details.more>*:not(summary){margin-top:8px}
 <section class="panel" aria-labelledby="toc-h">
 <h2 id="toc-h">What’s in this guide</h2>
 <ol class="toc">
-<li><a href="#setup"><span class="n">1</span><span><span class="t">Set up</span><span class="d">Accounts, codes, the skill and your connections. About ⟦guide.setup_minutes⟧ minutes.</span></span></a></li>
-<li><a href="#skill"><span class="n">2</span><span><span class="t">⟦if has_launch_day⟧⟦ld.Day1⟧ · Build⟦else⟧How the workshop works⟦end⟧</span><span class="d">What your assistant asks, what to answer and what you get at each step.</span></span></a></li>
-<li><a href="#zip"><span class="n">3</span><span><span class="t">What’s in the ZIP</span><span class="d">The 24 skills, the playbooks and the practice files inside the download.</span></span></a></li>
-⟦if has_launch_day⟧<li><a href="#launch"><span class="n">4</span><span><span class="t">⟦ld.Day2⟧ · Launch</span><span class="d">Six steps to a live campaign, launched by your own click.</span></span></a></li>
-⟦end⟧<li><a href="#first"><span class="n">⟦if has_launch_day⟧5⟦else⟧4⟦end⟧</span><span><span class="t">Your first campaign</span><span class="d">The one prompt to paste, plus every step if you run it by hand.</span></span></a></li>
-<li><a href="#more"><span class="n">⟦if has_launch_day⟧6⟦else⟧5⟦end⟧</span><span><span class="t">More playbooks</span><span class="d">Four more use cases, one prompt each. For after your first campaign.</span></span></a></li>
-<li><a href="#stack"><span class="n">⟦if has_launch_day⟧7⟦else⟧6⟦end⟧</span><span><span class="t">Stack and costs</span><span class="d">What is free and what it costs later.</span></span></a></li>
+<li><a href="#setup"><span class="n">1</span><span><span class="t">Set up</span><span class="d">The skill first, then it walks you through Clay and lemlist with the codes.⟦if prework⟧ Before the session: only the skill, a few minutes.⟦else⟧ About ⟦guide.setup_minutes⟧ minutes.⟦end⟧</span></span></a></li>
 </ol>
+<details class="more"><summary>Reference and FAQ (not needed during the session)</summary>
+<ol class="toc">
+<li><a href="#skill"><span class="n">i</span><span><span class="t">⟦if has_launch_day⟧⟦ld.Day1⟧ · Build⟦else⟧How the workshop works⟦end⟧</span><span class="d">What your assistant asks, what to answer and what you get at each step.</span></span></a></li>
+<li><a href="#zip"><span class="n">i</span><span><span class="t">What’s in the ZIP</span><span class="d">The 24 skills, the playbooks and the practice files inside the download.</span></span></a></li>
+⟦if has_launch_day⟧<li><a href="#launch"><span class="n">i</span><span><span class="t">⟦ld.Day2⟧ · Launch</span><span class="d">Six steps to a live campaign, launched by your own click.</span></span></a></li>
+⟦end⟧<li><a href="#first"><span class="n">i</span><span><span class="t">Your first campaign</span><span class="d">The steps Claude runs, and how to run them by hand without the skill.</span></span></a></li>
+<li><a href="#more"><span class="n">i</span><span><span class="t">More playbooks</span><span class="d">Four more use cases, one prompt each. For after your first campaign.</span></span></a></li>
+<li><a href="#stack"><span class="n">i</span><span><span class="t">Stack and costs</span><span class="d">What is free and what it costs later.</span></span></a></li>
+</ol>
+</details>
 </section>
 
 <p class="stuck">⟦if online⟧Stuck? Write in the session chat: ⟦host.first⟧, the host, helps you there.⟦else⟧Stuck? Raise a hand: ⟦host.first⟧, the host, comes to you.⟦end⟧</p>
@@ -362,7 +386,7 @@ details.more>*:not(summary){margin-top:8px}
 
 <!-- ================= TAB 1: SET UP ================= -->
 <section class="tab" id="tab-setup" data-tab="setup" role="tabpanel" aria-labelledby="t-setup" hidden>
-<div class="purpose"><p class="eyebrow">What this is for</p><p>Get every account and connection working in about ⟦guide.setup_minutes⟧ minutes: Clay and lemlist with the workshop codes, then the skill, then type <b>start here</b>.</p></div>
+<div class="purpose"><p class="eyebrow">What this is for</p><p>⟦if prework⟧Before the session: step 1 only, add the skill (a few minutes). In the session, after the demo, type <b>start here</b>: the skill walks you through⟦else⟧Get set up in about ⟦guide.setup_minutes⟧ minutes. First the skill (the ZIP), then type <b>start here</b>: the skill walks you through⟦end⟧ creating, signing in to and connecting Clay and lemlist with the workshop codes. Steps 2 and 3 below hold the links and codes it sends you to.</p></div>
 
 <section class="panel" aria-labelledby="bring">
 <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap"><h2 id="bring">Your checklist</h2><span class="count" id="count">0 of 9 done</span></div>
@@ -371,9 +395,9 @@ details.more>*:not(summary){margin-top:8px}
 <li><label><input type="checkbox" id="c2"><span>Optional: notes on your ideal customer from an earlier session (a photo is fine)</span></label></li>
 <li><label><input type="checkbox" id="c3"><span>Access to your work email inbox, on your company domain, if you have one</span></label></li>
 <li><label><input type="checkbox" id="c4"><span>Signed in to your AI assistant on your laptop: Claude, or ChatGPT through Codex. A free plan should be enough.</span></label></li>
-<li><label><input type="checkbox" id="c5"><span>Clay account created with the link below (step 1)</span></label></li>
-<li><label><input type="checkbox" id="c9"><span>lemlist account created with the ⟦offers.lemlist_via⟧ link (step 2), team name noted</span></label></li>
-<li><label><input type="checkbox" id="c8"><span>Skill uploaded, Clay and lemlist connected (step 3)</span></label></li>
+<li><label><input type="checkbox" id="c8"><span>Skill added⟦if prework⟧ (step 1); <b>start here</b> typed after the demo⟦else⟧ and <b>start here</b> typed (step 1)⟦end⟧</span></label></li>
+<li><label><input type="checkbox" id="c5"><span>When Claude asks: Clay account created with the link below, then connected (step 2)</span></label></li>
+<li><label><input type="checkbox" id="c9"><span>When Claude asks, after Clay: lemlist account created with the ⟦offers.lemlist_via⟧ link, then connected (step 3)</span></label></li>
 <li><label><input type="checkbox" id="c7"><span>Optional, can wait until home: Chrome with the <a href="https://chromewebstore.google.com/search/lemlist" target="_blank" rel="noopener">lemlist extension</a>, signed in to lemlist and your LinkedIn (needed for the LinkedIn steps to run)</span></label></li>
 </ul>
 </section>
@@ -381,43 +405,7 @@ details.more>*:not(summary){margin-top:8px}
 <section class="panel setstep" aria-labelledby="s1">
 <span class="n" aria-hidden="true">1</span>
 <div class="body">
-<h2 id="s1">Clay: sign up with the promo link</h2>
-<p>Clay finds companies and people and adds work emails. A new account created through this link gets about <b>⟦offers.clay_credits⟧ free credits</b>. No credits showing after sign-up? Tell ⟦host.first⟧⟦p.in_chat⟧.</p>
-<a class="btn" href="⟦secret.clay_signup_url⟧" target="_blank" rel="noopener">Create my Clay account</a>
-<div class="copyrow"><code id="clay-code">⟦secret.clay_code⟧</code><button type="button" data-copy="clay-code">Copy code</button></div>
-<p class="note">Sign up here <b>before</b> you connect Clay to your assistant. Connecting first can create a new account without the ⟦offers.clay_credits⟧ credits.</p>
-<p class="muted small">The link already includes this code: paste it only if Clay asks. Already have a Clay account? Use it if it is your own company’s. The first campaign uses only a small, fixed number of credits.</p>
-</div>
-</section>
-
-<section class="panel setstep" aria-labelledby="s2">
-<span class="n" aria-hidden="true">2</span>
-<div class="body">
-<h2 id="s2">lemlist: free trial now, free month with the code</h2>
-<ol>
-<li>Create your account through the ⟦offers.lemlist_via⟧ link with your <b>work email</b> (no company email? use a personal one):<br><a class="btn inl" href="⟦secret.lemlist_signup_url⟧" target="_blank" rel="noopener">lemlist offer</a><br>This starts lemlist’s free trial; no card needed. Don’t create a second account with the same email. Note your lemlist team name: you pick it in step 3.</li>
-<li><b>The free month, with the workshop code.</b> ⟦if has_launch_day⟧Optional: the 14-day trial from sign-up usually covers a campaign launched ⟦ld.on_day2⟧. Redeem it now only if you want the extra month.⟦else⟧Optional ⟦p.during⟧: the 14-day trial is enough for today. Redeem it when you are ready to launch.⟦end⟧ It asks for a card.
-<ol class="redeem">
-<li>In lemlist, open <b>Settings</b>, then <b>Billing &amp; Users</b>. In the Products tab, under Subscription, click <b>Manage</b>.</li>
-<li>Click the <b>coupon button</b> at the top right and paste the code:
-<div class="copyrow" style="margin-top:8px"><code id="lm-code">⟦secret.lemlist_code⟧</code><button type="button" data-copy="lm-code">Copy code</button></div></li>
-<li>Pick <b>Multichannel, Monthly</b>. Check that the total shows the code applied, then confirm with your card.</li>
-</ol>
-<p class="note"><b>Code refused, or no card?</b> Stay on the 14-day free trial and launch within it. Nothing else changes.</p>
-<p class="note"><b>Don’t want to be billed after the free month?</b> Put a reminder in your calendar now, a few days before the month ends. If you don’t want to keep lemlist, cancel under Settings, Billing &amp; Users once your campaign has finished sending, and before that date. Otherwise it renews at about $109 a month plus tax.</p>
-<details class="more"><summary>Who the offer is for</summary>
-<p>⟦if has_launch_day⟧At launch step 4 the assistant checks whether your trial ends before your campaign’s last message; if it does, redeem the code then. ⟦end⟧Gmail and other personal addresses don’t get the trial’s free credits. Already have a lemlist account for your company? Use it and skip the offer, which is for new teams only. What it all costs after the free period: <a href="#stack">⟦if has_launch_day⟧7⟦else⟧6⟦end⟧. Stack and costs</a>.</p></details></li>
-<li><b>Short on time?</b> Clay comes first. lemlist is only needed for the paused campaign at the end: if it isn’t connected when the assistant asks, answer B and carry on; you connect it at home.</li>
-<li>⟦if has_launch_day⟧⟦ld.Day1⟧: don’t connect a mailbox ⟦p.during⟧, even if lemlist’s onboarding asks (skip that step; ⟦ld.tonight⟧ is optional). ⟦ld.Day2⟧: you connect the work mailbox you already send from (Google or Outlook)⟦if not online⟧ in the room⟦end⟧, with the host. A brand-new address lands in spam.⟦else⟧Don’t connect any mailbox ⟦p.during⟧, even if lemlist’s onboarding asks (skip that step). Only after the paused campaign is checked, connect the work mailbox you already send from (Google or Outlook). A brand-new address lands in spam.⟦end⟧</li>
-</ol>
-<p class="muted" style="font-size:15px">No company domain yet? Do everything else and stop at a paused campaign. You need a company mailbox to launch; ⟦if has_launch_day⟧ask ⟦host.first⟧ ⟦ld.on_day2⟧⟦else⟧⟦after_contact⟧⟦end⟧.</p>
-</div>
-</section>
-
-<section class="panel setstep" aria-labelledby="s3">
-<span class="n" aria-hidden="true">3</span>
-<div class="body">
-<h2 id="s3">Add the skill and connect your tools</h2>
+<h2 id="s1">Add the skill (the ZIP)⟦if prework⟧; type start here in the session⟦else⟧, then type start here⟦end⟧</h2>
 <div class="subtabs" role="tablist" aria-label="Assistant">
 <button type="button" role="tab" id="st-claude" aria-controls="p-claude" aria-selected="true">Claude</button>
 <button type="button" role="tab" id="st-chatgpt" aria-controls="p-chatgpt" aria-selected="false">ChatGPT (via Codex)</button>
@@ -428,17 +416,14 @@ details.more>*:not(summary){margin-top:8px}
 <li>Download the skill (don’t unzip it):<br><a class="btn inl" href="https://github.com/grolinjacq/revenue-engine-skills/releases/download/⟦release.tag⟧/gtm-start.zip" target="_blank" rel="noopener">gtm-start.zip</a><br><span class="muted small">Safari unzipped it? Use Chrome, or right-click the folder &gt; Compress.</span></li>
 <li>In claude.ai, click your name (bottom left), then Settings, then Capabilities: turn on <b>Create and edit files</b> (on some accounts: Code execution and file creation) (can’t find it? ⟦p.ask⟧).</li>
 <li>Customize (called Plugins in newer versions), then Skills, then +, Create skill, Upload a skill. Pick the ZIP and check its switch is on. Later, if <b>start here</b> does nothing, type / and pick gtm-start.</li>
-<li><b>Clay:</b> Customize (called Plugins in newer versions, or Settings), then Connectors. Search “Clay”, click Connect and sign in. Sign-in fails? ⟦p.Ask⟧.</li>
-<li><b>lemlist:</b> same page, Add custom connector. Name: <b>lm</b>. URL: the address below (Copy address). Click Add, then sign in and pick the team you noted in step 2. Sign-in fails? Tell ⟦host.first⟧⟦p.in_chat⟧; the skill can still give you the leads as a CSV to import into lemlist yourself.</li>
+<li>⟦if prework⟧In the session, after the demo: open a new chat and type <b>start here</b>. Not before.⟦else⟧Open a new chat and type <b>start here</b>.⟦end⟧</li>
 </ol>
-<div class="copyrow"><code id="lm-url">https://app.lemlist.com/mcp</code><button type="button" data-copy="lm-url">Copy address</button></div>
-<p class="note">Name it “lm”, not “lemlist”: a name containing “lemlist” breaks the sign-in. Named it “lemlist” already? Remove it and add it again as “lm”. Adding it is refused? You may already have another custom connector: remove that one, then add lm.</p>
 </div>
 <div role="tabpanel" id="p-chatgpt" aria-labelledby="st-chatgpt" class="body" hidden>
 <p>With ChatGPT, the skill runs through <b>Codex</b>, which comes with ChatGPT plans, the free one included. Plain ChatGPT chat cannot load a skill ZIP (Clay there needs the <code>clay</code> command-line tool).</p>
 <ol>
 <li><a href="https://developers.openai.com/codex" target="_blank" rel="noopener">Install Codex</a>. Download the skills folder (<a href="https://github.com/grolinjacq/revenue-engine-skills" target="_blank" rel="noopener">GitHub, Code, Download ZIP</a>), unzip it and open it in Codex. Trust the folder when asked.</li>
-<li>Run <code>codex mcp login lm</code> and sign in to lemlist. Connect Clay when the skill asks.</li>
+<li>⟦if prework⟧In the session, type⟦else⟧Type⟦end⟧ <code>set me up</code>. The skill walks you through Clay, then lemlist, and tells you when to run <code>codex mcp login lm</code>.</li>
 </ol>
 <p class="note">Codex not working? ⟦p.Ask⟧, or use the Claude tab.</p>
 </div>
@@ -451,13 +436,58 @@ details.more>*:not(summary){margin-top:8px}
 <ol><li><b>Claude Code app:</b> quit it fully (Cmd+Q on Mac, close it from the tray on Windows), reopen it and choose the unzipped folder. <b>Terminal:</b> <code>cd</code> into the folder, then <code>claude</code>.</li><li>Approve the <b>lm</b> (lemlist) server and the <b>Clay</b> plugin when asked.</li><li>Type <code>set me up</code>.</li></ol></div>
 </div>
 <p class="note">Opened the app before unzipping, or on another folder? Claude will tell you the session is on the wrong folder. Do Part 2 again: a <code>cd</code> inside the chat isn’t enough.</p>
-<p><b>Codex:</b> start Codex in the folder (<code>cd</code> into it, then <code>codex</code>), trust the folder when asked, run <code>codex mcp login lm</code>, then type <code>set me up</code>.</p>
+<p><b>Codex:</b> start Codex in the folder (<code>cd</code> into it, then <code>codex</code>), trust the folder when asked, then type <code>set me up</code>. The skill tells you when to run <code>codex mcp login lm</code>.</p>
 </div>
-<p><b>Then, whichever route:</b> open a new chat and type <b>start here</b> (in Claude Code or Codex: <b>set me up</b>). What Claude asks and what to answer: <a href="#skill">2. ⟦if has_launch_day⟧⟦ld.Day1⟧ · Build⟦else⟧How the workshop works⟦end⟧</a>.</p>
+<p><b>Then, whichever route:</b> ⟦if prework⟧in the session, ⟦end⟧the skill asks about your company first, then sends you to steps 2 and 3 one at a time, to create your Clay and lemlist accounts with the workshop links, sign in and connect them. Keep this page open next to the chat. What Claude asks and what to answer: <a href="#skill">⟦if has_launch_day⟧⟦ld.Day1⟧ · Build⟦else⟧How the workshop works⟦end⟧</a>.</p>
 </div>
 </section>
 
-<div class="pager"><a class="btn ghost" href="#start">← Back</a><a class="btn next" href="#skill">Next: 2. ⟦if has_launch_day⟧⟦ld.Day1⟧ · Build⟦else⟧How the workshop works⟦end⟧ →</a></div>
+<section class="panel setstep" aria-labelledby="s2">
+<span class="n" aria-hidden="true">2</span>
+<details class="setfold">
+<summary><h2 id="s2">Clay: sign up with the promo link, then connect</h2><span class="setfold-hint">Claude sends you here first. Tap to open when it asks.</span></summary>
+<div class="body">
+<p>Clay finds companies and people and adds work emails. The skill sends you here when it is time. A new account created through this link gets about <b>⟦offers.clay_credits⟧ free credits</b>. No credits showing after sign-up? Tell ⟦host.first⟧⟦p.in_chat⟧.</p>
+<a class="btn" href="⟦secret.clay_signup_url⟧" target="_blank" rel="noopener">Create my Clay account</a>
+<div class="copyrow"><code id="clay-code">⟦secret.clay_code⟧</code><button type="button" data-copy="clay-code">Copy code</button></div>
+<p class="note">Sign up here <b>before</b> you connect Clay to your assistant. Connecting first can create a new account without the ⟦offers.clay_credits⟧ credits.</p>
+<p class="muted small">The link already includes this code: paste it only if Clay asks. Already have a Clay account? Use it if it is your own company’s. The first campaign uses only a small, fixed number of credits.</p>
+<p><b>Connect it in Claude:</b> Customize (called Plugins in newer versions, or Settings), then Connectors. Search “Clay”, click Connect and sign in with the account you just created. Sign-in fails? ⟦p.Ask⟧. In Claude Code or Codex, the skill tells you what to do.</p>
+</div>
+</details>
+</section>
+
+<section class="panel setstep" aria-labelledby="s3">
+<span class="n" aria-hidden="true">3</span>
+<details class="setfold">
+<summary><h2 id="s3">lemlist: free trial now, free month with the code</h2><span class="setfold-hint">Claude sends you here, after Clay. Tap to open when it asks.</span></summary>
+<div class="body">
+<ol>
+<li>Create your account through the ⟦offers.lemlist_via⟧ link with your <b>work email</b> (no company email? use a personal one):<br><a class="btn inl" href="⟦secret.lemlist_signup_url⟧" target="_blank" rel="noopener">lemlist offer</a><br>This starts lemlist’s free trial; no card needed. Don’t create a second account with the same email. Note your lemlist team name: you pick it when you connect lemlist below.</li>
+<li><b>Connect it in Claude:</b> same Connectors page, Add custom connector. Name: <b>lm</b>. URL: the address below (Copy address). Click Add, then sign in and pick the team you noted. Sign-in fails? Tell ⟦host.first⟧⟦p.in_chat⟧; the skill can still give you the leads as a CSV to import into lemlist yourself. In Claude Code or Codex, the skill tells you what to do.
+<div class="copyrow" style="margin-top:8px"><code id="lm-url">https://app.lemlist.com/mcp</code><button type="button" data-copy="lm-url">Copy address</button></div>
+<p class="note">Name it “lm”, not “lemlist”: a name containing “lemlist” breaks the sign-in. Named it “lemlist” already? Remove it and add it again as “lm”. Adding it is refused? You may already have another custom connector: remove that one, then add lm.</p></li>
+<li><b>The free month, with the workshop code.</b> ⟦if has_launch_day⟧Optional: the 14-day trial from sign-up usually covers a campaign launched ⟦ld.on_day2⟧. Redeem it now only if you want the extra month.⟦else⟧Optional ⟦p.during⟧: the 14-day trial is enough for today. Redeem it when you are ready to launch.⟦end⟧ It asks for a card. The skill walks you through these steps when it is time:
+<ol class="redeem">
+<li>In lemlist, open <b>Settings</b>, then <b>Billing &amp; Users</b>. In the Products tab, under Subscription, click <b>Manage</b>.</li>
+<li>Click the <b>coupon button</b> at the top right and paste the code:
+<div class="copyrow" style="margin-top:8px"><code id="lm-code">⟦secret.lemlist_code⟧</code><button type="button" data-copy="lm-code">Copy code</button></div></li>
+<li>Pick <b>Multichannel, Monthly</b>. Check that the total shows the code applied, then confirm with your card.</li>
+</ol>
+<p class="note"><b>Code refused, or no card?</b> Stay on the 14-day free trial and launch within it. Nothing else changes.</p>
+<p class="note"><b>Don’t want to be billed after the free month?</b> Put a reminder in your calendar now, a few days before the month ends. If you don’t want to keep lemlist, cancel under Settings, Billing &amp; Users once your campaign has finished sending, and before that date. Otherwise it renews at about $109 a month plus tax.</p>
+<details class="more"><summary>Who the offer is for</summary>
+<p>⟦if has_launch_day⟧At launch step 4 the assistant checks whether your trial ends before your campaign’s last message; if it does, redeem the code then. ⟦end⟧Gmail and other personal addresses don’t get the trial’s free credits. Already have a lemlist account for your company? Use it and skip the offer, which is for new teams only. What it all costs after the free period: <a href="#stack">Stack and costs</a>.</p></details></li>
+<li><b>Short on time?</b> Clay comes first. lemlist is only needed for the paused campaign at the end: if it isn’t connected when the assistant asks, tell Claude it isn’t working and carry on by file; you connect it at home.</li>
+<li>⟦if has_launch_day⟧⟦ld.Day1⟧: don’t connect a mailbox ⟦p.during⟧, even if lemlist’s onboarding asks (skip that step; ⟦ld.tonight⟧ is optional). ⟦ld.Day2⟧: you connect the work mailbox you already send from (Google or Outlook)⟦if not online⟧ in the room⟦end⟧, with the host. A brand-new address lands in spam.⟦else⟧Don’t connect any mailbox ⟦p.during⟧, even if lemlist’s onboarding asks (skip that step). Only after the paused campaign is checked, connect the work mailbox you already send from (Google or Outlook). A brand-new address lands in spam.⟦end⟧</li>
+</ol>
+<p class="muted" style="font-size:15px">No company domain yet? Do everything else and stop at a paused campaign. You need a company mailbox to launch; ⟦if has_launch_day⟧ask ⟦host.first⟧ ⟦ld.on_day2⟧⟦else⟧⟦after_contact⟧⟦end⟧.</p>
+</div>
+</details>
+</section>
+
+<p class="note" style="text-align:center"><b>Step 1 done?</b> Go back to your chat and answer Claude. It sends you to step 2 or 3 when it needs a link or a code.</p>
+<div class="pager"><a class="btn ghost" href="#start">← Back</a><a class="btn ghost" href="#skill">Reference: ⟦if has_launch_day⟧⟦ld.Day1⟧ · Build⟦else⟧How the workshop works⟦end⟧ →</a></div>
 </section>
 
 <!-- ================= TAB 2: HOW THE SKILL WORKS ================= -->
@@ -503,10 +533,10 @@ details.more>*:not(summary){margin-top:8px}
 </dl>
 </details></li>
 <li class="stp"><details>
-<summary class="stp-h"><span class="tag">Connect</span><h4>Check the accounts are yours: answer A only if they are</h4></summary>
+<summary class="stp-h"><span class="tag">Connect</span><h4>Create and connect Clay and lemlist, then check they are yours</h4></summary>
 <dl>
-<dt>Assistant</dt><dd>Reads each tool you connected in <a href="#setup">1. Set up</a> and names the account it found, for example “Clay, workspace Acme”.</dd>
-<dt>You</dt><dd>The assistant may ask permission to use Clay and lemlist: allow it, here and in steps 3 to 5 it only reads and searches. Read the account name. Answer A only if that account is your own company’s. If it is someone else’s, answer B: you sign up with the links in Set up instead.</dd>
+<dt>Assistant</dt><dd>Walks you through Clay, then lemlist, one at a time: create the account with the workshop link (<a href="#s2">1. Set up, steps 2 and 3</a>), sign in, connect it. Then it reads each tool and names the account it found, for example “Clay, workspace Acme”. Already have your company’s account? It skips the sign-up.</dd>
+<dt>You</dt><dd>The assistant may ask permission to use Clay and lemlist: allow it, here and in steps 3 to 5 it only reads and searches. Read the account name. Answer A only if that account is your own company’s. If it is someone else’s, answer B: you sign up with the links in Set up instead. Asked to paste a code into the chat? Don’t: codes go only into Clay or lemlist.</dd>
 <dt>You get</dt><dd>Tools confirmed. A tool that won’t connect goes by CSV file, and the assistant tells you which steps change. Without lemlist you still get your leads and your sequence as files, and you create the campaign at home.</dd>
 </dl>
 </details></li>
@@ -608,7 +638,7 @@ details.more>*:not(summary){margin-top:8px}
 <p class="muted" style="font-size:15px">Everything else, say it in your own words and your own language: “make it shorter”, “use simpler words”, “email only”, “change the buyer”. The words <code>all good</code>, <code>wrap up</code> and <code>resume</code> in this guide work the same way: plain words the assistant understands, nothing to memorise.</p>
 </section>
 
-<div class="pager"><a class="btn ghost" href="#setup">← Back</a><a class="btn next" href="#zip">Next: 3. What’s in the ZIP →</a></div>
+<div class="pager"><a class="btn ghost" href="#setup">← Back</a><a class="btn next" href="#zip">Next: What’s in the ZIP →</a></div>
 </section>
 <!-- ================= WHAT'S IN THE ZIP ================= -->
 <section class="tab" id="tab-zip" data-tab="zip" role="tabpanel" aria-labelledby="t-zip" hidden>
@@ -618,7 +648,7 @@ details.more>*:not(summary){margin-top:8px}
 <h2 id="zip-h">Four parts</h2>
 <div class="facts">
   <div class="fact"><b>24 skills</b><span><code>gtm-start</code> runs the path when you type <code>start here</code> and calls the other 23. Listed below.</span></div>
-  <div class="fact"><b>6 playbooks</b><span>Your first campaign, launch and learn (after you launch) and the use cases in tab ⟦if has_launch_day⟧6⟦else⟧5⟦end⟧.</span></div>
+  <div class="fact"><b>6 playbooks</b><span>Your first campaign, launch and learn (after you launch) and the use cases in <a href="#more">More playbooks</a>.</span></div>
   <div class="fact"><b>Practice files</b><span>Made-up companies and leads, so a test run never touches real people.</span></div>
   <div class="fact"><b>Workshop settings</b><span><code>event.md</code>: the dates and links for this workshop. No codes or passwords: those stay on this page.</span></div>
 </div>
@@ -637,7 +667,7 @@ details.more>*:not(summary){margin-top:8px}
 <p class="muted small">The full workspace has 48 skills in Claude Code (38 in Codex), with more for CRM and HubSpot: <a href="https://github.com/grolinjacq/revenue-engine-skills/blob/main/SKILLS.md" target="_blank" rel="noopener">see the list on GitHub</a>.</p>
 </section>
 
-<div class="pager"><a class="btn ghost" href="#skill">← Back</a>⟦if has_launch_day⟧<a class="btn next" href="#launch">Next: 4. ⟦ld.Day2⟧ · Launch →</a>⟦else⟧<a class="btn next" href="#first">Next: 4. Your first campaign →</a>⟦end⟧</div>
+<div class="pager"><a class="btn ghost" href="#skill">← Back</a>⟦if has_launch_day⟧<a class="btn next" href="#launch">Next: ⟦ld.Day2⟧ · Launch →</a>⟦else⟧<a class="btn next" href="#first">Next: Your first campaign →</a>⟦end⟧</div>
 </section>⟦if has_launch_day⟧
 <!-- ================= DAY 2: LAUNCH (two-day format only) ================= -->
 <section class="tab" id="tab-launch" data-tab="launch" role="tabpanel" aria-labelledby="t-launch" hidden>
@@ -700,7 +730,7 @@ details.more>*:not(summary){margin-top:8px}
 <p class="note">Not ready today? The assistant gives you a launch-by date and what’s left; come back any time with your files and type <code>resume</code>. Asked to approve a launch, a start, a resume, a send, a mailbox connection or a purchase? Click Deny: launching is always your own click in lemlist.</p>
 </section>
 
-<div class="pager"><a class="btn ghost" href="#zip">← Back</a><a class="btn next" href="#first">Next: ⟦if has_launch_day⟧5⟦else⟧4⟦end⟧. Your first campaign →</a></div>
+<div class="pager"><a class="btn ghost" href="#zip">← Back</a><a class="btn next" href="#first">Next: Your first campaign →</a></div>
 </section>⟦end⟧
 
 <!-- ================= TAB 3: FIRST CAMPAIGN ================= -->
@@ -711,7 +741,7 @@ details.more>*:not(summary){margin-top:8px}
 <p class="eyebrow">With the skill: the only thing you paste</p>
 <h2 id="first-one">One prompt</h2>
 <div class="prompt big"><span class="lbl">Paste in a new chat with your assistant</span><button class="pcopy" type="button">Copy</button>start here</div>
-<p>The assistant then leads: one question per message, and you answer A. It works on your own company and leaves the campaign paused. What it asks at each step: <a href="#skill">2. ⟦if has_launch_day⟧⟦ld.Day1⟧ · Build⟦else⟧How the workshop works⟦end⟧</a>. In Claude Code or Codex, type <code>set me up</code> instead.</p>
+<p>The assistant then leads: one question per message, and you answer A. It works on your own company and leaves the campaign paused. What it asks at each step: <a href="#skill">⟦if has_launch_day⟧⟦ld.Day1⟧ · Build⟦else⟧How the workshop works⟦end⟧</a>. In Claude Code or Codex, type <code>set me up</code> instead.</p>
 <p class="note"><b>Started in the session?</b> Open a new chat, upload the files your assistant gave you and type <code>resume</code> instead.</p>
 ⟦if has_launch_day⟧<p><b>Done for today</b> when your campaign shows Paused (or Draft) in lemlist. Not there yet when you stop? Download your files: the build finishes at the start of ⟦ld.day2⟧. Nothing is sending until you press Launch there yourself.</p>⟦else⟧<p><b>Done for today</b> when you have your scored prospect list and your sequence. <b>Done for good</b> when your campaign shows Paused (or Draft) in lemlist. Nothing is sending until you press Launch there yourself.</p>⟦end⟧
 </section>
@@ -727,7 +757,7 @@ details.more>*:not(summary){margin-top:8px}
 <li><span class="n">6</span><span class="b"><b>Sequence</b><span class="meta">Your messages, written for that buyer in their language. You read them once and approve.</span></span></li>
 <li><span class="n">7</span><span class="b"><b>Paused campaign</b><span class="meta">Created in lemlist once you type the phrase the assistant shows you. Nothing is sent.</span></span></li>
 </ol>
-<p class="muted small">What your assistant asks and what to answer at each step: <a href="#journey">2. ⟦if has_launch_day⟧⟦ld.Day1⟧ · Build⟦else⟧How the workshop works⟦end⟧</a>.</p>
+<p class="muted small">What your assistant asks and what to answer at each step: <a href="#journey">⟦if has_launch_day⟧⟦ld.Day1⟧ · Build⟦else⟧How the workshop works⟦end⟧</a>.</p>
 </section>
 <section class="panel" aria-labelledby="first-what">
 <h2 id="first-what">What your first campaign contains</h2>
@@ -762,7 +792,7 @@ details.more>*:not(summary){margin-top:8px}
   <div class="fact"><b>Claude</b><span>Claude Code with the skills workspace runs every step through the tools. In claude.ai, connect Clay and lemlist as connectors.</span></div>
   <div class="fact"><b>ChatGPT / Codex</b><span>Same prompts. Where a tool isn't connected, the step tells you what to do in the tool's own app, and you paste the result back. In Codex, lemlist is the server named <code>lm</code> (sign in with <code>codex mcp login lm</code>) and Clay is the <code>clay</code> command line. In ChatGPT, Clay can be added as an app; adding other tools may need a paid ChatGPT plan, so use the manual steps if a tool will not connect. The Clay skills <code>searches</code>, <code>signals</code> and <code>routines</code> exist only in Claude Code: in Codex, use <code>clay-build-list</code>.</span></div>
   <div class="fact"><b>Skill names</b><span>Each step lists the workspace skills that run it in Claude Code or Codex. They are optional helpers: the prompt works on its own in any chat.</span></div>
-  <div class="fact"><b>Clay credits</b><span>The free plan has 100 data credits a month, and Clay says one chat request can use 20 to 100. Sign up with the Clay link in <a href="#s1">1. Set up</a> (⟦offers.clay_credits⟧ credits), or build the list in the Clay app (each Clay step shows how). The first campaign's Clay steps are sized to fit the free credits; other playbooks show the cost first.</span></div>
+  <div class="fact"><b>Clay credits</b><span>The free plan has 100 data credits a month, and Clay says one chat request can use 20 to 100. Sign up with the Clay link in <a href="#s2">1. Set up, step 2</a> (⟦offers.clay_credits⟧ credits), or build the list in the Clay app (each Clay step shows how). The first campaign's Clay steps are sized to fit the free credits; other playbooks show the cost first.</span></div>
   <div class="fact"><b>Your CRM</b><span>Any CRM. Claude reads it (connector or CSV export) and gives you an import file. It never edits the CRM without asking.</span></div>
 </div></div></details>
 <details class="fold"><summary>Manual route: the session rules to paste first</summary><div class="foldbody"><section id="rules" style="display:flex;flex-direction:column;gap:10px">
@@ -931,7 +961,7 @@ Don't change anything in the CRM. Tell me how many rows you removed, for each re
 
 </section></div></details>
 </div>
-<div class="pager"><a class="btn ghost" href="#⟦if has_launch_day⟧launch⟦else⟧zip⟦end⟧">← Back</a><a class="btn next" href="#more">Next: ⟦if has_launch_day⟧6⟦else⟧5⟦end⟧. More playbooks →</a></div>
+<div class="pager"><a class="btn ghost" href="#⟦if has_launch_day⟧launch⟦else⟧zip⟦end⟧">← Back</a><a class="btn next" href="#more">Next: More playbooks →</a></div>
 </section>
 
 <!-- ================= TAB 4: MORE PLAYBOOKS ================= -->
@@ -1398,7 +1428,7 @@ Use a different fact in every note. Then check them against a quality list and f
   <p class="soon">Event outreach (speakers and exhibitors before and after a conference), reply handling with CRM clean-up, and inbound lead routing. Same format: one prompt each.</p>
 </section>
 </div>
-<div class="pager"><a class="btn ghost" href="#first">← Back</a><a class="btn next" href="#stack">Next: ⟦if has_launch_day⟧7⟦else⟧6⟦end⟧. Stack and costs →</a></div>
+<div class="pager"><a class="btn ghost" href="#first">← Back</a><a class="btn next" href="#stack">Next: Stack and costs →</a></div>
 </section>
 
 <!-- ================= TAB 5: STACK AND COSTS ================= -->
@@ -1420,13 +1450,13 @@ Use a different fact in every note. Then check them against a quality list and f
   <h2 id="free-h">Free today</h2>
   <div class="tiles">
     <div class="tile"><span class="tile-k">Your AI assistant</span><b class="sm">Free plan</b><span>Claude, or ChatGPT through Codex. A free plan should be enough.</span></div>
-    <div class="tile"><span class="tile-k">Clay</span><b class="sm">About ⟦offers.clay_credits⟧ credits</b><span>On a new account created with the link in <a href="#s1">1. Set up</a>. Without the link: 100 credits a month.</span></div>
+    <div class="tile"><span class="tile-k">Clay</span><b class="sm">About ⟦offers.clay_credits⟧ credits</b><span>On a new account created with the link in <a href="#s2">1. Set up, step 2</a>. Without the link: 100 credits a month.</span></div>
     <div class="tile"><span class="tile-k">lemlist</span><b class="sm">14-day trial</b><span>No card. Or one free month of Multichannel with the workshop code (card needed).</span></div>
   </div>
   <details class="fold"><summary>Details: the free allowances and what happens after</summary><div class="foldbody">  <div class="scroll"><table>
     <tr><th>Item</th><th>Free allowance</th><th>Cost for 20 leads</th></tr>
     <tr><td>Clay credits</td><td>About ⟦offers.clay_credits⟧ free credits on a new account created through the link in Set up. Without the link, Clay's Free plan is 100 data credits/mo</td><td>Clay says 20 to 100 credits per chat interaction: fine with the ⟦offers.clay_credits⟧ link credits, tight on 100 alone</td></tr>
-    <tr><td>lemlist startup offer (⟦offers.lemlist_via⟧)</td><td>1 month of Multichannel free via the link and code in <a href="#s2">1. Set up, step 2</a>. The paid Multichannel plan includes LinkedIn steps (visits, invites, messages), up to 5 sending mailboxes and 400 enrichment credits a month (<a href="https://help.lemlist.com/en/articles/6643849-lemlist-plans-how-to-choose-the-right-one" target="_blank" rel="noopener">lemlist help</a>; another, undated <a href="https://help.lemlist.com/en/articles/5123748-what-s-in-the-multichannel-expert-plan" target="_blank" rel="noopener">article</a> says 1,500), plus MCP and API access (<a href="https://www.lemlist.com/pricing" target="_blank" rel="noopener">pricing page</a>). No daily sending or LinkedIn quota is published</td><td>0 credits if Clay finds the emails. Otherwise 5 per email found, so up to 100 for 20 leads</td></tr>
+    <tr><td>lemlist startup offer (⟦offers.lemlist_via⟧)</td><td>1 month of Multichannel free via the link and code in <a href="#s3">1. Set up, step 3</a>. The paid Multichannel plan includes LinkedIn steps (visits, invites, messages), up to 5 sending mailboxes and 400 enrichment credits a month (<a href="https://help.lemlist.com/en/articles/6643849-lemlist-plans-how-to-choose-the-right-one" target="_blank" rel="noopener">lemlist help</a>; another, undated <a href="https://help.lemlist.com/en/articles/5123748-what-s-in-the-multichannel-expert-plan" target="_blank" rel="noopener">article</a> says 1,500), plus MCP and API access (<a href="https://www.lemlist.com/pricing" target="_blank" rel="noopener">pricing page</a>). No daily sending or LinkedIn quota is published</td><td>0 credits if Clay finds the emails. Otherwise 5 per email found, so up to 100 for 20 leads</td></tr>
     <tr><td>lemlist standard trial (fallback)</td><td>14 days Multichannel, 50 emails/day, 200 credits with a work email; a personal email gets the trial without its free credits (<a href="https://help.lemlist.com/en/articles/4941590" target="_blank" rel="noopener">lemlist help</a>).</td><td>The 200 credits cover about 40 emails in total</td></tr>
     <tr><td>After the free period</td><td>Applying the code asks for a card. It then renews at about $109 a month plus tax unless you downgrade or cancel under Billing &amp; Users. The standard trial drops to Freemium</td><td>Check the renewal date and cancel if not continuing. Freemium campaigns can no longer send</td></tr>
   </table></div>
@@ -1475,12 +1505,12 @@ Use a different fact in every note. Then check them against a quality list and f
     <li><b>Claude Free:</b> Clay is in Claude's connector directory (a free Claude account is enough). lemlist goes in as a custom connector, and Free allows exactly <b>one</b> custom connector, so lemlist takes that slot. If it doesn’t connect, your assistant gives you the files to import into lemlist yourself.</li>
     <li><b>Use Claude (the free plan should work) or Codex / Claude Code, not plain ChatGPT chat.</b> Plain ChatGPT chat can’t load the skill: use Codex, which comes with ChatGPT Free and Go. If a connector won’t work, your assistant gives you the files to import yourself.</li>
     <li><b>Region:</b> ⟦if home.anthropic_supported⟧⟦home.name_the⟧ is on Anthropic's supported list.⟦else⟧⟦if home.name_the⟧check that ⟦home.name_the⟧ is on Anthropic's supported list before you start.⟦else⟧check that your country is on Anthropic's supported list before you start.⟦end⟧⟦end⟧</li>
-    <li><b>Credits cover 20 leads with the link.</b> A new Clay account created through the link in <a href="#s1">1. Set up</a> gets about ⟦offers.clay_credits⟧ free credits, and Clay says each chat interaction uses 20 to 100. lemlist's startup offer for ⟦offers.lemlist_via⟧ attendees (link and code in <a href="#setup">1. Set up</a>) gives one month of Multichannel free. Sending costs no credits (lemlist blog).</li>
+    <li><b>Credits cover 20 leads with the link.</b> A new Clay account created through the link in <a href="#s2">1. Set up, step 2</a> gets about ⟦offers.clay_credits⟧ free credits, and Clay says each chat interaction uses 20 to 100. lemlist's startup offer for ⟦offers.lemlist_via⟧ attendees (link and code in <a href="#setup">1. Set up</a>) gives one month of Multichannel free. Sending costs no credits (lemlist blog).</li>
     <li><b>Biggest real-world risk is the mailbox, not the AI plan.</b> Launching needs a work-domain mailbox connected to lemlist. Without one, stop at a validated, paused campaign; deliverability setup is out of scope for today.</li>
   </ul>
 </div></details>
 <details class="fold"><summary>Manual route: another way to connect Clay, and a one-line prompt</summary><div class="foldbody">
-  <p>The full steps are in <a href="#s3">1. Set up, step 3</a>. In Claude you can also open <code>claude.com/connectors/clay</code> › Connect › sign in with the promo-link account. For lemlist, sign in and pick the team you created with the ⟦offers.lemlist_via⟧ link.</p>
+  <p>The full steps are in <a href="#s2">1. Set up, steps 2 and 3</a>; the skill walks you through them. In Claude you can also open <code>claude.com/connectors/clay</code> › Connect › sign in with the promo-link account. For lemlist, sign in and pick the team you created with the ⟦offers.lemlist_via⟧ link.</p>
   <p style="margin-top:10px"><b>Then ask</b> (in Claude, without the skill): <code>Find 20 [role] at [ICP companies] with Clay, get their work emails, and add them to a new lemlist campaign. Show me the credit cost and wait for my go first. Leave the campaign paused.</code></p>
 </div></details>
 <details class="fold"><summary>Sources</summary><div class="foldbody">
@@ -1637,7 +1667,7 @@ Use a different fact in every note. Then check them against a quality list and f
     });
   });
 
-  /* Assistant sub-tabs in step 3 of Set up */
+  /* Assistant sub-tabs in step 1 of Set up */
   var sub=[].slice.call(document.querySelectorAll('.subtabs [role="tab"]'));
   sub.forEach(function(t){
     t.addEventListener('click',function(){
