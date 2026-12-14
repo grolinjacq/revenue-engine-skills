@@ -7,7 +7,7 @@ The pack has two layers:
 
 ## Make a fork
 
-1. Copy the closest file in `forks/` (today `tashkent.md` for an in-person workshop, `abu-dhabi-2026-12.md` for an online one, `yerevan-2026-12.md` for one over two days) to `forks/<place>-<yyyy-mm>.md` and edit it. Leave a value as `<...>` when you don't know it yet: setup asks the attendee instead of guessing. Codes and promo links never go in this public repo: they are shown to attendees on the access card, so put them there and point the field to it.
+1. Copy the closest file in `forks/` (today `tashkent.md` for an in-person workshop, `abu-dhabi-2026-12.md` for an online one, `cairo-2026-12.md` (or `yerevan-2026-12.md`) for one over two days) to `forks/<place>-<yyyy-mm>.md` and edit it. Leave a value as `<...>` when you don't know it yet: setup asks the attendee instead of guessing. Codes and promo links never go in this public repo: they are shown to attendees on the access card, so put them there and point the field to it.
 2. Copy it over `event.md`.
 3. Run `python3 scripts/build-codex.py --check` (it should say up to date).
 4. Run safe mode once in Claude Code and once in Codex, and compare with `samples/README.md`.
