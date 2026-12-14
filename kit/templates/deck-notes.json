@@ -5,7 +5,7 @@
  ],
  "cover": [
   "~30 s. ⟦deck.thanks_note⟧",
-  "⟦if prework⟧The guide went out before the session: ask who has already finished tab 1 (Set up). ⟦p.thumbs⟧⟦else⟧Share the guide link now ⟦p.share_where⟧: everyone opens it on the laptop they will use. Say it out loud: do Set up step 1 only (the ZIP, then start here), then follow Claude; it sends you back to the page for the Clay and lemlist links and codes. The other tabs are reference, not a to-do list.⟦end⟧",
+  "⟦if prework⟧The guide went out before the session: ask who has already added the skill (Set up, step 1). Nobody types start here before the demo ends. ⟦p.thumbs⟧⟦else⟧Share the guide link now ⟦p.share_where⟧: everyone opens it on the laptop they will use. Say it out loud: do Set up step 1 only (the ZIP, then start here), then follow Claude; it sends you back to the page for the Clay and lemlist links and codes. The other tabs are reference, not a to-do list.⟦end⟧",
   "Promise: in 15 minutes you see the whole path once on a made-up startup, then you build your own until ⟦t.stop⟧.",
   "Ask for a reaction ⟦p.react_where⟧: who has talked to a new potential customer this month? Who uses Claude or ChatGPT every day?"
  ],
@@ -87,7 +87,7 @@
  ],
  "yourturn": [
   "⟦if prework⟧~60 s. Everyone already has the guide (sent before ⟦t.start⟧). Re-post the link ⟦p.share_where⟧ for anyone who missed it.⟦else⟧~60 s. Share the guide link ⟦p.share_where⟧ now, and leave the QR up.⟦end⟧",
-  "⟦t.setup⟧ ⟦if prework⟧finish tab 1 Set up if you haven't⟦else⟧tab 1 Set up⟦end⟧. ⟦t.start_here⟧ type 'start here'. ⟦t.stop⟧ wrap: type 'stop'.",
+  "⟦t.setup⟧ ⟦if prework⟧Set up step 1 if you haven't⟦else⟧Set up step 1, then follow Claude⟦end⟧. ⟦t.start_here⟧ type 'start here'. ⟦t.stop⟧ wrap: type 'stop'.",
   "Codes and promo links live only in the guide, never on slides.",
   "⟦p.blockers_note⟧"
  ],
