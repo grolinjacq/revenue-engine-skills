@@ -20,7 +20,7 @@ The links and codes are never in this skill or in `event.md`. They are on the wo
 3. Connect, then type `done`:
    - Chat (claude.ai): Settings (in some versions Customize), then Connectors. Search "Clay", click Connect and sign in with the same account. Allow Clay when Claude asks permission.
    - Workspace (Claude Code): the Clay plugin approved at start; its sign-in as `hackathon-setup` step 3 says. Codex: the `clay` CLI login, as `AGENTS.md` says.
-4. Verify with a read call. On B or C, ask once: "Was this Clay account created today with the Starter Kit's Clay link? A: yes; B: no, or not sure". On B: one line, "Accounts made without the link may not have the workshop's credits: tell the host now so they can check" (`help`), and carry on. Then the Connect step's account check ("Clay, workspace X... A: yes, X is ours").
+4. Verify with a read call. On B or C, at first connect only (not on a resume), ask once, as its own message: "Was this Clay account created with the Starter Kit's Clay link? A: yes; B: no, or not sure". On B: one line, "Accounts made without the link may not have the workshop's credits: tell the host now so they can check" (`help`). After the answer, in the next message, the Connect step's account check ("Clay, workspace X... A: yes, X is ours").
 
 ## lemlist
 

@@ -364,7 +364,7 @@ details.more>*:not(summary){margin-top:8px}
 <section class="panel" aria-labelledby="toc-h">
 <h2 id="toc-h">What’s in this guide</h2>
 <ol class="toc">
-<li><a href="#setup"><span class="n">1</span><span><span class="t">Set up</span><span class="d">The skill first, then it walks you through Clay and lemlist with the codes. About ⟦guide.setup_minutes⟧ minutes.</span></span></a></li>
+<li><a href="#setup"><span class="n">1</span><span><span class="t">Set up</span><span class="d">The skill first, then it walks you through Clay and lemlist with the codes.⟦if prework⟧ Before the session: only the skill, a few minutes.⟦else⟧ About ⟦guide.setup_minutes⟧ minutes.⟦end⟧</span></span></a></li>
 </ol>
 <details class="more"><summary>Reference and FAQ (not needed during the session)</summary>
 <ol class="toc">
@@ -386,7 +386,7 @@ details.more>*:not(summary){margin-top:8px}
 
 <!-- ================= TAB 1: SET UP ================= -->
 <section class="tab" id="tab-setup" data-tab="setup" role="tabpanel" aria-labelledby="t-setup" hidden>
-<div class="purpose"><p class="eyebrow">What this is for</p><p>Get set up in about ⟦guide.setup_minutes⟧ minutes. First the skill (the ZIP), then type <b>start here</b>: the skill walks you through creating, signing in to and connecting Clay and lemlist with the workshop codes. Steps 2 and 3 below hold the links and codes it sends you to.</p></div>
+<div class="purpose"><p class="eyebrow">What this is for</p><p>⟦if prework⟧Before the session: step 1 only, add the skill (a few minutes). In the session, after the demo, type <b>start here</b>: the skill walks you through⟦else⟧Get set up in about ⟦guide.setup_minutes⟧ minutes. First the skill (the ZIP), then type <b>start here</b>: the skill walks you through⟦end⟧ creating, signing in to and connecting Clay and lemlist with the workshop codes. Steps 2 and 3 below hold the links and codes it sends you to.</p></div>
 
 <section class="panel" aria-labelledby="bring">
 <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap"><h2 id="bring">Your checklist</h2><span class="count" id="count">0 of 9 done</span></div>
@@ -405,7 +405,7 @@ details.more>*:not(summary){margin-top:8px}
 <section class="panel setstep" aria-labelledby="s1">
 <span class="n" aria-hidden="true">1</span>
 <div class="body">
-<h2 id="s1">Add the skill (the ZIP), then type start here</h2>
+<h2 id="s1">Add the skill (the ZIP)⟦if prework⟧; type start here in the session⟦else⟧, then type start here⟦end⟧</h2>
 <div class="subtabs" role="tablist" aria-label="Assistant">
 <button type="button" role="tab" id="st-claude" aria-controls="p-claude" aria-selected="true">Claude</button>
 <button type="button" role="tab" id="st-chatgpt" aria-controls="p-chatgpt" aria-selected="false">ChatGPT (via Codex)</button>
