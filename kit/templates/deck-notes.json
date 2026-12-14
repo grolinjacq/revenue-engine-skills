@@ -5,7 +5,7 @@
  ],
  "cover": [
   "~30 s. ⟦deck.thanks_note⟧",
-  "⟦if prework⟧The guide went out before the session: ask who has already finished tab 1 (Set up). ⟦p.thumbs⟧⟦else⟧Share the guide link now ⟦p.share_where⟧: everyone opens it on the laptop they will use.⟦end⟧",
+  "⟦if prework⟧The guide went out before the session: ask who has already finished tab 1 (Set up). ⟦p.thumbs⟧⟦else⟧Share the guide link now ⟦p.share_where⟧: everyone opens it on the laptop they will use. Say it out loud: do Set up step 1 only (the ZIP, then start here), then follow Claude; it sends you back to the page for the Clay and lemlist links and codes. The other tabs are reference, not a to-do list.⟦end⟧",
   "Promise: in 15 minutes you see the whole path once on a made-up startup, then you build your own until ⟦t.stop⟧.",
   "Ask for a reaction ⟦p.react_where⟧: who has talked to a new potential customer this month? Who uses Claude or ChatGPT every day?"
  ],
