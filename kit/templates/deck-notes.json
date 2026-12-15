@@ -175,18 +175,18 @@
  ],
  "p3-cover": [
   "⟦if has_launch_day⟧Part 3, about 15 minutes. Founders still on a launch step, or with a real reply in, finish that first.⟦end⟧",
-  "⟦if has_launch_day⟧Why now: invites go out from the first sending slot, and prospects look at the profile over the next days while they decide. Fix it today and most of them see the new version.⟦end⟧"
+  "⟦if has_launch_day⟧Why now: invites go out from the first sending slot, and prospects look at the profile over the next days while they decide. They see the profile as it is when they look.⟦end⟧"
  ],
  "p3-invite": [
   "⟦if has_launch_day⟧A LinkedIn invite shows the photo, the name and roughly the first 60 to 70 characters of the headline. That is all most prospects see before they accept or ignore.⟦end⟧",
   "⟦if has_launch_day⟧LinkedIn's own figure: a profile with a photo gets up to 21x more views and 9x more connection requests. It is about having a photo at all, not a perfect one.⟦end⟧"
  ],
  "p3-match": [
-  "⟦if has_launch_day⟧The test generic profile guides miss: does the profile repeat the promise of message 1, in the buyer's words, for the same company and domain that sends the emails?⟦end⟧",
+  "⟦if has_launch_day⟧The test generic profile guides miss: does the profile repeat the promise of message 1, in the buyer's words, for the same company the emails come from?⟦end⟧",
   "⟦if has_launch_day⟧The worst case is a contradiction: the headline still names an old pivot (AI for HR) while the campaign pitches contract review to CFOs. Prospects notice.⟦end⟧"
  ],
  "p3-checks": [
-  "⟦if has_launch_day⟧The assistant runs 10 checks in the order a prospect meets them: 3 seconds (the invite), 30 seconds (the click), 3 minutes (the company page). These 6 are the musts.⟦end⟧",
+  "⟦if has_launch_day⟧The assistant runs 10 checks in the order a prospect meets them: 3 seconds (the invite), 30 seconds (the click), 3 minutes (the company page). These 6 are the musts, numbered as the assistant numbers them (1, 2, 3, 4, 8, 9).⟦end⟧",
   "⟦if has_launch_day⟧Short of time: musts only, the rest goes on the 7-day card. No company page yet: creating one is homework, about 10 minutes.⟦end⟧"
  ],
  "p3-do": [
