@@ -314,7 +314,7 @@ pre.draft{margin:0;font-family:var(--font);font-size:.95rem;line-height:1.45;whi
 .card.tight{padding:.8rem 1.2rem;gap:.45rem}
 .pck{display:grid;grid-template-columns:1.6rem 3.4rem minmax(0,1fr) minmax(0,1fr);column-gap:.6rem;align-items:center;padding:.2rem 0;border-top:1px solid var(--line)}
 .pck .pn{color:var(--muted);font-weight:600}.pck small{color:var(--muted);line-height:1.3}
-@media (max-width:900px){.pck{grid-template-columns:1.6rem 3.4rem minmax(0,1fr)}.pck small{grid-column:3}}.pck b{line-height:1.25}.label.pcl{margin-top:.5rem}
+@media (max-width:900px){.pck{grid-template-columns:1.6rem 3.4rem minmax(0,1fr)}.pck small{grid-column:3}}.pck b{line-height:1.25}
 .card.tight h3{margin:0}
 .card.tight p{margin:0}
 .prow{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap}
@@ -725,6 +725,21 @@ html body #chat:has(.composer){padding-bottom:3.6rem}
 <p class="lead" style="margin-top:32px">Then 4 more: company link, Featured, company page, one real proof.</p>
 </section></template>
 
+<template data-slide="p3-team"><section>
+<img class="logo" src="__LOGO_DARK__" alt="⟦brand.alt⟧">
+<p class="eyebrow">Two or more of you on LinkedIn · example: HappyRobot</p>
+<h2>One team, one line.</h2>
+<div style="margin-top:32px;display:grid;gap:12px">
+<div style="background:#F5F5F7;border-radius:16px;padding:16px 28px"><p style="font-size:22px;font-weight:600;color:#666E86">Pablo Palafox</p><p style="font-size:28px;line-height:1.3;margin-top:4px">CEO @ <b style="color:#5748F5">HappyRobot</b> (YC S23) | Putting agents to work in the en<span style="color:#666E86">terprise</span></p></div>
+<div style="background:#F5F5F7;border-radius:16px;padding:16px 28px"><p style="font-size:22px;font-weight:600;color:#666E86">Alvaro Tagarro Mendiguchia</p><p style="font-size:28px;line-height:1.3;margin-top:4px">Forward Deployed Engineer @ <b style="color:#5748F5">HappyRobot</b> | Enterprise AI, from<span style="color:#666E86"> strategy to production</span></p></div>
+<div style="background:#F5F5F7;border-radius:16px;padding:16px 28px"><p style="font-size:22px;font-weight:600;color:#666E86">Solal Ville</p><p style="font-size:28px;line-height:1.3;margin-top:4px">GTM @<b style="color:#5748F5">HappyRobot</b> (YC S23)<span style="color:#666E86"></span></p></div>
+<div style="background:#F5F5F7;border-radius:16px;padding:16px 28px"><p style="font-size:22px;font-weight:600;color:#666E86">Robert Kozak</p><p style="font-size:28px;line-height:1.3;margin-top:4px">AI Deployment Strategist · Turning enterprise tech into $M b<span style="color:#666E86">usiness impact · Celonis, Bain, Goldman Sachs Alumni</span></p></div>
+</div>
+<div class="chips" style="margin-top:20px"><span>T1 · One company line</span><span>T2 · One promise</span><span>T3 · No conflicts</span></div>
+<div class="spacer"></div>
+<p class="lead">One stamp, one role each. Grey: past the 60 characters an invite shows.</p>
+</section></template>
+
 <template data-slide="p3-do"><section class="violet">
 <img class="logo" src="__LOGO_LIGHT__" alt="⟦brand.alt⟧">
 <p class="eyebrow">Your 15 minutes</p>
@@ -808,7 +823,7 @@ html body #chat:has(.composer){padding-bottom:3.6rem}
 
   // ---------- running order ----------
   var STOPS=["cover","about","bridge","engine","goal",⟦if multi_day⟧"agenda",⟦end⟧"control","demo","clausemate",
-    "icp-chat","persona-chat","companies-chat","people-chat","plva","campaign-chat","recap","yourturn","close"⟦if has_launch_day⟧,"d2-cover","d2-recap","d2-resume","d2-ready","d2-practice","d2-rule","d2-launch","d2-window","d2-desk","d2-loop",⟦if has_d2_replay⟧"d2-demo","sort-chat","answer-chat","review-chat",⟦end⟧"p3-cover","p3-invite","p3-match","p3-checks",⟦if has_p3_replay⟧"profile-chat",⟦end⟧"p3-do","d2-close","d2-t-replies","d2-t-ab","d2-t-iterate","p3-t-evidence"⟦end⟧];
+    "icp-chat","persona-chat","companies-chat","people-chat","plva","campaign-chat","recap","yourturn","close"⟦if has_launch_day⟧,"d2-cover","d2-recap","d2-resume","d2-ready","d2-practice","d2-rule","d2-launch","d2-window","d2-desk","d2-loop",⟦if has_d2_replay⟧"d2-demo","sort-chat","answer-chat","review-chat",⟦end⟧"p3-cover","p3-invite","p3-match","p3-checks",⟦if has_p3_replay⟧"profile-chat",⟦end⟧"p3-team","p3-do","d2-close","d2-t-replies","d2-t-ab","d2-t-iterate","p3-t-evidence"⟦end⟧];
   var GROUPS=[["icp","persona","companies","people","campaign"]⟦if has_d2_replay⟧,["sort","answer","review"]⟦end⟧⟦if has_p3_replay⟧,["profile"]⟦end⟧];
   var ROUNDS=[].concat.apply([],GROUPS);
   function groupOf(q){ for(var i=0;i<GROUPS.length;i++) if(GROUPS[i].indexOf(q)>=0) return GROUPS[i]; return ROUNDS; }
@@ -913,7 +928,7 @@ html body #chat:has(.composer){padding-bottom:3.6rem}
         c.appendChild(el("p","pain",p.read)); l.appendChild(c);}); s.appendChild(l);
       var rr=el("div","tl"); d.reads.forEach(function(x){var c=el("div","card tight"+(x.pick?" pick":"")); c.appendChild(el("p","label",x.k)); c.appendChild(el("p","rbig",x.t)); rr.appendChild(c);}); s.appendChild(rr);
       v.appendChild(s); if(d.foot) v.appendChild(el("div","hint",d.foot)); },
-    profile:function(v){var d=R.profile.result; head(v,"Profile check · ⟦demo.sender⟧",d.headline,d.tag); v.appendChild(stats(d.stats));
+    profile:function(v){var d=R.profile.result; head(v,"Profile check · ⟦demo.company⟧ founder",d.headline,d.tag); v.appendChild(stats(d.stats));
       var s=el("div","seq"), l=el("div","tl"), c=el("div","card tight"); c.appendChild(el("p","label","The 6 musts"));
       d.checks.forEach(function(x){ var r=el("div","pck"); add(r, el("span","pn",x[0]), el("span","badge "+(x[2]?"k-later":"k-stop"),x[2]?"Pass":"Fix"), el("b",null,x[1]), el("small",null,x[3])); c.appendChild(r);}); if(d.others) c.appendChild(el("p","pain",d.others)); l.appendChild(c); s.appendChild(l);
       var rr=el("div","tl"); d.paste.forEach(function(p){var k=el("div","card tight"); k.appendChild(el("p","label",p.k)); k.appendChild(el("pre","draft",p.t)); rr.appendChild(k);}); s.appendChild(rr);

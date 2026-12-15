@@ -1,8 +1,15 @@
 {
  "profile": {
-  "hello": "Day 2, Part 3. Your campaign is running. Let's check the profile your invites point to.",
+  "hello": "Day 2, Part 3, on a made-up profile for this demo. Let's check the profile your invites point to.",
   "prompt": "profile check",
   "steps": [
+   [
+    "lemlist",
+    "Reading your campaign status",
+    "running (in this replay)",
+    900,
+    "get_campaign_details"
+   ],
    [
     "Claude",
     "Reading your files: icp.md, the sequence, team-profile.md",
@@ -30,14 +37,14 @@
    ]
   ],
   "intro": [
-   "Message 1 promises less outside-counsel spend on NDAs and vendor paper. Your headline and About don't say that yet, and your first Featured item is an old product. Your photo, frame and sender pass. One question before I write the text."
+   "Message 1 says ⟦demo.company⟧ checks NDAs and vendor paper against your own rules. Your headline and About don't say that yet, and your first Featured item is an old product. Photo, frame and sender pass. One question before I write the text."
   ],
   "asks": [
    {
     "q": "One real proof point for your About?",
-    "a": "The 40% law-firm spend cut, from your sequence",
+    "a": "14 US software companies are customers (from your message 1)",
     "b": "None yet, leave it out",
-    "ifB": "Fine: the About gets no number. (This is a scripted demo, so the result screen shows answer A.)"
+    "ifB": "Fine: the About gets no proof line. (This is a scripted demo, so the result screen shows answer A. In your own chat, B works too.)"
    }
   ],
   "steps2": [
@@ -99,7 +106,7 @@
      "2",
      "Buyer in the first 60 characters",
      false,
-     "“Founder & CEO at ⟦demo.company⟧ | Ex-in-house…”",
+     "“Founder & CEO at ⟦demo.company⟧ | AI, LegalTech…”",
      true
     ],
     [
@@ -133,16 +140,16 @@
    ],
    "paste": [
     {
-     "k": "Headline · option 1 of 3",
+     "k": "Headline · 1 of 3 options",
      "t": "Helping CFOs cut outside counsel spend on routine contracts | CEO, ⟦demo.company⟧ | ex-in-house counsel"
     },
     {
      "k": "About · new first 300 characters",
-     "t": "Much of a software company's outside legal spend goes on NDAs and vendor paper. ⟦demo.company⟧ checks those against your own rules, for your lawyer to approve. A 600-person customer cut its outside law-firm spend by 40% in two quarters. Happy to show you in a short call."
+     "t": "Much of a software company's outside legal spend goes on NDAs and vendor paper. ⟦demo.company⟧ checks those against your own rules, for your lawyer to approve. 14 US software companies are customers. I was in-house counsel for 8 years. Happy to show you in a short call."
     }
    ],
-   "foot": "Tagline: “Less outside-counsel spend on routine contracts for software companies”. Featured: unpin “Our HR chatbot launch”. You make every edit yourself.",
-   "others": "The other 4: check 5 passes; 6, 7 and 10 get a fix."
+   "foot": "Tagline: “Less outside-counsel spend on routine contracts for software companies”. Featured: unpin “Our HR chatbot launch” (it contradicts the campaign) and pin your case study page first. You make every edit yourself.",
+   "others": "The other 4: 5 passes; 6 (old Featured item), 7 (tagline names no buyer) and 10 (no proof on the profile) get a fix."
   }
  }
 }

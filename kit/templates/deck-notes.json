@@ -192,7 +192,13 @@
  "profile-chat": [
   "⟦if has_p3_replay⟧~1:30. One command: profile check, with the PDF and 3 screenshots attached. The profile is made up; Claude never opened LinkedIn.⟦end⟧",
   "⟦if has_p3_replay⟧Claude reads the founder's own files first (persona, message 1), then the uploads, then lemlist read only to check which LinkedIn account sends. Results come musts first.⟦end⟧",
-  "⟦if has_p3_replay⟧The only question is a proof point, and it comes from the founder's own sequence. Text is written only for what failed. The founder pastes it in LinkedIn.⟦end⟧"
+  "⟦if has_p3_replay⟧The only question is a proof point, and it comes from the founder's own sequence. Text is written only for what failed. The founder pastes it in LinkedIn. The replay skips the upload question and the \"A: give me the text\" answer to save time.⟦end⟧",
+  "⟦if has_p3_replay⟧Short on time: skip this replay; the next slide is enough to start.⟦end⟧"
+ ],
+ "p3-team": [
+  "⟦if has_launch_day⟧Teams with 2 or more people on LinkedIn: a prospect who clicks one of you often looks at the others. The assistant offers a team pass, about 5 minutes, after the founder's own check. Short on time: it goes on the 7-day card.⟦end⟧",
+  "⟦if has_launch_day⟧Three team checks: one company line (same name, same company page), one promise (each role in its own words, same buyer and outcome), no conflicts (another current company, an old product, two CEOs). Sending people first.⟦end⟧",
+  "⟦if has_launch_day⟧Example: four real HappyRobot headlines (public LinkedIn headlines, as saved in Dex in Dec 2026; they may have changed). Every one carries the company stamp and one role, so a prospect who clicks two of them sees one company. The CEO line adds an outcome; the GTM line stops at the stamp: add the buyer's outcome after it. Each person shares and edits their own profile; the assistant never looks anyone up.⟦end⟧"
  ],
  "p3-do": [
   "⟦if has_launch_day⟧Inputs: on their own profile, More, then Save to PDF, plus 3 screenshots: the top of the profile, the Featured section and the company page. Or paste the headline and About as text: the visual checks are then skipped, never guessed.⟦end⟧",
