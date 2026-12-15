@@ -51,12 +51,12 @@
    [
     "Claude",
     "Writing text only for the checks that failed",
-    "3 texts",
+    "4 fixes",
     1100
    ],
    [
     "Claude",
-    "Checking it: buyer in the first 60 characters, no invented facts",
+    "Checking it: buyer in the first 60 characters, facts only from your files",
     "passed",
     900
    ],
