@@ -199,7 +199,7 @@ lemlist not connected? Do it in the lemlist app
 
 - Ask the assistant: "Give me the clean leads as a lemlist import CSV, with firstName, lastName, email, companyName, linkedinUrl, personalization."
 - In lemlist: Campaigns, New campaign, import the CSV, then add a condition "has LinkedIn URL": yes, LinkedIn visit and invite, then a condition "invite accepted" (5 days): accepted, M1 LinkedIn message, M2 email +3, M3 LinkedIn message +3, M4 email +4; not accepted and no LinkedIn URL, M1 to M4 by email (+3, +3, +4). On the 14-day trial: M1 email to everyone plus visit and invite on Day 0, "invite accepted" within 2 days, then M2 on Day 2, M3 on Day 4, M4 on Day 5.
-- Connect your LinkedIn with the lemlist Chrome extension. Check the sending settings (your mailbox, your time zone, weekdays only), and leave it paused.
+- Connect your LinkedIn with the lemlist Chrome extension. Check the sending settings (your mailbox, your time zone, the market’s working days: Sunday to Thursday for Egypt or Saudi Arabia), and leave it paused.
 
 Safe mode
 The assistant writes the import CSV and the campaign it would have created. Nothing is created.

@@ -152,7 +152,7 @@ lemlist not connected? Do it in the lemlist app
 
 - Ask the assistant: "Give me the clean leads as a lemlist import CSV, with firstName, lastName, email, companyName, linkedinUrl, personalization."
 - In lemlist: Campaigns, New campaign, import the CSV, then paste the 3 emails as steps with the delays.
-- Check the sending settings (your mailbox, time zone of the market, weekdays only), and leave it paused.
+- Check the sending settings (your mailbox, time zone of the market, the market’s working days: Sunday to Thursday for Egypt or Saudi Arabia), and leave it paused.
 
 Safe mode
 The assistant writes the import CSV and the campaign it would have created. Nothing is created.
