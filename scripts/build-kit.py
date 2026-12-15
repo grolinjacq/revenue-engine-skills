@@ -730,6 +730,12 @@ def main():
             else:
                 report.append(f"- deck.html: Day 2 replay included ({want} leads)")
             rounds.update(d2)
+        # Part 3 replay (two-session formats only): the founder profile check on a made-up profile.
+        p3_path = os.path.join(KIT, "demo", demo.get("pack", "clausemate"), "rounds-part3.json")
+        ctx["has_p3_replay"] = bool(ctx.get("has_launch_day")) and os.path.exists(p3_path)
+        if ctx["has_p3_replay"]:
+            rounds.update(json.load(open(p3_path, encoding="utf-8")))
+            report.append("- deck.html: Part 3 profile check replay included")
         try:
             rounds = render_obj(fill_blocks(rounds, blocks), ctx, missing)
             notes = render_obj(json.load(open(os.path.join(KIT, "templates", "deck-notes.json"), encoding="utf-8")), ctx, missing)
