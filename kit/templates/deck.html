@@ -282,10 +282,11 @@ td.yes{color:var(--good);font-weight:600}
 .mpath{font-size:var(--t-cap);color:var(--muted);min-width:8.5em}
 .mail pre.plvab{max-height:27vh;overflow-y:auto;font-size:.95rem;padding-top:.6rem}
 .mtabs button{font:inherit;font-weight:600;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:.2rem .7rem;cursor:pointer}
-.mtabs button[aria-pressed="true"]{background:var(--violet);border-color:var(--violet);color:#FFFFFF}
+.mtabs button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
 .mtabs button:focus-visible{outline:2px solid var(--vt);outline-offset:2px}
-mark.plva,span.plva{background:color-mix(in srgb,var(--violet) 16%,transparent);color:var(--ink);border-bottom:2px solid var(--violet);border-radius:.25rem;padding:.05rem .2rem}
-.plva i{font-style:normal;font-weight:700;font-size:.72em;color:#FFFFFF;background:var(--violet);border-radius:.25rem;padding:0 .3rem;margin-right:.3rem;vertical-align:.12em}
+mark.plva,span.plva{--c:#1D4ED8;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--ink);border-bottom:3px solid var(--c);border-radius:.25rem;padding:.05rem .2rem}
+.plva.k-L{--c:#047857}.plva.k-V{--c:#B45309}.plva.k-A{--c:#BE185D}
+.plva i{font-style:normal;font-weight:700;font-size:.72em;color:#FFFFFF;background:var(--c);border-radius:.25rem;padding:0 .3rem;margin-right:.3rem;vertical-align:.12em}
 .plvalg{display:flex;flex-wrap:wrap;gap:.5rem;padding-top:.2rem;font-size:var(--t-cap)}
 .plvalg span.plva{border-bottom:0}
 .camp{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:1rem;padding:.8rem 1.1rem}
@@ -809,9 +810,9 @@ html body #chat:has(.composer){padding-bottom:3.6rem}
       var s=el("div","seq"), tl=el("div","tl"); d.steps.forEach(function(x){var r=el("div","tlrow"); r.appendChild(el("span","d",x.day)); var b=el("div"), ch=el("div","ch"); x.ch.forEach(function(c){ch.appendChild(el("span",null,c));}); b.appendChild(ch); b.appendChild(el("div",null,x.t)); if(x.s) b.appendChild(el("small",null,x.s)); r.appendChild(b); tl.appendChild(r);}); s.appendChild(tl);
       var m=el("div","mail"),mh=el("div","mh");
       if(d.mail.messages){ var ms=d.mail.messages, tabs=el("div","mtabs"), lg=el("div","plvalg"), l1=el("div"), body=el("pre");
-        Object.keys(d.mail.legend).forEach(function(k){var c=el("span","plva"); c.appendChild(el("i",null,k)); c.appendChild(document.createTextNode(d.mail.legend[k])); lg.appendChild(c);});
+        Object.keys(d.mail.legend).forEach(function(k){var c=el("span","plva k-"+k); c.appendChild(el("i",null,k)); c.appendChild(document.createTextNode(d.mail.legend[k])); lg.appendChild(c);});
         function show(i){ var x=ms[i]; btns.forEach(function(b,j){b.setAttribute("aria-pressed",j===i?"true":"false");}); l1.replaceChildren(document.createTextNode(x.when+" · to "+d.mail.to+(x.subject?" · Subject: ":""))); if(x.subject) l1.appendChild(fill(el("b"),x.subject,d.mail.vars)); body.replaceChildren();
-          x.parts.forEach(function(pt){ if(pt[0]){ var mk=el("mark","plva"); mk.appendChild(el("i",null,pt[0])); fill(mk,pt[1],d.mail.vars); body.appendChild(mk);} else fill(body,pt[1],d.mail.vars); }); MAILI=i; }
+          x.parts.forEach(function(pt){ if(pt[0]){ var mk=el("mark","plva k-"+pt[0]); mk.appendChild(el("i",null,pt[0])); fill(mk,pt[1],d.mail.vars); body.appendChild(mk);} else fill(body,pt[1],d.mail.vars); }); MAILI=i; }
         var btns=[]; ms.forEach(function(x,i){ if(d.mail.paths&&(i===0||ms[i-1].path!==x.path)){ var row=el("div","mrow"); row.appendChild(el("span","mpath",d.mail.paths[x.path]||"")); tabs.appendChild(row); } var b=el("button",null,x.tab); b.type="button"; b.addEventListener("click",function(ev){ev.stopPropagation(); show(i); b.blur();}); (tabs.lastChild&&tabs.lastChild.className==="mrow"?tabs.lastChild:tabs).appendChild(b); btns.push(b); });
         mh.appendChild(tabs); mh.appendChild(l1); mh.appendChild(lg); m.appendChild(mh); body.className="plvab"; m.appendChild(body); show(Math.min(MAILI,ms.length-1)); }
       else { var l1=el("div"); l1.appendChild(document.createTextNode("Step 1 · Email · Subject: ")); l1.appendChild(fill(el("b"),d.mail.subject,d.mail.vars)); mh.appendChild(l1); mh.appendChild(el("div",null,"Preview for "+d.mail.to)); m.appendChild(mh); m.appendChild(fill(el("pre"),d.mail.body,d.mail.vars)); }
