@@ -280,7 +280,7 @@
    ]
   ],
   "intro": [
-   "Plan: open with what CFOs pay outside counsel for routine contracts, prove it with one number, ask for 15 minutes, then stop. Before I write, two choices."
+   "Plan: open with what CFOs pay outside counsel for routine contracts, say why to believe us, prove it with two numbers, ask for 15 minutes, then stop. Before I write, two choices."
   ],
   "asks": [
    {
@@ -387,7 +387,7 @@
      "firstName": "⟦d.mail_first⟧",
      "companyName": "⟦d.mail_company⟧"
     },
-    "body": "[DEMO - DO NOT SEND]\nHi {{firstName}},\n\nAt software companies your size, a big share of outside legal spend goes on NDAs and standard vendor paper. Clausemate reviews those against your own rules in 10 minutes, and your lawyer only approves.\n\nIs that a cost you watch at {{companyName}}?\n\n⟦demo.sender⟧\n⟦demo.company⟧",
+    "body": "[DEMO - DO NOT SEND]\nHi {{firstName}},\n\nMuch of a software company's outside legal spend goes on NDAs and standard vendor paper. Clausemate checks those against your own rules, and your own lawyer approves every change.\n\nI spent 8 years as in-house counsel at a software company before founding Clausemate, and 14 US software companies are customers.\n\nIs outside counsel a cost you watch at {{companyName}}?\n\n⟦demo.sender⟧\nCEO, ⟦demo.company⟧",
     "messages": [
      {
       "path": "A",
@@ -400,7 +400,7 @@
        ],
        [
         "P",
-        "At software companies your size, a big share of outside legal spend goes on NDAs and vendor paper."
+        "Much of a software company's outside legal spend goes on NDAs and vendor paper. Clausemate checks those against your own rules for your lawyer to approve."
        ],
        [
         "",
@@ -408,11 +408,11 @@
        ],
        [
         "L",
-        "Clausemate reviews those against your own rules in 10 minutes."
+        "I was in-house counsel for 8 years before founding it."
        ],
        [
         "",
-        " Is that a cost you watch at {{companyName}}?"
+        " Is outside counsel a cost you watch at {{companyName}}?"
        ]
       ]
      },
@@ -423,15 +423,11 @@
       "parts": [
        [
         "",
-        "[DEMO - DO NOT SEND] \n{{firstName}}, one number behind this: "
+        "[DEMO - DO NOT SEND] {{firstName}}, two numbers behind this: "
        ],
        [
         "V",
-        "our customers cut outside counsel spend by about 40% in two quarters, mostly on NDAs and order forms."
-       ],
-       [
-        "",
-        "\n⟦demo.sender⟧"
+        "a 600-person customer cut its outside law-firm spend by 40% in two quarters, and a first review takes 10 minutes instead of 6 days in the legal queue."
        ]
       ]
      },
@@ -446,7 +442,7 @@
        ],
        [
         "A",
-        "would 15 minutes this week or next work? I'll show Clausemate on one of {{companyName}}'s own NDAs."
+        "would 15 minutes this week or next work? I'll run Clausemate live on an NDA, yours or a sample."
        ]
       ]
      },
@@ -457,19 +453,16 @@
       "parts": [
        [
         "",
-        "[DEMO - DO NOT SEND] \n{{firstName}}, I'll stop here. "
+        "[DEMO - DO NOT SEND] {{firstName}}, I'll stop here. "
        ],
        [
         "A",
-        "If contract review ever slows a deal at {{companyName}}, just reply and I'll send a 2-minute video."
-       ],
-       [
-        "",
-        "\n⟦demo.sender⟧"
+        "If outside legal spend or slow contract review ever matters at {{companyName}}, reply \"pilot\" and I'll send how our 30-day pilot works (setup takes a week)."
        ]
       ]
      },
      {
+      "path": "B",
       "tab": "M1 · P + L",
       "when": "Day 0 · Email",
       "subject": "Routine contracts at {{companyName}}",
@@ -480,43 +473,43 @@
        ],
        [
         "P",
-        "At software companies your size, a big share of outside legal spend goes on NDAs and standard vendor paper."
+        "Much of a software company's outside legal spend goes on NDAs and standard vendor paper. Clausemate checks those against your own rules, and your own lawyer approves every change."
        ],
        [
         "",
-        " "
+        "\n\n"
        ],
        [
         "L",
-        "Clausemate reviews those against your own rules in 10 minutes, and your lawyer only approves."
+        "I spent 8 years as in-house counsel at a software company before founding Clausemate, and 14 US software companies are customers."
        ],
        [
         "",
-        "\n\nIs that a cost you watch at {{companyName}}?\n\n⟦demo.sender⟧\n⟦demo.company⟧"
+        "\n\nIs outside counsel a cost you watch at {{companyName}}?\n\n⟦demo.sender⟧\nCEO, ⟦demo.company⟧"
        ]
-      ],
-      "path": "B"
+      ]
      },
      {
+      "path": "B",
       "tab": "M2 · V",
       "when": "+3 days · same email thread",
       "parts": [
        [
         "",
-        "[DEMO - DO NOT SEND]\n{{firstName}}, one number behind this: "
+        "[DEMO - DO NOT SEND]\n{{firstName}}, two numbers behind this: "
        ],
        [
         "V",
-        "our customers cut outside counsel spend by about 40% in two quarters, mostly on NDAs and order forms."
+        "a 600-person customer cut its outside law-firm spend by 40% in two quarters, and a first review takes 10 minutes instead of 6 days in the legal queue."
        ],
        [
         "",
-        "\n\n⟦demo.sender⟧"
+        "\n⟦demo.sender⟧"
        ]
-      ],
-      "path": "B"
+      ]
      },
      {
+      "path": "B",
       "tab": "M3 · A",
       "when": "+3 days · same email thread",
       "parts": [
@@ -526,16 +519,16 @@
        ],
        [
         "A",
-        "would 15 minutes this week or next work? I'll show it on one of {{companyName}}'s own NDAs."
+        "would 15 minutes this week or next work? I'll run Clausemate live on an NDA, yours or a sample."
        ],
        [
         "",
-        "\n\n⟦demo.sender⟧"
+        "\n⟦demo.sender⟧"
        ]
-      ],
-      "path": "B"
+      ]
      },
      {
+      "path": "B",
       "tab": "M4 · breakup",
       "when": "+4 days · same email thread",
       "parts": [
@@ -545,14 +538,13 @@
        ],
        [
         "A",
-        "If contract review ever slows a deal at {{companyName}}, just reply and I'll send a 2-minute video."
+        "If outside legal spend or slow contract review ever matters at {{companyName}}, reply \"pilot\" and I'll send how our 30-day pilot works (setup takes a week)."
        ],
        [
         "",
-        "\n\n⟦demo.sender⟧"
+        "\n⟦demo.sender⟧"
        ]
-      ],
-      "path": "B"
+      ]
      }
     ],
     "legend": {
