@@ -388,7 +388,184 @@
      "firstName": "⟦d.mail_first⟧",
      "companyName": "⟦d.mail_company⟧"
     },
-    "body": "[DEMO - DO NOT SEND]\n\nHi {{firstName}},\n\nAt software companies your size, a big share of outside legal spend goes on NDAs and standard vendor paper. Clausemate reviews those against your own rules in 10 minutes, and your lawyer only approves.\n\nIs that a cost you watch at {{companyName}}?\n\n⟦demo.sender⟧\n⟦demo.company⟧"
+    "body": "[DEMO - DO NOT SEND]\nHi {{firstName}},\n\nAt software companies your size, a big share of outside legal spend goes on NDAs and standard vendor paper. Clausemate reviews those against your own rules in 10 minutes, and your lawyer only approves.\n\nIs that a cost you watch at {{companyName}}?\n\n⟦demo.sender⟧\n⟦demo.company⟧",
+    "messages": [
+     {
+      "path": "A",
+      "tab": "M1 · P + L",
+      "when": "After the accept · LinkedIn message",
+      "parts": [
+       [
+        "",
+        "[DEMO - DO NOT SEND] Thanks for connecting, {{firstName}}. "
+       ],
+       [
+        "P",
+        "At software companies your size, a big share of outside legal spend goes on NDAs and vendor paper."
+       ],
+       [
+        "",
+        " "
+       ],
+       [
+        "L",
+        "Clausemate reviews those against your own rules in 10 minutes."
+       ],
+       [
+        "",
+        " Is that a cost you watch at {{companyName}}?"
+       ]
+      ]
+     },
+     {
+      "path": "A",
+      "tab": "M2 · V",
+      "when": "+1 day · LinkedIn message",
+      "parts": [
+       [
+        "",
+        "[DEMO - DO NOT SEND] \n{{firstName}}, one number behind this: "
+       ],
+       [
+        "V",
+        "our customers cut outside counsel spend by about 40% in two quarters, mostly on NDAs and order forms."
+       ],
+       [
+        "",
+        "\n⟦demo.sender⟧"
+       ]
+      ]
+     },
+     {
+      "path": "A",
+      "tab": "M3 · A",
+      "when": "+3 days · LinkedIn message",
+      "parts": [
+       [
+        "",
+        "[DEMO - DO NOT SEND] {{firstName}}, "
+       ],
+       [
+        "A",
+        "would 15 minutes this week or next work? I'll show Clausemate on one of {{companyName}}'s own NDAs."
+       ]
+      ]
+     },
+     {
+      "path": "A",
+      "tab": "M4 · breakup",
+      "when": "+1 day · LinkedIn message",
+      "parts": [
+       [
+        "",
+        "[DEMO - DO NOT SEND] \n{{firstName}}, I'll stop here. "
+       ],
+       [
+        "A",
+        "If contract review ever slows a deal at {{companyName}}, just reply and I'll send a 2-minute video."
+       ],
+       [
+        "",
+        "\n⟦demo.sender⟧"
+       ]
+      ]
+     },
+     {
+      "tab": "M1 · P + L",
+      "when": "Day 0 · Email",
+      "subject": "Routine contracts at {{companyName}}",
+      "parts": [
+       [
+        "",
+        "[DEMO - DO NOT SEND]\nHi {{firstName}},\n\n"
+       ],
+       [
+        "P",
+        "At software companies your size, a big share of outside legal spend goes on NDAs and standard vendor paper."
+       ],
+       [
+        "",
+        " "
+       ],
+       [
+        "L",
+        "Clausemate reviews those against your own rules in 10 minutes, and your lawyer only approves."
+       ],
+       [
+        "",
+        "\n\nIs that a cost you watch at {{companyName}}?\n\n⟦demo.sender⟧\n⟦demo.company⟧"
+       ]
+      ],
+      "path": "B"
+     },
+     {
+      "tab": "M2 · V",
+      "when": "+3 days · same email thread",
+      "parts": [
+       [
+        "",
+        "[DEMO - DO NOT SEND]\n{{firstName}}, one number behind this: "
+       ],
+       [
+        "V",
+        "our customers cut outside counsel spend by about 40% in two quarters, mostly on NDAs and order forms."
+       ],
+       [
+        "",
+        "\n\n⟦demo.sender⟧"
+       ]
+      ],
+      "path": "B"
+     },
+     {
+      "tab": "M3 · A",
+      "when": "+3 days · same email thread",
+      "parts": [
+       [
+        "",
+        "[DEMO - DO NOT SEND]\n{{firstName}}, "
+       ],
+       [
+        "A",
+        "would 15 minutes this week or next work? I'll show it on one of {{companyName}}'s own NDAs."
+       ],
+       [
+        "",
+        "\n\n⟦demo.sender⟧"
+       ]
+      ],
+      "path": "B"
+     },
+     {
+      "tab": "M4 · breakup",
+      "when": "+4 days · same email thread",
+      "parts": [
+       [
+        "",
+        "[DEMO - DO NOT SEND]\n{{firstName}}, I'll stop here. "
+       ],
+       [
+        "A",
+        "If contract review ever slows a deal at {{companyName}}, just reply and I'll send a 2-minute video."
+       ],
+       [
+        "",
+        "\n\n⟦demo.sender⟧"
+       ]
+      ],
+      "path": "B"
+     }
+    ],
+    "legend": {
+     "P": "Pitch",
+     "L": "Legitimacy",
+     "V": "Value",
+     "A": "Ask"
+    },
+    "paths": {
+     "A": "Path A · LinkedIn",
+     "B": "Path B · email"
+    }
    }
   }
  }
