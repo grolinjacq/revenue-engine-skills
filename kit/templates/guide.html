@@ -323,11 +323,12 @@ details.more>*:not(summary){margin-top:8px}
 <div class="wrap" role="tablist">
 <a href="#start" role="tab" id="t-start" aria-controls="tab-start" aria-selected="true">Start here</a>
 <a href="#setup" role="tab" id="t-setup" aria-controls="tab-setup" aria-selected="false">1. Set up</a>
-<span class="tabsep" aria-hidden="true">Reference and FAQ:</span>
+<span class="tabsep" aria-hidden="true">In the session:</span>
 <a href="#skill" role="tab" id="t-skill" aria-controls="tab-skill" aria-selected="false">⟦if has_launch_day⟧⟦ld.Day1⟧ · Build⟦else⟧How the workshop works⟦end⟧</a>
-<a href="#zip" role="tab" id="t-zip" aria-controls="tab-zip" aria-selected="false">What’s in the ZIP</a>
 ⟦if has_launch_day⟧<a href="#launch" role="tab" id="t-launch" aria-controls="tab-launch" aria-selected="false">⟦ld.Day2⟧ · Launch</a>
-⟦end⟧<a href="#first" role="tab" id="t-first" aria-controls="tab-first" aria-selected="false">Your first campaign</a>
+⟦end⟧<span class="tabsep" aria-hidden="true">Look up later:</span>
+<a href="#zip" role="tab" id="t-zip" aria-controls="tab-zip" aria-selected="false">What’s in the ZIP</a>
+<a href="#first" role="tab" id="t-first" aria-controls="tab-first" aria-selected="false">Your first campaign</a>
 <a href="#more" role="tab" id="t-more" aria-controls="tab-more" aria-selected="false">More playbooks</a>
 <a href="#stack" role="tab" id="t-stack" aria-controls="tab-stack" aria-selected="false">Stack and costs</a>
 </div>
@@ -345,7 +346,7 @@ details.more>*:not(summary){margin-top:8px}
 <li><b>Now:</b> <a href="#s1">Set up, step 1</a>. Add the skill (the ZIP)⟦if prework⟧. Type <b>start here</b> in a new chat only in the session, after the demo.⟦else⟧ and type <b>start here</b> in a new chat.⟦end⟧</li>
 <li><b>Then:</b> answer Claude, one question at a time. When it needs your Clay or lemlist account, it sends you to Set up, step 2 or 3, for the link or the code. Come back only then.</li>
 </ol>
-<p class="note">Don’t work ahead on this page: doing steps in parallel is how setups break. The tabs after Set up are reference and FAQ, for questions and for after the session. Claude didn’t send you to Clay after the questions about your company? Open <a href="#s2">Set up, step 2</a> yourself, or ask ⟦host.first⟧.</p>
+<p class="note">Don’t work ahead on this page: doing steps in parallel is how setups break. The other tabs are for looking things up: what happens in each session, then what to do after it. Claude didn’t send you to Clay after the questions about your company? Open <a href="#s2">Set up, step 2</a> yourself, or ask ⟦host.first⟧.</p>
 <a class="btn" href="#s1">Go to Set up, step 1</a>
 </section>
 
@@ -366,12 +367,15 @@ details.more>*:not(summary){margin-top:8px}
 <ol class="toc">
 <li><a href="#setup"><span class="n">1</span><span><span class="t">Set up</span><span class="d">The skill first, then it walks you through Clay and lemlist with the codes.⟦if prework⟧ Before the session: only the skill, a few minutes.⟦else⟧ About ⟦guide.setup_minutes⟧ minutes.⟦end⟧</span></span></a></li>
 </ol>
-<details class="more"><summary>Reference and FAQ (not needed during the session)</summary>
+<h3>In the session: what happens, step by step</h3>
 <ol class="toc">
 <li><a href="#skill"><span class="n">i</span><span><span class="t">⟦if has_launch_day⟧⟦ld.Day1⟧ · Build⟦else⟧How the workshop works⟦end⟧</span><span class="d">What your assistant asks, what to answer and what you get at each step.</span></span></a></li>
-<li><a href="#zip"><span class="n">i</span><span><span class="t">What’s in the ZIP</span><span class="d">The 24 skills, the playbooks and the practice files inside the download.</span></span></a></li>
 ⟦if has_launch_day⟧<li><a href="#launch"><span class="n">i</span><span><span class="t">⟦ld.Day2⟧ · Launch</span><span class="d">Six steps to a live campaign, launched by your own click.</span></span></a></li>
-⟦end⟧<li><a href="#first"><span class="n">i</span><span><span class="t">Your first campaign</span><span class="d">The steps Claude runs, and how to run them by hand without the skill.</span></span></a></li>
+⟦end⟧</ol>
+<details class="more"><summary>Look up later (not needed in the session)</summary>
+<ol class="toc">
+<li><a href="#zip"><span class="n">i</span><span><span class="t">What’s in the ZIP</span><span class="d">The 24 skills, the playbooks and the practice files inside the download.</span></span></a></li>
+<li><a href="#first"><span class="n">i</span><span><span class="t">Your first campaign</span><span class="d">The steps Claude runs, and how to run them by hand without the skill.</span></span></a></li>
 <li><a href="#more"><span class="n">i</span><span><span class="t">More playbooks</span><span class="d">Four more use cases, one prompt each. For after your first campaign.</span></span></a></li>
 <li><a href="#stack"><span class="n">i</span><span><span class="t">Stack and costs</span><span class="d">What is free and what it costs later.</span></span></a></li>
 </ol>
@@ -487,7 +491,7 @@ details.more>*:not(summary){margin-top:8px}
 </section>
 
 <p class="note" style="text-align:center"><b>Step 1 done?</b> Go back to your chat and answer Claude. It sends you to step 2 or 3 when it needs a link or a code.</p>
-<div class="pager"><a class="btn ghost" href="#start">← Back</a><a class="btn ghost" href="#skill">Reference: ⟦if has_launch_day⟧⟦ld.Day1⟧ · Build⟦else⟧How the workshop works⟦end⟧ →</a></div>
+<div class="pager"><a class="btn ghost" href="#start">← Back</a><a class="btn ghost" href="#skill">In the session: ⟦if has_launch_day⟧⟦ld.Day1⟧ · Build⟦else⟧How the workshop works⟦end⟧ →</a></div>
 </section>
 
 <!-- ================= TAB 2: HOW THE SKILL WORKS ================= -->
@@ -638,7 +642,7 @@ details.more>*:not(summary){margin-top:8px}
 <p class="muted" style="font-size:15px">Everything else, say it in your own words and your own language: “make it shorter”, “use simpler words”, “email only”, “change the buyer”. The words <code>all good</code>, <code>wrap up</code> and <code>resume</code> in this guide work the same way: plain words the assistant understands, nothing to memorise.</p>
 </section>
 
-<div class="pager"><a class="btn ghost" href="#setup">← Back</a><a class="btn next" href="#zip">Next: What’s in the ZIP →</a></div>
+<div class="pager"><a class="btn ghost" href="#setup">← Back</a>⟦if has_launch_day⟧<a class="btn next" href="#launch">Next: ⟦ld.Day2⟧ · Launch →</a>⟦else⟧<a class="btn next" href="#zip">Next: What’s in the ZIP →</a>⟦end⟧</div>
 </section>
 <!-- ================= WHAT'S IN THE ZIP ================= -->
 <section class="tab" id="tab-zip" data-tab="zip" role="tabpanel" aria-labelledby="t-zip" hidden>
@@ -667,7 +671,7 @@ details.more>*:not(summary){margin-top:8px}
 <p class="muted small">The full workspace has 48 skills in Claude Code (38 in Codex), with more for CRM and HubSpot: <a href="https://github.com/grolinjacq/revenue-engine-skills/blob/main/SKILLS.md" target="_blank" rel="noopener">see the list on GitHub</a>.</p>
 </section>
 
-<div class="pager"><a class="btn ghost" href="#skill">← Back</a>⟦if has_launch_day⟧<a class="btn next" href="#launch">Next: ⟦ld.Day2⟧ · Launch →</a>⟦else⟧<a class="btn next" href="#first">Next: Your first campaign →</a>⟦end⟧</div>
+<div class="pager"><a class="btn ghost" href="#⟦if has_launch_day⟧launch⟦else⟧skill⟦end⟧">← Back</a><a class="btn next" href="#first">Next: Your first campaign →</a></div>
 </section>⟦if has_launch_day⟧
 <!-- ================= DAY 2: LAUNCH (two-day format only) ================= -->
 <section class="tab" id="tab-launch" data-tab="launch" role="tabpanel" aria-labelledby="t-launch" hidden>
@@ -730,7 +734,7 @@ details.more>*:not(summary){margin-top:8px}
 <p class="note">Not ready today? The assistant gives you a launch-by date and what’s left; come back any time with your files and type <code>resume</code>. Asked to approve a launch, a start, a resume, a send, a mailbox connection or a purchase? Click Deny: launching is always your own click in lemlist.</p>
 </section>
 
-<div class="pager"><a class="btn ghost" href="#zip">← Back</a><a class="btn next" href="#first">Next: Your first campaign →</a></div>
+<div class="pager"><a class="btn ghost" href="#skill">← Back</a><a class="btn next" href="#zip">Next: Look up later →</a></div>
 </section>⟦end⟧
 
 <!-- ================= TAB 3: FIRST CAMPAIGN ================= -->
@@ -961,7 +965,7 @@ Don't change anything in the CRM. Tell me how many rows you removed, for each re
 
 </section></div></details>
 </div>
-<div class="pager"><a class="btn ghost" href="#⟦if has_launch_day⟧launch⟦else⟧zip⟦end⟧">← Back</a><a class="btn next" href="#more">Next: More playbooks →</a></div>
+<div class="pager"><a class="btn ghost" href="#zip">← Back</a><a class="btn next" href="#more">Next: More playbooks →</a></div>
 </section>
 
 <!-- ================= TAB 4: MORE PLAYBOOKS ================= -->
