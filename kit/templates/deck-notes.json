@@ -189,6 +189,17 @@
   "⟦if has_launch_day⟧The assistant runs 10 checks in the order a prospect meets them: 3 seconds (the invite), 30 seconds (the click), 3 minutes (the company page). These 6 are the musts, numbered as the assistant numbers them (1, 2, 3, 4, 8, 9).⟦end⟧",
   "⟦if has_launch_day⟧Short of time: musts only, the rest goes on the 7-day card. No company page yet: creating one is homework, about 10 minutes.⟦end⟧"
  ],
+ "profile-chat": [
+  "⟦if has_p3_replay⟧~1:30. One command: profile check, with the PDF and 3 screenshots attached. The profile is made up; Claude never opened LinkedIn.⟦end⟧",
+  "⟦if has_p3_replay⟧Claude reads lemlist (read only) for the campaign status and which LinkedIn account sends, the founder's own files (persona, message 1), then the uploads. Results come musts first.⟦end⟧",
+  "⟦if has_p3_replay⟧The only question is a proof point, and it comes from the founder's own sequence. Text is written only for what failed. The founder pastes it in LinkedIn. The replay skips the upload question and the \"A: give me the text\" answer to save time.⟦end⟧",
+  "⟦if has_p3_replay⟧Short on time: skip this replay; the next slide is enough to start.⟦end⟧"
+ ],
+ "p3-team": [
+  "⟦if has_launch_day⟧Teams with 2 or more people on LinkedIn: a prospect who clicks one of you often looks at the others. The assistant offers a team pass once, about 5 minutes, after the founder's own text. Short on time: it goes on the 7-day card.⟦end⟧",
+  "⟦if has_launch_day⟧Three team checks: one company line (same name, same company page), one promise (each role in its own words, same buyer and outcome), no conflicts (another current company, an old product, two people with the same top title). Sending people first.⟦end⟧",
+  "⟦if has_launch_day⟧Example: four real HappyRobot FDE and GTM headlines (public LinkedIn headlines as saved in Dex, Dec 2026; they may have changed). Each carries the same company stamp and one role, so a prospect who clicks two of them sees one company. Most stop there: add the buyer's outcome after the stamp.⟦end⟧"
+ ],
  "p3-do": [
   "⟦if has_launch_day⟧Inputs: on their own profile, More, then Save to PDF, plus 3 screenshots: the top of the profile, the Featured section and the company page. Or paste the headline and About as text: the visual checks are then skipped, never guessed.⟦end⟧",
   "⟦if has_launch_day⟧The assistant never opens, logs in to or scrapes LinkedIn. The photo is checked for framing and quality only, never looks. Every edit is the founder's, in LinkedIn. It gives 3 headline options, the first 300 characters of About, and a company tagline if needed.⟦end⟧",

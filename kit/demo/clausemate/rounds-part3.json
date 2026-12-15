@@ -1,0 +1,155 @@
+{
+ "profile": {
+  "hello": "Day 2, Part 3, on a made-up profile for this demo. Let's check the profile your invites point to.",
+  "prompt": "profile check",
+  "steps": [
+   [
+    "lemlist",
+    "Reading your campaign status",
+    "running (in this replay)",
+    900,
+    "get_campaign_details"
+   ],
+   [
+    "Claude",
+    "Reading your files: icp.md, the sequence, team-profile.md",
+    "persona · message 1",
+    900
+   ],
+   [
+    "Claude",
+    "Reading the Profile.pdf and 3 screenshots you attached",
+    "4 files",
+    1100
+   ],
+   [
+    "lemlist",
+    "Checking which LinkedIn account sends this campaign",
+    "⟦demo.sender⟧ · matches",
+    1000,
+    "get_campaign_senders"
+   ],
+   [
+    "Claude",
+    "Running 10 checks in the order a prospect sees them",
+    "3 musts to fix",
+    1200
+   ]
+  ],
+  "intro": [
+   "Message 1 says ⟦demo.company⟧ checks NDAs and vendor paper against your own rules. Your headline and About don't say that yet, and your first Featured item is an old product. Photo, frame and sender pass. One question before I write the text."
+  ],
+  "asks": [
+   {
+    "q": "One real proof point for your About?",
+    "a": "14 US software companies are customers (from your message 1)",
+    "b": "None yet, leave it out",
+    "ifB": "Fine: the About gets no proof line. (This is a scripted demo, so the result screen shows answer A. In your own chat, B works too.)"
+   }
+  ],
+  "steps2": [
+   [
+    "Claude",
+    "Writing text only for the checks that failed",
+    "4 fixes",
+    1100
+   ],
+   [
+    "Claude",
+    "Checking it: buyer in the first 60 characters, facts only from your files",
+    "passed",
+    900
+   ],
+   [
+    "Claude",
+    "Saving profile-check.md and the 7-day card",
+    "2 files",
+    800
+   ]
+  ],
+  "after": [
+   [
+    "Paste it yourself in LinkedIn, after turning off 'Share profile updates with your network'.",
+    ""
+   ]
+  ],
+  "result": {
+   "headline": "3 of 6 musts to fix. Your text is ready to paste.",
+   "tag": "· made-up profile for the demo: Claude never opened LinkedIn",
+   "stats": [
+    [
+     "10",
+     "checks"
+    ],
+    [
+     "6",
+     "musts"
+    ],
+    [
+     "3",
+     "musts to fix"
+    ],
+    [
+     "0",
+     "LinkedIn logins"
+    ]
+   ],
+   "checks": [
+    [
+     "1",
+     "Photo is you",
+     true,
+     "one person, head and shoulders",
+     true
+    ],
+    [
+     "2",
+     "Buyer in the first 60 characters",
+     false,
+     "“Founder & CEO at ⟦demo.company⟧ | AI, LegalTech…”",
+     true
+    ],
+    [
+     "3",
+     "No “Open to work”",
+     true,
+     "no frame, no banner",
+     true
+    ],
+    [
+     "4",
+     "Message 1's promise",
+     false,
+     "About opens on your career, not the spend",
+     true
+    ],
+    [
+     "8",
+     "Nothing contradicts",
+     false,
+     "Featured: “Our HR chatbot launch”",
+     true
+    ],
+    [
+     "9",
+     "The profile that sends",
+     true,
+     "lemlist: your account",
+     true
+    ]
+   ],
+   "paste": [
+    {
+     "k": "Headline · 1 of 3 options",
+     "t": "Helping CFOs cut outside counsel spend on routine contracts | CEO, ⟦demo.company⟧ | ex-in-house counsel"
+    },
+    {
+     "k": "About · new first 300 characters",
+     "t": "Much of a software company's outside legal spend goes on NDAs and vendor paper. ⟦demo.company⟧ checks those against your own rules, for your lawyer to approve. 14 US software companies are customers. I was in-house counsel for 8 years. Happy to show you in a short call."
+    }
+   ],
+   "foot": "Tagline: “Less outside-counsel spend on routine contracts for software companies”. Featured: unpin “Our HR chatbot launch” (it contradicts the campaign) and pin your case study page first. You make every edit yourself.",
+   "others": "The other 4: 5 passes; 6 (old Featured item), 7 (tagline names no buyer) and 10 (no proof on the profile) get a fix."
+  }
+ }
+}
