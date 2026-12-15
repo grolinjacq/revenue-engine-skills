@@ -190,7 +190,7 @@
   "⟦if has_launch_day⟧Short of time: musts only, the rest goes on the 7-day card. No company page yet: creating one is homework, about 10 minutes.⟦end⟧"
  ],
  "p3-do": [
-  "⟦if has_launch_day⟧Inputs: on their own profile, More, then Save to PDF, plus a screenshot of the top of the profile and of the company page. Or paste the headline and About as text: the visual checks are then skipped, never guessed.⟦end⟧",
+  "⟦if has_launch_day⟧Inputs: on their own profile, More, then Save to PDF, plus 3 screenshots: the top of the profile, the Featured section and the company page. Or paste the headline and About as text: the visual checks are then skipped, never guessed.⟦end⟧",
   "⟦if has_launch_day⟧The assistant never opens, logs in to or scrapes LinkedIn. The photo is checked for framing and quality only, never looks. Every edit is the founder's, in LinkedIn. It gives 3 headline options, the first 300 characters of About, and a company tagline if needed.⟦end⟧",
   "⟦if has_launch_day⟧Turn off 'Share profile updates with your network' before editing, so the network isn't pinged for each change.⟦end⟧"
  ],
