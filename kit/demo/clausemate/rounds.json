@@ -280,7 +280,7 @@
    ]
   ],
   "intro": [
-   "Plan: open with what CFOs pay outside counsel for routine contracts, prove it with one number, ask for 15 minutes, then stop. Before I write, two choices."
+   "Plan: open with what CFOs pay outside counsel for routine contracts, say why to believe us, prove it with two numbers, ask for 15 minutes, then stop. Before I write, two choices."
   ],
   "asks": [
    {
@@ -366,11 +366,10 @@
     {
      "day": "Path A",
      "ch": [
-      "LinkedIn",
-      "Email"
+      "LinkedIn"
      ],
-     "t": "Accepted: LinkedIn opener, email proof, LinkedIn ask, email breakup",
-     "s": "3, 3 and 4 days apart"
+     "t": "Accepted: opener, proof, ask and breakup, all on LinkedIn",
+     "s": "1, 3 and 1 days apart"
     },
     {
      "day": "Path B",
@@ -388,7 +387,176 @@
      "firstName": "⟦d.mail_first⟧",
      "companyName": "⟦d.mail_company⟧"
     },
-    "body": "[DEMO - DO NOT SEND]\n\nHi {{firstName}},\n\nAt software companies your size, a big share of outside legal spend goes on NDAs and standard vendor paper. Clausemate reviews those against your own rules in 10 minutes, and your lawyer only approves.\n\nIs that a cost you watch at {{companyName}}?\n\n⟦demo.sender⟧\n⟦demo.company⟧"
+    "body": "[DEMO - DO NOT SEND]\nHi {{firstName}},\n\nMuch of a software company's outside legal spend goes on NDAs and standard vendor paper. Clausemate checks those against your own rules, and your own lawyer approves every change.\n\nI spent 8 years as in-house counsel at a software company before founding Clausemate, and 14 US software companies are customers.\n\nIs outside counsel a cost you watch at {{companyName}}?\n\n⟦demo.sender⟧\nCEO, ⟦demo.company⟧",
+    "messages": [
+     {
+      "path": "A",
+      "tab": "M1 · P + L",
+      "when": "After the accept · LinkedIn message",
+      "parts": [
+       [
+        "",
+        "[DEMO - DO NOT SEND] Thanks for connecting, {{firstName}}. "
+       ],
+       [
+        "P",
+        "Much of a software company's outside legal spend goes on NDAs and vendor paper. Clausemate checks those against your own rules for your lawyer to approve."
+       ],
+       [
+        "",
+        " "
+       ],
+       [
+        "L",
+        "I was in-house counsel for 8 years before founding it."
+       ],
+       [
+        "",
+        " Is outside counsel a cost you watch at {{companyName}}?"
+       ]
+      ]
+     },
+     {
+      "path": "A",
+      "tab": "M2 · V",
+      "when": "+1 day · LinkedIn message",
+      "parts": [
+       [
+        "",
+        "[DEMO - DO NOT SEND] {{firstName}}, two numbers behind this: "
+       ],
+       [
+        "V",
+        "a 600-person customer cut its outside law-firm spend by 40% in two quarters, and a first review takes 10 minutes instead of 6 days in the legal queue."
+       ]
+      ]
+     },
+     {
+      "path": "A",
+      "tab": "M3 · A",
+      "when": "+3 days · LinkedIn message",
+      "parts": [
+       [
+        "",
+        "[DEMO - DO NOT SEND] {{firstName}}, "
+       ],
+       [
+        "A",
+        "would 15 minutes this week or next work? I'll run Clausemate live on an NDA, yours or a sample."
+       ]
+      ]
+     },
+     {
+      "path": "A",
+      "tab": "M4 · breakup",
+      "when": "+1 day · LinkedIn message",
+      "parts": [
+       [
+        "",
+        "[DEMO - DO NOT SEND] {{firstName}}, I'll stop here. "
+       ],
+       [
+        "A",
+        "If outside legal spend or slow contract review ever matters at {{companyName}}, reply \"pilot\" and I'll send how our 30-day pilot works (setup takes a week)."
+       ]
+      ]
+     },
+     {
+      "path": "B",
+      "tab": "M1 · P + L",
+      "when": "Day 0 · Email",
+      "subject": "Routine contracts at {{companyName}}",
+      "parts": [
+       [
+        "",
+        "[DEMO - DO NOT SEND]\nHi {{firstName}},\n\n"
+       ],
+       [
+        "P",
+        "Much of a software company's outside legal spend goes on NDAs and standard vendor paper. Clausemate checks those against your own rules, and your own lawyer approves every change."
+       ],
+       [
+        "",
+        "\n\n"
+       ],
+       [
+        "L",
+        "I spent 8 years as in-house counsel at a software company before founding Clausemate, and 14 US software companies are customers."
+       ],
+       [
+        "",
+        "\n\nIs outside counsel a cost you watch at {{companyName}}?\n\n⟦demo.sender⟧\nCEO, ⟦demo.company⟧"
+       ]
+      ]
+     },
+     {
+      "path": "B",
+      "tab": "M2 · V",
+      "when": "+3 days · same email thread",
+      "parts": [
+       [
+        "",
+        "[DEMO - DO NOT SEND]\n{{firstName}}, two numbers behind this: "
+       ],
+       [
+        "V",
+        "a 600-person customer cut its outside law-firm spend by 40% in two quarters, and a first review takes 10 minutes instead of 6 days in the legal queue."
+       ],
+       [
+        "",
+        "\n⟦demo.sender⟧"
+       ]
+      ]
+     },
+     {
+      "path": "B",
+      "tab": "M3 · A",
+      "when": "+3 days · same email thread",
+      "parts": [
+       [
+        "",
+        "[DEMO - DO NOT SEND]\n{{firstName}}, "
+       ],
+       [
+        "A",
+        "would 15 minutes this week or next work? I'll run Clausemate live on an NDA, yours or a sample."
+       ],
+       [
+        "",
+        "\n⟦demo.sender⟧"
+       ]
+      ]
+     },
+     {
+      "path": "B",
+      "tab": "M4 · breakup",
+      "when": "+4 days · same email thread",
+      "parts": [
+       [
+        "",
+        "[DEMO - DO NOT SEND]\n{{firstName}}, I'll stop here. "
+       ],
+       [
+        "A",
+        "If outside legal spend or slow contract review ever matters at {{companyName}}, reply \"pilot\" and I'll send how our 30-day pilot works (setup takes a week)."
+       ],
+       [
+        "",
+        "\n⟦demo.sender⟧"
+       ]
+      ]
+     }
+    ],
+    "legend": {
+     "P": "Pitch",
+     "L": "Legitimacy",
+     "V": "Value",
+     "A": "Ask"
+    },
+    "paths": {
+     "A": "Path A · LinkedIn",
+     "B": "Path B · email"
+    }
    }
   }
  }
