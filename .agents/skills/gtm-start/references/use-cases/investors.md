@@ -158,7 +158,7 @@ Prompt: 1. Either (a) give me one email draft per target in a text file, or (b) 
 lemlist not connected? Do it in the lemlist app
 
 - Ask: "Give me the leads as a lemlist import CSV." In lemlist: Campaigns, New campaign, import the CSV, use {{subject1}}, {{body1}} and {{body2}} as the two steps, so each target gets their own note.
-- Check your mailbox and weekdays, and leave it paused.
+- Check your mailbox and the market’s working days, and leave it paused.
 
 Safe mode
 The assistant writes the drafts, import CSV and campaign it would have created. Nothing is created.
