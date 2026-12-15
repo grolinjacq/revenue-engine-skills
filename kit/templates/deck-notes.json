@@ -139,7 +139,7 @@
   "⟦if has_launch_day⟧Source: Smartlead, reply timing across 850M emails: https://www.smartlead.ai/benchmarks/how-long-to-wait-for-cold-email-reply⟦end⟧"
  ],
  "d2-desk": [
-  "⟦if has_launch_day⟧Right after the click, about 25 minutes, one item per message. Short of time, cut from the end: the rest goes on the loop card.⟦end⟧",
+  "⟦if has_launch_day⟧Right after the click, about 20 minutes, one item per message. Short of time, cut from the end: the rest goes on the loop card.⟦end⟧",
   "⟦if has_launch_day⟧1 Replies reach you: lemlist's inbox and your own mailbox. 2 A daily slot: 10 minutes in your calendar until day 7. 3 Booking link: book a test slot with yourself. 4 Reply library: five answer templates (interested, objection, referral, not now, stop). 5 Where leads dropped: one line from ⟦ld.yesterdays⟧ files, one change for the NEXT campaign in v2-plan.md.⟦end⟧",
   "⟦if has_launch_day⟧A real reply during the session comes first. A real opt-out: do-not-contact at once; the assistant offers lemlist's unsubscribe (go, unsubscribe <name>), and until then later steps can still send.⟦end⟧"
  ],
@@ -173,6 +173,27 @@
   "⟦if has_d2_replay⟧The note comes from what a reply said, not from a count: the number drew a doubt (how do you measure it?), so the next campaign says how it is measured. Do not credit the proof email: the people who got it had accepted on LinkedIn first, so they were warmer anyway. For a NEW campaign with new people; the running sequence is never edited.⟦end⟧",
   "⟦if has_d2_replay⟧9 people is a small number: a direction, not proof. Never call a winner on a list this size. The daily check runs until day 7. The last email is due on day 16, so the founder's card adds one last daily check on day 18: read the email path again then.⟦end⟧"
  ],
+ "p3-cover": [
+  "⟦if has_launch_day⟧Part 3, about 15 minutes. Founders still on a launch step, or with a real reply in, finish that first.⟦end⟧",
+  "⟦if has_launch_day⟧Why now: invites go out from the first sending slot, and prospects look at the profile over the next days while they decide. They see the profile as it is when they look.⟦end⟧"
+ ],
+ "p3-invite": [
+  "⟦if has_launch_day⟧A LinkedIn invite shows the photo, the name and roughly the first 60 to 70 characters of the headline. That is all most prospects see before they accept or ignore.⟦end⟧",
+  "⟦if has_launch_day⟧LinkedIn's own figure: a profile with a photo gets up to 21x more views and 9x more connection requests. It is about having a photo at all, not a perfect one.⟦end⟧"
+ ],
+ "p3-match": [
+  "⟦if has_launch_day⟧The test generic profile guides miss: does the profile repeat the promise of message 1, in the buyer's words, for the same company the emails come from?⟦end⟧",
+  "⟦if has_launch_day⟧The worst case is a contradiction: the headline still names an old pivot (AI for HR) while the campaign pitches contract review to CFOs. Prospects notice.⟦end⟧"
+ ],
+ "p3-checks": [
+  "⟦if has_launch_day⟧The assistant runs 10 checks in the order a prospect meets them: 3 seconds (the invite), 30 seconds (the click), 3 minutes (the company page). These 6 are the musts, numbered as the assistant numbers them (1, 2, 3, 4, 8, 9).⟦end⟧",
+  "⟦if has_launch_day⟧Short of time: musts only, the rest goes on the 7-day card. No company page yet: creating one is homework, about 10 minutes.⟦end⟧"
+ ],
+ "p3-do": [
+  "⟦if has_launch_day⟧Inputs: on their own profile, More, then Save to PDF, plus 3 screenshots: the top of the profile, the Featured section and the company page. Or paste the headline and About as text: the visual checks are then skipped, never guessed.⟦end⟧",
+  "⟦if has_launch_day⟧The assistant never opens, logs in to or scrapes LinkedIn. The photo is checked for framing and quality only, never looks. Every edit is the founder's, in LinkedIn. It gives 3 headline options, the first 300 characters of About, and a company tagline if needed.⟦end⟧",
+  "⟦if has_launch_day⟧Turn off 'Share profile updates with your network' before editing, so the network isn't pinged for each change.⟦end⟧"
+ ],
  "d2-close": [
   "⟦if has_launch_day⟧Count of launched campaigns, if you track it.⟦end⟧",
   "⟦if has_launch_day⟧Not launched today: the assistant gives a launch-by date and the same loop.⟦end⟧",
@@ -187,5 +208,8 @@
  ],
  "d2-t-iterate": [
   "⟦if has_launch_day⟧Backup. List (who you target), then message (what you say), then ask (the next step you propose), then channel. Decision rule written before the results.⟦end⟧"
+ ],
+ "p3-t-evidence": [
+  "⟦if has_launch_day⟧Backup. Fact: LinkedIn's photo figure (21x views, 9x requests). Vendor data: average acceptance about 26 to 28.5% (Expandi, 13.2M requests; Belkins). No public controlled study shows profile edits raise acceptance, so this stays a 15-minute check focused on matching the message.⟦end⟧"
  ]
 }
