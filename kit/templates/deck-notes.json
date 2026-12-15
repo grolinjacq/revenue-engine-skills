@@ -68,7 +68,7 @@
   "No CRM? Skip that check: Claude dedupes against your own list."
  ],
  "campaign-chat": [
-  "4 messages on 3 paths: LinkedIn visit and invite first; accepted within 5 days, the messages alternate LinkedIn and email; not accepted, or no LinkedIn URL, all 4 go by email. Opener, proof, ask, breakup; one ask: a 15-minute call. Days are an example.",
+  "4 messages on 3 paths: LinkedIn visit and invite first; accepted within 5 days, all 4 messages go on LinkedIn; not accepted, or no LinkedIn URL, all 4 go by email. Opener, proof, ask, breakup; one ask: a 15-minute call. Days are an example.",
   "This is the skill's default tree, built with lemlist conditions. Anyone who replies leaves. Click Open in lemlist to show the real draft, then come back.",
   "Before launch, founders add lemlist's unsubscribe link in each email step (+ Add > Add unsubscribe link); this demo draft never sends, so it has none.",
   "⟦if run.draft_note⟧⟦run.draft_note⟧⟦end⟧",
@@ -79,7 +79,7 @@
   "~45 s. Before prompt 5: the skill builds every first campaign on P-L-V-A. Pitch, Legitimacy, Value, Ask.",
   "The four ingredients are spread across the steps, never crammed into one message. M2 to M4 go out only if there is no reply, so each message stands alone.",
   "Note: usually blank. M1 opens a conversation: pitch, a hint of legitimacy, a soft question, no link. M2 is the proof: one quantified result. M3 asks for the 15-minute call. M4 closes politely.",
-  "Watch for it in the next prompt: the same four messages go by email, or by LinkedIn plus email once the invite is accepted."
+  "Watch for it in the next prompt: the same four messages go by email, or by LinkedIn once the invite is accepted. Click the message tabs: each P, L, V and A part has its own colour."
  ],
  "recap": [
   "~30 s. Website in, draft campaign out. Live it takes about 10 minutes of chat, longer with approvals.",
