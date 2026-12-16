@@ -182,8 +182,11 @@ a.uc:hover{border-color:var(--accent)}
 .faq-search{display:flex;flex-direction:column;gap:4px}
 .faq-search label{font-size:13px;font-weight:600;color:var(--muted)}
 .faq-search input{width:100%;font:500 16px var(--font);color:var(--fg);background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px}
-.faq-search input:focus{border-color:var(--accent);outline:none}
+.faq-search input:focus{border-color:var(--accent)}
+.faq-search input:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px}
+#faq-n:empty{display:none}
 .faq-group{display:flex;flex-direction:column;gap:8px}
+.tab .faq-group{gap:8px}
 .tab .faq-group>h2{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-text);margin:10px 0 2px}
 .tab details.faq{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0;min-width:0}
 .tab details.faq[open]{border-color:var(--accent)}
@@ -193,6 +196,7 @@ a.uc:hover{border-color:var(--accent)}
 .tab details.faq[open]>summary::after{content:"\2212"}
 .faq-a{padding:0 16px 18px;display:flex;flex-direction:column;gap:12px;font-size:15px;min-width:0}
 .faq-a>h3{margin-top:6px}
+.tab details.faq.faq-top{order:-1}
 @media (max-width:520px){.tab details.faq>summary{padding:13px 14px;font-size:15.5px}.faq-a{padding:0 14px 16px}}
 /* Stack and costs tab */
 .stk{display:flex;flex-direction:column;gap:24px;font-size:15px;line-height:1.55}
@@ -671,7 +675,7 @@ details.more>*:not(summary){margin-top:8px}
 <dl>
 <dt>Assistant</dt><dd>Checks which mailbox lemlist will send from, and whether it is this campaign’s sender. Once you confirm the mailbox is yours, type <code>go, add sender &lt;mailbox&gt;</code> to make it the sender (or in lemlist: on an email step, the panel “Select senders for your campaign”).</dd>
 <dt>You</dt><dd>Connect your work email in lemlist yourself. ⟦p.Ask⟧ if your company admin must approve it.</dd>
-<dt>You get</dt><dd>The mailbox named, and a plain warning if it is Gmail or a brand-new domain.</dd>
+<dt>You get</dt><dd>The mailbox named, and a plain warning if it is Gmail or a brand-new domain. Why it matters: <a href="#mail">Your mailbox: send without burning it</a>.</dd>
 </dl>
 </details></li>
 <li class="stp"><details>
@@ -983,8 +987,8 @@ Don't change anything in the CRM. Tell me how many rows you removed, for each re
 </div>
 <div class="faq-group" id="g-mail">
 <h2 id="mail">Your mailbox: send without burning it</h2>
-<details class="faq" id="burn"><summary>What does “burning” my email account mean?</summary><div class="faq-a">
-<p>Gmail and Outlook give every mailbox and every domain a reputation. When your emails bounce, get marked as spam or are ignored, that reputation drops. Then <b>all</b> your mail lands in spam, including normal emails to clients and investors. That is a burnt mailbox or domain, and it can take weeks to recover.</p>
+<details class="faq" id="burn" data-k="burnt burned spam folder deliverability reputation blacklist blocklist e-mail"><summary>What does “burning” my email account mean?</summary><div class="faq-a">
+<p>Gmail and Outlook give every mailbox and every domain a reputation. When your emails bounce, get marked as spam or are ignored, that reputation drops. Then <b>all</b> your mail lands in spam, including normal emails to clients and investors. That is a burnt mailbox or domain, and recovering often takes weeks.</p>
 <p>The usual causes:</p>
 <ul>
 <li>Sending too much, too fast, from a new mailbox or a new domain.</li>
@@ -995,7 +999,8 @@ Don't change anything in the CRM. Tell me how many rows you removed, for each re
 </div></details>
 <details class="faq" id="burn-first"><summary>Is my first workshop campaign a risk to my mailbox?</summary><div class="faq-a">
 <p><b>Small, if you launch from a company mailbox you’ve used normally for months.</b> Your first campaign goes to about 20 people, a few a day, with work emails found by Clay and lemlist’s unsubscribe link in every email. That is far below lemlist’s limits.</p>
-<p>Before you launch, your assistant asks how old your domain is and reads the mailbox’s warm-up score in lemlist. If the mailbox is new, or its score is under 90, it suggests warming it up first (see below), and launching later.</p>
+<p>Before you launch, your assistant asks whether it is your normal company email, used for more than 2 months, and reads the mailbox’s warm-up score in lemlist. If the mailbox is new, or not yet warmed (see below), it suggests warming it up first and launching later.</p>
+<p><b>A free address (gmail.com, outlook.com…) is not used for the launch in this workshop:</b> you need a company mailbox. No company domain yet? Stop at the paused campaign, and set one up first (see below).</p>
 <p>The risk starts when you scale: hundreds of emails a week from your main mailbox. Before you scale, set up a separate outreach domain.</p>
 </div></details>
 <details class="faq" id="burn-domain"><summary>Should I send from my main domain or a new one?</summary><div class="faq-a">
@@ -1006,48 +1011,50 @@ Don't change anything in the CRM. Tell me how many rows you removed, for each re
 <li>Keep the same sender name, signature and website, so people recognise you.</li>
 <li>Need more volume later? Add mailboxes, rather than sending more from one.</li>
 </ul>
+<p><b>Example: 300 emails a week.</b> That is about 60 a day on 5 working days. At 25 to 30 a day per warmed mailbox (lemlist’s guidance below), you need 2 to 3 mailboxes on an outreach domain, each warmed before its first campaign. Until they are ready, keep your main mailbox to the small, warmed volume above.</p>
 </div></details>
-<details class="faq" id="burn-setup"><summary>How do I set up an outreach domain? (step by step)</summary><div class="faq-a">
+<details class="faq" id="burn-setup" data-k="spf dkim dmarc dns domain mailbox google workspace microsoft"><summary>How do I set up an outreach domain? (step by step)</summary><div class="faq-a">
 <ol>
 <li><b>Buy the domain</b> at any domain registrar. Choose a name close to your brand, as above.</li>
 <li><b>Point it to your website</b> (a redirect, in your registrar’s settings), so anyone who checks it lands on your real site. Common practice, not a lemlist rule.</li>
-<li><b>Create one or two mailboxes on it</b> with Google Workspace or Microsoft 365, each under a real person’s name, with a photo and a signature.</li>
-<li><b>Add the three DNS records</b> your mail provider gives you: SPF, DKIM (Google recommends a 2048-bit key) and DMARC (a <code>p=none</code> policy is enough to start). They prove the mail really comes from you.</li>
+<li><b>Create one or two mailboxes on it</b> with Google Workspace or Microsoft 365, each under a real person’s name (a photo and a signature help people trust it: common practice).</li>
+<li><b>Add the three DNS records</b> your mail provider gives you: SPF, DKIM (Google recommends a 2048-bit key) and DMARC (Google accepts a <code>p=none</code> policy to start). They prove the mail really comes from you.</li>
 <li><b>Connect the mailbox in lemlist:</b> Settings, then Sending settings, then Email, then Connect email address.</li>
-<li><b>Warm it up before any campaign</b> (next question). In lemlist’s example plan that takes about 8 weeks (40 days of ramp, then 14 stable days).</li>
+<li><b>Warm it up before any campaign</b> (next question). In lemlist’s example plan that takes about 8 weeks (40 days of ramp, then 14 stable days), but follow the score lemlist shows, not the calendar.</li>
 </ol>
 <p class="note">Your assistant never buys a domain or a mailbox, or connects one for you. These steps are yours, in your own accounts.</p>
 </div></details>
-<details class="faq" id="warmup"><summary>How do I warm up a mailbox with lemwarm? (step by step)</summary><div class="faq-a">
+<details class="faq" id="warmup" data-k="warmup warm up lemwarm deliverability"><summary>How do I warm up a mailbox with lemwarm? (step by step)</summary><div class="faq-a">
 <p>Warm-up sends a slowly growing number of emails between real inboxes, which open and reply to them. Mail providers learn that your mailbox is a normal sender. lemlist’s tool for this is lemwarm.</p>
 <ol>
 <li>In lemlist, connect and verify the mailbox, click <b>Start lemwarm</b> on the dashboard, then <b>Confirm</b>.</li>
 <li>Set the warm-up target to the number you plan to send a day. For a new mailbox lemlist suggests 30 to 40, with the daily increase left at 1.</li>
 <li><b>Send no campaign emails</b> from it while it warms up.</li>
 <li>Wait for the ramp: in lemlist’s example plan, about 40 days to reach the target, then 14 stable days (more than 90% in the inbox, nothing in spam).</li>
-<li><b>Launch only when lemlist shows a warm-up score of 90 or more.</b> This is the rule your assistant checks.</li>
+<li><b>Launch only when lemlist shows a warm-up score of 90 or more, after 14 stable days.</b> Under 90, lemlist treats the mailbox as still warming up: no campaigns. This is the rule your assistant checks.</li>
 <li>Keep lemwarm on after launch, at about 10 a day: it is your early warning. If you turn it off, run one of lemlist’s inbox placement tests once or twice a month instead.</li>
 <li>Paused the mailbox for more than 7 days? Ramp up again, faster (an increase of 3 a day).</li>
 </ol>
 <p class="muted small">Optional: add a rule in Gmail or Outlook that moves lemwarm emails out of your inbox. Check on lemlist’s pricing page which plans include lemwarm.</p>
 </div></details>
-<details class="faq" id="burn-limits"><summary>How many emails a day can I send?</summary><div class="faq-a">
-<p>lemlist’s guidance, per situation:</p>
+<details class="faq" id="burn-limits" data-k="daily limit volume per day quota e-mail"><summary>How many emails a day can I send?</summary><div class="faq-a">
+<p>lemlist’s guidance, per situation. These are ceilings, not targets: your first campaign stays far below them.</p>
 <ul>
 <li><b>Mailbox still warming up:</b> 0 campaign emails, lemwarm only.</li>
 <li><b>Domain less than a month old:</b> at most 100 emails a day for the whole domain, all its mailboxes together.</li>
 <li><b>Warmed Gmail or Google Workspace mailbox:</b> start at 10 to 15 a day, add 5 a week, stop at 25 to 30 a day.</li>
 <li><b>Any mailbox:</b> warm-up plus campaigns, 50 a day at most.</li>
+<li><b>Everything you send through one provider</b> (lemlist, lemwarm and your own replies): under 70 a day, lemlist says.</li>
 </ul>
 <p>Need more? Add mailboxes on your outreach domain, rather than sending more from one. Another mail provider (Outlook, your own server)? Follow its limits, and start low.</p>
 </div></details>
 <details class="faq" id="burn-trouble"><summary>How do I know my mailbox is in trouble, and what do I do?</summary><div class="faq-a">
-<p><b>Warning signs:</b> the lemwarm score falls under 80 (lemlist says pause and investigate under 65), bounces rise, or replies stop while you still send. If you have Google Postmaster Tools, a spam rate near 0.3% is the red line.</p>
+<p><b>Warning signs:</b> the warm-up score falls under 90 (under 80 while a campaign runs is a reputation problem, lemlist says), bounces rise, or replies stop while you still send. Google’s red line is a spam rate of 0.3%, shown in Google Postmaster Tools (it often shows no data at small volumes).</p>
 <ol>
-<li>Pause the campaign in lemlist. Keep lemwarm running.</li>
-<li>Check that SPF, DKIM and DMARC pass, in lemlist’s domain health check.</li>
+<li>Pause the campaign in lemlist. Keep lemwarm running, unless the score is under 65: then lemlist says pause lemwarm too, and restart it later with a short ramp.</li>
+<li>Check that SPF, DKIM and DMARC pass, in lemlist’s domain health check, and that your domain is on no blocklist.</li>
 <li>Clean the list: remove bounced and risky addresses, and anyone who asked to stop.</li>
-<li>Make the emails plainer: fewer links, no attachments, no images, one ask.</li>
+<li>Make the emails plainer: fewer links, no attachments, no images, one ask (common practice).</li>
 <li>Restart small, once the score is back at 90 or more.</li>
 </ol>
 </div></details>
@@ -1559,7 +1566,7 @@ Use a different fact in every note. Then check them against a quality list and f
     <tbody>
     <tr><td><b>AI assistant</b><br><span>Claude or ChatGPT</span></td><td>$0</td><td>$0 to $20</td><td>$0 to $20</td><td>$20</td></tr>
     <tr><td><b>Clay</b><br><span>finds companies, people, emails</span></td><td>$0<br><span>workshop credits</span></td><td>$0 the first month<br><span>then $185 (Launch)</span></td><td>$185 to $495<br><span>Launch or Growth</span></td><td>$495 or more<br><span>Growth</span></td></tr>
-    <tr><td><b>lemlist</b><br><span>sends email and LinkedIn</span></td><td>$0<br><span>trial or free month</span></td><td>$69 to $109</td><td>$69 to $109<br><span>2 mailboxes</span></td><td>$109<br><span>4 to 5 mailboxes</span></td></tr>
+    <tr><td><b>lemlist</b><br><span>sends email and LinkedIn</span></td><td>$0<br><span>trial or free month</span></td><td>$69 to $109</td><td>$69 to $109<br><span>about 4 mailboxes</span></td><td>$109 or more<br><span>about 7 to 8 mailboxes</span></td></tr>
     <tr class="tot"><td><b>Total a month</b></td><td><b>$0</b></td><td><b>$0, then about $254 to $314</b></td><td><b>about $254 to $624</b></td><td><b>about $624 or more</b></td></tr>
     <tr><td><b>Per lead</b></td><td>$0</td><td>about $2.50 to $3</td><td>about $0.50 to $1.25</td><td>about $0.60 or more</td></tr>
     </tbody>
@@ -1567,7 +1574,7 @@ Use a different fact in every note. Then check them against a quality list and f
   <details class="more"><summary>How these numbers are worked out</summary>
   <ul>
     <li><b>Clay:</b> planning figure of 5 to 20 credits per lead. Clay’s own examples run from about 1 credit (profile plus work email) to 6 to 20 (a fully enriched record), so your real use depends on how much you enrich. Launch is $185 a month with 2,500 credits, Growth $495 with 6,000; extra credits from $0.05 each. The ⟦offers.clay_credits⟧ workshop credits cover 100 to 400 leads once.</li>
-    <li><b>lemlist:</b> Email plan $69, Multichannel (with LinkedIn steps) $109, monthly billing. The price does not change with lead count; what changes is how many mailboxes you need. Rule of thumb, not a lemlist figure: about 50 emails a day per mailbox, 4 emails per lead. Extra mailboxes are billed by your email provider.</li>
+    <li><b>lemlist:</b> Email plan $69, Multichannel (with LinkedIn steps) $109, monthly billing. The price does not change with lead count; what changes is how many mailboxes you need. lemlist’s guidance: 25 to 30 campaign emails a day per warmed mailbox (see <a href="#burn-limits">How many emails a day can I send?</a>), and 4 emails per lead. Extra mailboxes and an outreach domain are billed by your email provider and domain registrar, not included here.</li>
     <li><b>LinkedIn:</b> one account sends roughly 100 invitations a week (rule of thumb), so above about 400 leads a month the rest go by email only.</li>
     <li><b>Cheaper:</b> replace Clay with a free list tool (Apollo free, Prospeo free), and the 100-lead column drops to about $69 to $89.</li>
     <li>Annual billing is about 10 to 20% lower. Taxes and local prices may differ.</li>
@@ -1656,6 +1663,7 @@ Use a different fact in every note. Then check them against a quality list and f
     var bar=links[tab].parentNode, l=links[tab];
     var lr=l.getBoundingClientRect(), br=bar.getBoundingClientRect();
     bar.scrollLeft=Math.max(0,bar.scrollLeft+(lr.left-br.left)-bar.clientWidth/2+lr.width/2);
+    if(tab==='faq'){var fqi=document.getElementById('faq-q');if(fqi&&fqi.value&&target){fqi.value='';fqi.dispatchEvent(new Event('input'));}pickPlaybook(target);}
     if(target){
       for(var d=target.closest('details');d;d=d.parentElement&&d.parentElement.closest('details')){d.open=true;}
       target.scrollIntoView({block:'start'});
@@ -1667,7 +1675,6 @@ Use a different fact in every note. Then check them against a quality list and f
       window.scrollTo(0,0);
     }
     current=tab;
-    if(tab==='faq')pickPlaybook(target);
     if(typeof fade==='function')fade();
   }
   /* FAQ, playbooks: only the selected playbook is visible */
@@ -1719,15 +1726,21 @@ Use a different fact in every note. Then check them against a quality list and f
   if(fq){
     var items=[].slice.call(document.querySelectorAll('#tab-faq details.faq'));
     var groups=[].slice.call(document.querySelectorAll('#tab-faq .faq-group'));
-    var words=items.map(function(d){return d.textContent.toLowerCase();});
+    var words=items.map(function(d){
+      var c=d.cloneNode(true); c.querySelectorAll('.prompt,details.fold').forEach(function(n){n.remove();});
+      return (c.textContent+' '+(d.getAttribute('data-k')||'')).toLowerCase();
+    });
+    var heads=items.map(function(d){return (d.querySelector('summary').textContent+' '+(d.getAttribute('data-k')||'')).toLowerCase();});
     fq.addEventListener('input',function(){
-      var w=fq.value.toLowerCase().trim().split(/\s+/).filter(Boolean), n=0;
+      var w=fq.value.toLowerCase().trim().split(/\s+/).filter(Boolean), n=0, hit=[];
       items.forEach(function(d,i){
         var ok=w.every(function(x){return words[i].indexOf(x)>-1;});
-        d.hidden=!ok; if(ok)n++;
+        d.hidden=!ok; if(ok){n++;hit.push(d);}
+        d.classList.toggle('faq-top',ok&&w.length>0&&w.every(function(x){return heads[i].indexOf(x)>-1;}));
       });
+      if(w.length&&n<=3){hit.forEach(function(d){d.open=true;});}
       groups.forEach(function(g){g.hidden=!g.querySelector('details.faq:not([hidden])');});
-      document.getElementById('faq-n').textContent=w.length?(n+(n===1?' answer':' answers')+' match'):'';
+      document.getElementById('faq-n').textContent=w.length?(n+(n===1?' answer':' answers')+' match'+(n<=3&&n>0?', opened below':'')):'';
       document.getElementById('faq-none').hidden=!(w.length&&n===0);
       var nav=document.querySelector('#tab-faq .onthis'); if(nav)nav.hidden=!!w.length;
     });
