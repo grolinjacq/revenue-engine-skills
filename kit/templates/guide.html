@@ -6,7 +6,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap">
 <style>
-/* Layout: one reading column. Brand bar, title, event strip, then a sticky tab bar; six tabs in journey order, each ending with Back / Next. Plug and Play look: navy ink, one violet accent. */
+/* Layout: one reading column. Brand bar, title, event strip, then a sticky tab bar: Start here, Set up, the session tabs, then one FAQ tab (search + folding questions), each ending with Back / Next. Plug and Play look: navy ink, one violet accent. */
 :root{
   --bg:#F5F5F7; --surface:#FFFFFF; --fg:#070E34; --muted:#666E86; --line:#DFE1EB;
   --accent:#5748F5; --accent-text:#5748F5; --tint:#EDECFC; --on-tint:#3024B1; --muted-on-tint:#4F566E;
@@ -70,7 +70,6 @@ b,strong{font-weight:600}
 .setfold-hint{display:inline-block;color:var(--accent-text);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:600;margin-bottom:8px}
 .setstep{scroll-margin-top:72px}
 .setfold[open] .setfold-hint{display:none}
-.tabbar .tabsep{flex:none;align-self:center;white-space:nowrap;font-size:12.5px;font-weight:600;color:var(--muted);padding:0 2px 0 10px;border-left:1px solid var(--line);margin-left:4px}
 .tabbar a[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#FFFFFF}
 .tabbar a:focus-visible,.btn:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,.toc a:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px}
 
@@ -138,11 +137,11 @@ a.uc:hover{border-color:var(--accent)}
 .lib .eyebrow{font-size:12px}
 .lib h2{font-size:24px}
 .lib h3{font-size:16.5px}
-.lib .facts,#tab-zip .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-.lib .fact,#tab-zip .fact{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;min-width:0}
-.lib .fact b,#tab-zip .fact b{display:block;font-size:.95rem;margin-bottom:2px}
-.lib .fact span,#tab-zip .fact span{color:var(--muted);font-size:.88rem}
-#tab-zip .facts{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.lib .facts,#g-zip .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.lib .fact,#g-zip .fact{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;min-width:0}
+.lib .fact b,#g-zip .fact b{display:block;font-size:.95rem;margin-bottom:2px}
+.lib .fact span,#g-zip .fact span{color:var(--muted);font-size:.88rem}
+#g-zip .facts{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
 .lib .modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 .lib .mode{border-radius:8px;padding:14px 16px;border:1px solid var(--line);background:var(--surface);min-width:0}
 .lib .mode.safe{background:var(--tint);border-color:transparent}
@@ -179,6 +178,22 @@ a.uc:hover{border-color:var(--accent)}
 .pbnav a.sel{border-color:var(--accent);background:var(--tint);box-shadow:inset 0 0 0 1px var(--accent)}
 .pbnav a.sel h3{color:var(--on-tint)}
 
+/* FAQ tab: one searchable list of folding questions, in groups */
+.faq-search{display:flex;flex-direction:column;gap:4px}
+.faq-search label{font-size:13px;font-weight:600;color:var(--muted)}
+.faq-search input{width:100%;font:500 16px var(--font);color:var(--fg);background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px}
+.faq-search input:focus{border-color:var(--accent);outline:none}
+.faq-group{display:flex;flex-direction:column;gap:8px}
+.tab .faq-group>h2{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-text);margin:10px 0 2px}
+.tab details.faq{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0;min-width:0}
+.tab details.faq[open]{border-color:var(--accent)}
+.tab details.faq>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;font-size:16px;font-weight:600;color:var(--fg);line-height:1.35}
+.tab details.faq>summary::-webkit-details-marker{display:none}
+.tab details.faq>summary::after{content:"+";flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--tint);color:var(--on-tint);font-weight:700;font-size:17px;line-height:1}
+.tab details.faq[open]>summary::after{content:"\2212"}
+.faq-a{padding:0 16px 18px;display:flex;flex-direction:column;gap:12px;font-size:15px;min-width:0}
+.faq-a>h3{margin-top:6px}
+@media (max-width:520px){.tab details.faq>summary{padding:13px 14px;font-size:15.5px}.faq-a{padding:0 14px 16px}}
 /* Stack and costs tab */
 .stk{display:flex;flex-direction:column;gap:24px;font-size:15px;line-height:1.55}
 .stk h2{font-size:21px;margin-bottom:12px}
@@ -323,14 +338,9 @@ details.more>*:not(summary){margin-top:8px}
 <div class="wrap" role="tablist">
 <a href="#start" role="tab" id="t-start" aria-controls="tab-start" aria-selected="true">Start here</a>
 <a href="#setup" role="tab" id="t-setup" aria-controls="tab-setup" aria-selected="false">1. Set up</a>
-<span class="tabsep" aria-hidden="true">In the session:</span>
 <a href="#skill" role="tab" id="t-skill" aria-controls="tab-skill" aria-selected="false">⟦if has_launch_day⟧⟦ld.Day1⟧ · Build⟦else⟧How the workshop works⟦end⟧</a>
 ⟦if has_launch_day⟧<a href="#launch" role="tab" id="t-launch" aria-controls="tab-launch" aria-selected="false">⟦ld.Day2⟧ · Launch</a>
-⟦end⟧<span class="tabsep" aria-hidden="true">Look up later:</span>
-<a href="#zip" role="tab" id="t-zip" aria-controls="tab-zip" aria-selected="false">What’s in the ZIP</a>
-<a href="#first" role="tab" id="t-first" aria-controls="tab-first" aria-selected="false">Your first campaign</a>
-<a href="#more" role="tab" id="t-more" aria-controls="tab-more" aria-selected="false">More playbooks</a>
-<a href="#stack" role="tab" id="t-stack" aria-controls="tab-stack" aria-selected="false">Stack and costs</a>
+⟦end⟧<a href="#faq" role="tab" id="t-faq" aria-controls="tab-faq" aria-selected="false">FAQ</a>
 </div>
 </nav>
 
@@ -346,7 +356,7 @@ details.more>*:not(summary){margin-top:8px}
 <li><b>Now:</b> <a href="#s1">Set up, step 1</a>. Download the ZIP⟦if prework⟧. Drop it into a new chat and type <b>start here</b> only in the session, after the demo.⟦else⟧, drop it into a new chat and type <b>start here</b>.⟦end⟧</li>
 <li><b>Then:</b> answer Claude, one question at a time. When it needs your Clay or lemlist account, it sends you to Set up, step 2 or 3, for the link or the code. Come back only then.</li>
 </ol>
-<p class="note">Don’t work ahead on this page: doing steps in parallel is how setups break. The other tabs are for looking things up: what happens in each session, then what to do after it. Claude didn’t send you to Clay after the questions about your company? Open <a href="#s2">Set up, step 2</a> yourself, or ask ⟦host.first⟧.</p>
+<p class="note">Don’t work ahead on this page: doing steps in parallel is how setups break. The Build⟦if has_launch_day⟧ and Launch tabs show⟦else⟧ tab shows⟦end⟧ what happens in the session; the FAQ answers everything else. Claude didn’t send you to Clay after the questions about your company? Open <a href="#s2">Set up, step 2</a> yourself, or ask ⟦host.first⟧.</p>
 <a class="btn" href="#s1">Go to Set up, step 1</a>
 </section>
 
@@ -372,14 +382,10 @@ details.more>*:not(summary){margin-top:8px}
 <li><a href="#skill"><span class="n">i</span><span><span class="t">⟦if has_launch_day⟧⟦ld.Day1⟧ · Build⟦else⟧How the workshop works⟦end⟧</span><span class="d">What your assistant asks, what to answer and what you get at each step.</span></span></a></li>
 ⟦if has_launch_day⟧<li><a href="#launch"><span class="n">i</span><span><span class="t">⟦ld.Day2⟧ · Launch</span><span class="d">Six steps to a live campaign, launched by your own click.</span></span></a></li>
 ⟦end⟧</ol>
-<details class="more"><summary>Look up later (not needed in the session)</summary>
+<h3>Look up any time</h3>
 <ol class="toc">
-<li><a href="#zip"><span class="n">i</span><span><span class="t">What’s in the ZIP</span><span class="d">The 24 skills, the playbooks and the practice files inside the download.</span></span></a></li>
-<li><a href="#first"><span class="n">i</span><span><span class="t">Your first campaign</span><span class="d">The steps Claude runs, and how to run them by hand without the skill.</span></span></a></li>
-<li><a href="#more"><span class="n">i</span><span><span class="t">More playbooks</span><span class="d">Four more use cases, one prompt each. For after your first campaign.</span></span></a></li>
-<li><a href="#stack"><span class="n">i</span><span><span class="t">Stack and costs</span><span class="d">What is free and what it costs later.</span></span></a></li>
+<li><a href="#faq"><span class="n">?</span><span><span class="t">FAQ</span><span class="d">One searchable page of questions: the ZIP, your first campaign, your mailbox and warm-up, more playbooks, costs.</span></span></a></li>
 </ol>
-</details>
 </section>
 
 <p class="stuck">⟦if online⟧Stuck? Write in the session chat: ⟦host.first⟧, the host, helps you there.⟦else⟧Stuck? Raise a hand: ⟦host.first⟧, the host, comes to you.⟦end⟧</p>
@@ -650,37 +656,9 @@ details.more>*:not(summary){margin-top:8px}
 <p class="muted" style="font-size:15px">Everything else, say it in your own words and your own language: “make it shorter”, “use simpler words”, “email only”, “change the buyer”. The words <code>all good</code>, <code>wrap up</code> and <code>resume</code> in this guide work the same way: plain words the assistant understands, nothing to memorise.</p>
 </section>
 
-<div class="pager"><a class="btn ghost" href="#setup">← Back</a>⟦if has_launch_day⟧<a class="btn next" href="#launch">Next: ⟦ld.Day2⟧ · Launch →</a>⟦else⟧<a class="btn next" href="#zip">Next: What’s in the ZIP →</a>⟦end⟧</div>
+<div class="pager"><a class="btn ghost" href="#setup">← Back</a>⟦if has_launch_day⟧<a class="btn next" href="#launch">Next: ⟦ld.Day2⟧ · Launch →</a>⟦else⟧<a class="btn next" href="#faq">Next: FAQ →</a>⟦end⟧</div>
 </section>
-<!-- ================= WHAT'S IN THE ZIP ================= -->
-<section class="tab" id="tab-zip" data-tab="zip" role="tabpanel" aria-labelledby="t-zip" hidden>
-<div class="purpose"><p class="eyebrow">What this is for</p><p>See what you download in <code>gtm-start.zip</code>. Nothing to do here: <code>start here</code> uses it all for you.</p></div>
-
-<section class="panel" aria-labelledby="zip-h">
-<h2 id="zip-h">Four parts</h2>
-<div class="facts">
-  <div class="fact"><b>24 skills</b><span><code>gtm-start</code> runs the path when you type <code>start here</code> and calls the other 23. Listed below.</span></div>
-  <div class="fact"><b>6 playbooks</b><span>Your first campaign, launch and learn (after you launch) and the use cases in <a href="#more">More playbooks</a>.</span></div>
-  <div class="fact"><b>Practice files</b><span>Made-up companies and leads, so a test run never touches real people.</span></div>
-  <div class="fact"><b>Workshop settings</b><span><code>event.md</code>: the dates and links for this workshop. No codes or passwords: those stay on this page.</span></div>
-</div>
-</section>
-
-<section class="panel" aria-labelledby="skills">
-<h2 id="skills">Inside the ZIP: 24 skills</h2>
-<p>You never call them by name. <code>start here</code> runs the guide, and the guide picks the right skill at each step.</p>
-<div class="skl-flow" aria-label="The order the guide uses them"><span>Your assistant</span>→<span>Clay</span>→<span>lemlist</span>→<span>Your CRM</span></div>
-<div class="skl">
-<div class="skl-g "><div class="skl-hd"><span class="skl-n">6</span><h3>Your assistant<small>The guide and your target</small></h3></div><ul><li><span><b>Runs the whole path</b><code>gtm-start</code></span></li><li><span><b>Your ideal customer</b><code>icp-definer</code></span></li><li><span><b>The buyer to contact</b><code>persona-definer</code></span></li><li><span><b>The problem you open with</b><code>pain-identifier</code></span></li><li><span><b>Reasons to reach out now</b><code>trigger-finder</code></span></li><li><span><b>Three angles to choose from</b><code>campaign-angle-finder</code></span></li></ul></div>
-<div class="skl-g clay"><div class="skl-hd"><span class="skl-n">5</span><h3>Clay<small>Your prospect list</small></h3></div><ul><li><span><b>Companies, people, work emails and a fit score</b><code>clay-build-list</code></span></li><li><span><b>Fills the gaps in a list you have</b><code>clay-enrich-list</code></span></li><li><span><b>Companies like your best customers</b><code>clay-lookalikes</code></span></li><li><span><b>Companies with a buying signal now</b><code>clay-signals</code></span></li><li><span><b>Deep research on named accounts</b><code>clay-account-research</code></span></li></ul></div>
-<div class="skl-g lem"><div class="skl-hd"><span class="skl-n">10</span><h3>lemlist<small>Messages and the campaign</small></h3></div><ul><li><span><b>The steps and channels</b><code>outbound-campaign-architect</code></span></li><li><span><b>The first email and the follow-ups</b><code>copywriting-first-touch, copywriting-follow-up</code></span></li><li><span><b>Full sequences by seniority (3 skills)</b><code>copywriting-vp-, -manager-, -ic-sequence</code></span></li><li><span><b>The LinkedIn messages</b><code>linkedin-sequence</code></span></li><li><span><b>Checks and fixes the copy</b><code>copywriting-refiner</code></span></li><li><span><b>Creates the paused campaign</b><code>lemlist-campaign</code></span></li><li><span><b>Drafts answers to replies</b><code>reply-handler</code></span></li></ul></div>
-<div class="skl-g crm"><div class="skl-hd"><span class="skl-n">3</span><h3>Your CRM<small>Who you already know</small></h3></div><ul><li><span><b>Reads any CRM, removes people you already know</b><code>crm</code></span></li><li><span><b>Scores and sorts new leads</b><code>crm-lead-triage</code></span></li><li><span><b>Campaign results back to your CRM, as an import file</b><code>close-the-loop</code></span></li></ul></div>
-</div>
-<p class="muted small">The full workspace has 48 skills in Claude Code (38 in Codex), with more for CRM and HubSpot: <a href="https://github.com/grolinjacq/revenue-engine-skills/blob/main/SKILLS.md" target="_blank" rel="noopener">see the list on GitHub</a>.</p>
-</section>
-
-<div class="pager"><a class="btn ghost" href="#⟦if has_launch_day⟧launch⟦else⟧skill⟦end⟧">← Back</a><a class="btn next" href="#first">Next: Your first campaign →</a></div>
-</section>⟦if has_launch_day⟧
+⟦if has_launch_day⟧
 <!-- ================= DAY 2: LAUNCH (two-day format only) ================= -->
 <section class="tab" id="tab-launch" data-tab="launch" role="tabpanel" aria-labelledby="t-launch" hidden>
 <div class="purpose"><p class="eyebrow">What this is for</p><p>⟦ld.Yesterday⟧ you built it. Now it goes live, by your own click. Same chat, or a new chat with ⟦ld.yesterdays⟧ files uploaded and the ZIP dropped again (not needed if you kept it): type <code>resume</code> (in Claude Code or Codex: open the same folder and type <code>resume</code>). No files? Open ⟦ld.yesterdays⟧ chat and download them first. Not paused yet? <code>resume</code> finishes your build first, then the launch steps. Missed ⟦ld.day1⟧? Set up first (tab 1), then type <code>start here</code>: you build up to the paused campaign today and launch now if time is left, otherwise at home by the date the assistant gives you.</p></div>
@@ -744,23 +722,50 @@ details.more>*:not(summary){margin-top:8px}
 <p class="note">Not ready today? The assistant gives you a launch-by date and what’s left; come back any time with your files and type <code>resume</code>. Asked to approve a launch, a start, a resume, a send, a mailbox connection or a purchase? Click Deny: launching is always your own click in lemlist.</p>
 </section>
 
-<div class="pager"><a class="btn ghost" href="#skill">← Back</a><a class="btn next" href="#zip">Look up later: What’s in the ZIP →</a></div>
+<div class="pager"><a class="btn ghost" href="#skill">← Back</a><a class="btn next" href="#faq">Next: FAQ →</a></div>
 </section>⟦end⟧
 
-<!-- ================= TAB 3: FIRST CAMPAIGN ================= -->
-<section class="tab" id="tab-first" data-tab="first" role="tabpanel" aria-labelledby="t-first" hidden>
-<div class="purpose"><p class="eyebrow">What this is for</p><p>Your first campaign is one prompt. The step-by-step prompts are folded below, for running it without the skill.</p></div>
-<div class="lib">
-<section class="panel one" aria-labelledby="first-one">
+<!-- ================= FAQ: everything to look up, one tab ================= -->
+<section class="tab" id="tab-faq" data-tab="faq" role="tabpanel" aria-labelledby="t-faq" hidden>
+<div class="purpose"><p class="eyebrow">What this is for</p><p>Questions and answers, for before and after the session. Tap a question to open it. In the session, follow your assistant instead.</p></div>
+<div class="faq-search" role="search"><label for="faq-q">Search the questions and answers</label><input id="faq-q" type="search" placeholder="Try: cost, Clay, warm-up, investors" autocomplete="off" spellcheck="false"><p id="faq-n" class="muted small" aria-live="polite"></p></div>
+<p id="faq-none" class="note" hidden>No answer matches. Try another word, or ask ⟦host.first⟧.</p>
+<div class="faq-group" id="g-zip">
+<h2 id="faq-zip">The ZIP</h2>
+<details class="faq" id="zip"><summary>What’s in the ZIP I download?</summary><div class="faq-a">
+<p>Nothing to do here: <code>start here</code> uses it all for you.</p>
+
+<div class="facts">
+  <div class="fact"><b>24 skills</b><span><code>gtm-start</code> runs the path when you type <code>start here</code> and calls the other 23. Listed below.</span></div>
+  <div class="fact"><b>6 playbooks</b><span>Your first campaign, launch and learn (after you launch) and the use cases in <a href="#more">More playbooks</a>.</span></div>
+  <div class="fact"><b>Practice files</b><span>Made-up companies and leads, so a test run never touches real people.</span></div>
+  <div class="fact"><b>Workshop settings</b><span><code>event.md</code>: the dates and links for this workshop. No codes or passwords: those stay on this page.</span></div>
+</div>
+</div></details>
+<details class="faq" id="skills"><summary>Which 24 skills are inside, and what does each one do?</summary><div class="faq-a">
+<p>You never call them by name. <code>start here</code> runs the guide, and the guide picks the right skill at each step.</p>
+<div class="skl-flow" aria-label="The order the guide uses them"><span>Your assistant</span>→<span>Clay</span>→<span>lemlist</span>→<span>Your CRM</span></div>
+<div class="skl">
+<div class="skl-g "><div class="skl-hd"><span class="skl-n">6</span><h3>Your assistant<small>The guide and your target</small></h3></div><ul><li><span><b>Runs the whole path</b><code>gtm-start</code></span></li><li><span><b>Your ideal customer</b><code>icp-definer</code></span></li><li><span><b>The buyer to contact</b><code>persona-definer</code></span></li><li><span><b>The problem you open with</b><code>pain-identifier</code></span></li><li><span><b>Reasons to reach out now</b><code>trigger-finder</code></span></li><li><span><b>Three angles to choose from</b><code>campaign-angle-finder</code></span></li></ul></div>
+<div class="skl-g clay"><div class="skl-hd"><span class="skl-n">5</span><h3>Clay<small>Your prospect list</small></h3></div><ul><li><span><b>Companies, people, work emails and a fit score</b><code>clay-build-list</code></span></li><li><span><b>Fills the gaps in a list you have</b><code>clay-enrich-list</code></span></li><li><span><b>Companies like your best customers</b><code>clay-lookalikes</code></span></li><li><span><b>Companies with a buying signal now</b><code>clay-signals</code></span></li><li><span><b>Deep research on named accounts</b><code>clay-account-research</code></span></li></ul></div>
+<div class="skl-g lem"><div class="skl-hd"><span class="skl-n">10</span><h3>lemlist<small>Messages and the campaign</small></h3></div><ul><li><span><b>The steps and channels</b><code>outbound-campaign-architect</code></span></li><li><span><b>The first email and the follow-ups</b><code>copywriting-first-touch, copywriting-follow-up</code></span></li><li><span><b>Full sequences by seniority (3 skills)</b><code>copywriting-vp-, -manager-, -ic-sequence</code></span></li><li><span><b>The LinkedIn messages</b><code>linkedin-sequence</code></span></li><li><span><b>Checks and fixes the copy</b><code>copywriting-refiner</code></span></li><li><span><b>Creates the paused campaign</b><code>lemlist-campaign</code></span></li><li><span><b>Drafts answers to replies</b><code>reply-handler</code></span></li></ul></div>
+<div class="skl-g crm"><div class="skl-hd"><span class="skl-n">3</span><h3>Your CRM<small>Who you already know</small></h3></div><ul><li><span><b>Reads any CRM, removes people you already know</b><code>crm</code></span></li><li><span><b>Scores and sorts new leads</b><code>crm-lead-triage</code></span></li><li><span><b>Campaign results back to your CRM, as an import file</b><code>close-the-loop</code></span></li></ul></div>
+</div>
+<p class="muted small">The full workspace has 48 skills in Claude Code (38 in Codex), with more for CRM and HubSpot: <a href="https://github.com/grolinjacq/revenue-engine-skills/blob/main/SKILLS.md" target="_blank" rel="noopener">see the list on GitHub</a>.</p>
+</div></details>
+</div>
+<div class="faq-group lib" id="g-first">
+<h2 id="faq-first">Your first campaign</h2>
+<details class="faq" id="first"><summary>What do I paste to start, or to pick up where I stopped?</summary><div class="faq-a">
+<div class="one">
 <p class="eyebrow">With the skill: the only thing you paste</p>
-<h2 id="first-one">One prompt</h2>
 <div class="prompt big"><span class="lbl">Type in a new chat, with gtm-start.zip attached</span><button class="pcopy" type="button">Copy</button>start here</div>
 <p>The assistant then leads: one question per message, and you answer A. It works on your own company and leaves the campaign paused. What it asks at each step: <a href="#skill">⟦if has_launch_day⟧⟦ld.Day1⟧ · Build⟦else⟧How the workshop works⟦end⟧</a>. Same words everywhere; only the advanced workspace folder uses <code>set me up</code>.</p>
 <p class="note"><b>Started in the session?</b> Open a new chat, upload the files your assistant gave you (and the ZIP, unless you kept it) and type <code>resume</code> instead.</p>
 ⟦if has_launch_day⟧<p><b>Done for today</b> when your campaign shows Paused (or Draft) in lemlist. Not there yet when you stop? Download your files: the build finishes at the start of ⟦ld.day2⟧. Nothing is sending until you press Launch there yourself.</p>⟦else⟧<p><b>Done for today</b> when you have your scored prospect list and your sequence. <b>Done for good</b> when your campaign shows Paused (or Draft) in lemlist. Nothing is sending until you press Launch there yourself.</p>⟦end⟧
-</section>
-<section class="panel" aria-labelledby="first-steps">
-<h2 id="first-steps">The 7 steps your assistant runs</h2>
+</div>
+</div></details>
+<details class="faq" id="first-steps"><summary>Which steps does my assistant run?</summary><div class="faq-a">
 <p>The assistant does the work at each step and shows you the result. You check it and answer A, or say what to change.</p>
 <ol class="journey">
 <li><span class="n">1</span><span class="b"><b>Ideal customer</b><span class="meta">Which companies to target: the must-haves, who to exclude, and 2 yes/no checks to run on every company.</span></span></li>
@@ -772,9 +777,8 @@ details.more>*:not(summary){margin-top:8px}
 <li><span class="n">7</span><span class="b"><b>Paused campaign</b><span class="meta">Created in lemlist once you type the phrase the assistant shows you. Nothing is sent.</span></span></li>
 </ol>
 <p class="muted small">What your assistant asks and what to answer at each step: <a href="#journey">⟦if has_launch_day⟧⟦ld.Day1⟧ · Build⟦else⟧How the workshop works⟦end⟧</a>.</p>
-</section>
-<section class="panel" aria-labelledby="first-what">
-<h2 id="first-what">What your first campaign contains</h2>
+</div></details>
+<details class="faq" id="first-what"><summary>What does my first campaign contain, and which files do I keep?</summary><div class="faq-a">
 <div class="grid">
 <div class="uc"><h3>Who</h3><p class="meta">Up to about 20 people: up to 2 at each of your best-fit companies, each with a work email. Fewer is fine.</p></div>
 <div class="uc"><h3>The ask</h3><p class="meta">One goal in every message: a 15-minute call.</p></div>
@@ -800,8 +804,9 @@ details.more>*:not(summary){margin-top:8px}
 <li>The sequence file: every message</li>
 </ul>⟦end⟧
 <p class="note">⟦if has_launch_day⟧<b>⟦ld.Tonight⟧:</b> check 5 people by hand. <b>⟦ld.Day2⟧:</b> connect your work mailbox and LinkedIn in lemlist, then press Launch.⟦else⟧<b>Homework before you launch:</b> connect your work mailbox and LinkedIn in lemlist, check 5 people by hand, then press Launch.⟦end⟧</p>
-</section>
-<p class="eyebrow" style="margin-top:8px">Manual route: skip this unless you cannot load the skill</p>
+</div></details>
+<details class="faq" id="manual"><summary>Can I run it without the skill?</summary><div class="faq-a">
+<p>Skip this unless you cannot load the skill. Paste the session rules first, then the prompts, one step at a time.</p>
 <details class="fold"><summary>Manual route: notes on tools, credits and your CRM</summary><div class="foldbody"><div class="facts">
   <div class="fact"><b>Claude</b><span>Claude Code with the skills workspace runs every step through the tools. In claude.ai, connect Clay and lemlist as connectors.</span></div>
   <div class="fact"><b>ChatGPT / Codex</b><span>Same prompts. Where a tool isn't connected, the step tells you what to do in the tool's own app, and you paste the result back. In Codex, lemlist is the server named <code>lm</code> (sign in with <code>codex mcp login lm</code>) and Clay is the <code>clay</code> command line. In ChatGPT, Clay can be added as an app; adding other tools may need a paid ChatGPT plan, so use the manual steps if a tool will not connect. The Clay skills <code>searches</code>, <code>signals</code> and <code>routines</code> exist only in Claude Code: in Codex, use <code>clay-build-list</code>.</span></div>
@@ -974,16 +979,94 @@ Don't change anything in the CRM. Tell me how many rows you removed, for each re
 
 
 </section></div></details>
+</div></details>
 </div>
-<div class="pager"><a class="btn ghost" href="#zip">← Back</a><a class="btn next" href="#more">Next: More playbooks →</a></div>
-</section>
+<div class="faq-group" id="g-mail">
+<h2 id="mail">Your mailbox: send without burning it</h2>
+<details class="faq" id="burn"><summary>What does “burning” my email account mean?</summary><div class="faq-a">
+<p>Gmail and Outlook give every mailbox and every domain a reputation. When your emails bounce, get marked as spam or are ignored, that reputation drops. Then <b>all</b> your mail lands in spam, including normal emails to clients and investors. That is a burnt mailbox or domain, and it can take weeks to recover.</p>
+<p>The usual causes:</p>
+<ul>
+<li>Sending too much, too fast, from a new mailbox or a new domain.</li>
+<li>Bad addresses that bounce: guessed emails or old lists.</li>
+<li>People marking you as spam. Google asks senders to keep this under 0.3%, ideally under 0.1%.</li>
+<li>No SPF, DKIM or DMARC records on your domain (the setup that proves the mail really comes from you).</li>
+</ul>
+</div></details>
+<details class="faq" id="burn-first"><summary>Is my first workshop campaign a risk to my mailbox?</summary><div class="faq-a">
+<p><b>Small, if you launch from a company mailbox you’ve used normally for months.</b> Your first campaign goes to about 20 people, a few a day, with work emails found by Clay and lemlist’s unsubscribe link in every email. That is far below lemlist’s limits.</p>
+<p>Before you launch, your assistant asks how old your domain is and reads the mailbox’s warm-up score in lemlist. If the mailbox is new, or its score is under 90, it suggests warming it up first (see below), and launching later.</p>
+<p>The risk starts when you scale: hundreds of emails a week from your main mailbox. Before you scale, set up a separate outreach domain.</p>
+</div></details>
+<details class="faq" id="burn-domain"><summary>Should I send from my main domain or a new one?</summary><div class="faq-a">
+<p><b>For your first 20 people:</b> your normal company mailbox is fine, if it is warmed (see above).</p>
+<p><b>To send more:</b> lemlist recommends buying a separate domain for cold outreach, so your main domain stays safe. It says a subdomain (like <code>mail.acme.com</code>) is not fully safe, because it still affects how mail providers see your main domain.</p>
+<ul>
+<li>Pick a name close to your brand: <code>tryacme.com</code>, <code>getacme.com</code>, <code>acmehq.com</code>.</li>
+<li>Keep the same sender name, signature and website, so people recognise you.</li>
+<li>Need more volume later? Add mailboxes, rather than sending more from one.</li>
+</ul>
+</div></details>
+<details class="faq" id="burn-setup"><summary>How do I set up an outreach domain? (step by step)</summary><div class="faq-a">
+<ol>
+<li><b>Buy the domain</b> at any domain registrar. Choose a name close to your brand, as above.</li>
+<li><b>Point it to your website</b> (a redirect, in your registrar’s settings), so anyone who checks it lands on your real site. Common practice, not a lemlist rule.</li>
+<li><b>Create one or two mailboxes on it</b> with Google Workspace or Microsoft 365, each under a real person’s name, with a photo and a signature.</li>
+<li><b>Add the three DNS records</b> your mail provider gives you: SPF, DKIM (Google recommends a 2048-bit key) and DMARC (a <code>p=none</code> policy is enough to start). They prove the mail really comes from you.</li>
+<li><b>Connect the mailbox in lemlist:</b> Settings, then Sending settings, then Email, then Connect email address.</li>
+<li><b>Warm it up before any campaign</b> (next question). In lemlist’s example plan that takes about 8 weeks (40 days of ramp, then 14 stable days).</li>
+</ol>
+<p class="note">Your assistant never buys a domain or a mailbox, or connects one for you. These steps are yours, in your own accounts.</p>
+</div></details>
+<details class="faq" id="warmup"><summary>How do I warm up a mailbox with lemwarm? (step by step)</summary><div class="faq-a">
+<p>Warm-up sends a slowly growing number of emails between real inboxes, which open and reply to them. Mail providers learn that your mailbox is a normal sender. lemlist’s tool for this is lemwarm.</p>
+<ol>
+<li>In lemlist, connect and verify the mailbox, click <b>Start lemwarm</b> on the dashboard, then <b>Confirm</b>.</li>
+<li>Set the warm-up target to the number you plan to send a day. For a new mailbox lemlist suggests 30 to 40, with the daily increase left at 1.</li>
+<li><b>Send no campaign emails</b> from it while it warms up.</li>
+<li>Wait for the ramp: in lemlist’s example plan, about 40 days to reach the target, then 14 stable days (more than 90% in the inbox, nothing in spam).</li>
+<li><b>Launch only when lemlist shows a warm-up score of 90 or more.</b> This is the rule your assistant checks.</li>
+<li>Keep lemwarm on after launch, at about 10 a day: it is your early warning. If you turn it off, run one of lemlist’s inbox placement tests once or twice a month instead.</li>
+<li>Paused the mailbox for more than 7 days? Ramp up again, faster (an increase of 3 a day).</li>
+</ol>
+<p class="muted small">Optional: add a rule in Gmail or Outlook that moves lemwarm emails out of your inbox. Check on lemlist’s pricing page which plans include lemwarm.</p>
+</div></details>
+<details class="faq" id="burn-limits"><summary>How many emails a day can I send?</summary><div class="faq-a">
+<p>lemlist’s guidance, per situation:</p>
+<ul>
+<li><b>Mailbox still warming up:</b> 0 campaign emails, lemwarm only.</li>
+<li><b>Domain less than a month old:</b> at most 100 emails a day for the whole domain, all its mailboxes together.</li>
+<li><b>Warmed Gmail or Google Workspace mailbox:</b> start at 10 to 15 a day, add 5 a week, stop at 25 to 30 a day.</li>
+<li><b>Any mailbox:</b> warm-up plus campaigns, 50 a day at most.</li>
+</ul>
+<p>Need more? Add mailboxes on your outreach domain, rather than sending more from one. Another mail provider (Outlook, your own server)? Follow its limits, and start low.</p>
+</div></details>
+<details class="faq" id="burn-trouble"><summary>How do I know my mailbox is in trouble, and what do I do?</summary><div class="faq-a">
+<p><b>Warning signs:</b> the lemwarm score falls under 80 (lemlist says pause and investigate under 65), bounces rise, or replies stop while you still send. If you have Google Postmaster Tools, a spam rate near 0.3% is the red line.</p>
+<ol>
+<li>Pause the campaign in lemlist. Keep lemwarm running.</li>
+<li>Check that SPF, DKIM and DMARC pass, in lemlist’s domain health check.</li>
+<li>Clean the list: remove bounced and risky addresses, and anyone who asked to stop.</li>
+<li>Make the emails plainer: fewer links, no attachments, no images, one ask.</li>
+<li>Restart small, once the score is back at 90 or more.</li>
+</ol>
+</div></details>
+<details class="faq" id="burn-sources"><summary>Where does this advice come from?</summary><div class="faq-a">
+<ul class="sources">
+<li><a href="https://help.lemlist.com/en/articles/4508367-understand-sending-limits-in-lemlist" target="_blank" rel="noopener">lemlist: understand sending limits</a> (daily limits, new domains, warm-up score 90)</li>
+<li><a href="https://help.lemlist.com/en/articles/14653207-how-to-set-up-and-use-lemwarm" target="_blank" rel="noopener">lemlist: set up and use lemwarm</a> (steps, 40 + 14 days, keep it on after launch)</li>
+<li><a href="https://help.lemlist.com/en/articles/8304269-choose-subdomain-vs-separate-domain" target="_blank" rel="noopener">lemlist: subdomain or separate domain</a></li>
+<li><a href="https://support.google.com/mail/answer/81126" target="_blank" rel="noopener">Google: email sender guidelines</a> (SPF, DKIM, DMARC, spam rate under 0.3%)</li>
+</ul>
+<p class="fine">Checked 16 Dec 2026. lemlist updates these pages: if a number here differs from lemlist’s, follow lemlist.</p>
+</div></details>
+</div>
 
-<!-- ================= TAB 4: MORE PLAYBOOKS ================= -->
-<section class="tab" id="tab-more" data-tab="more" role="tabpanel" aria-labelledby="t-more" hidden>
-<div class="purpose"><p class="eyebrow">What this is for</p><p>Four more playbooks for after your first campaign. Each one is a single prompt to copy and paste.</p></div>
-<div class="lib">
-<section class="panel" aria-labelledby="pb-h">
-<h2 id="pb-h">Pick a playbook</h2>
+<div class="faq-group lib" id="g-more">
+<h2 id="faq-more">After the session</h2>
+<details class="faq" id="more"><summary>What else can I run after my first campaign?</summary><div class="faq-a">
+<p>Four more playbooks. Each one is a single prompt to copy and paste.</p>
+
 <ul class="pbnav">
 <li><a class="uc" href="#expansion"><h3>2. International expansion</h3><p class="meta">Your first market abroad, in its business language. 60 to 90 min.</p></a></li>
 <li><a class="uc" href="#research"><h3>3. Research and qualify accounts</h3><p class="meta">Rank a list by fit and a reason to reach out now. 45 to 60 min.</p></a></li>
@@ -992,7 +1075,6 @@ Don't change anything in the CRM. Tell me how many rows you removed, for each re
 </ul>
 <p class="muted small">The numbers match the <code>use cases</code> menu in the chat (1 is the first campaign).</p>
 <p class="note">Pick one above: only that playbook shows below. Copy its one prompt, paste it in your chat, then answer its questions. Finish your first campaign first if you can.</p>
-</section>
 
 <!-- ============ PLAYBOOK 2 ============ -->
 <section id="expansion" style="display:flex;flex-direction:column;gap:18px">
@@ -1441,27 +1523,20 @@ Use a different fact in every note. Then check them against a quality list and f
   <h2>More playbooks</h2>
   <p class="soon">Event outreach (speakers and exhibitors before and after a conference), reply handling with CRM clean-up, and inbound lead routing. Same format: one prompt each.</p>
 </section>
+</div></details>
 </div>
-<div class="pager"><a class="btn ghost" href="#first">← Back</a><a class="btn next" href="#stack">Next: Stack and costs →</a></div>
-</section>
-
-<!-- ================= TAB 5: STACK AND COSTS ================= -->
-<section class="tab" id="tab-stack" data-tab="stack" role="tabpanel" aria-labelledby="t-stack" hidden>
-<div class="purpose"><p class="eyebrow">What this is for</p><p>What is free today and what it costs later, depending on how many people you reach.</p></div>
-<div class="stk">
-<section class="panel" aria-labelledby="cost-h">
+<div class="faq-group stk" id="g-stack">
+<h2 id="faq-stack">Costs and tools</h2>
+<details class="faq" id="stack"><summary>What does it cost?</summary><div class="faq-a">
   <p class="eyebrow">Checked 16 to 18 Nov 2026 · USD list prices</p>
-  <h2 id="cost-h">What it costs</h2>
   <div class="tiles">
     <div class="tile acc"><span class="tile-k">Today, in the session</span><b>$0</b><span>Free plans and the workshop credits cover your first 20 leads.</span></div>
     <div class="tile"><span class="tile-k">Later, on a budget</span><b>$69 to $89<small>/mo</small></b><span>lemlist Email + Clay Free. Email only, a few new leads a month.</span></div>
     <div class="tile"><span class="tile-k">Later, same stack as the workshop</span><b>$294 to $314<small>/mo</small></b><span>lemlist Multichannel + Clay Launch, assistant free or $20.</span></div>
   </div>
   <p class="note"><b>The only charge you can trigger today:</b> applying the lemlist code asks for a card, and the plan renews at about $109 a month unless you cancel. ⟦if has_launch_day⟧Add the code only if your lemlist trial ends before your campaign’s last message: the assistant checks that date with you at launch step 4.⟦else⟧Skip the code ⟦p.during⟧.⟦end⟧</p>
-</section>
-
-<section class="panel" aria-labelledby="free-h">
-  <h2 id="free-h">Free today</h2>
+</div></details>
+<details class="faq" id="free-h"><summary>What is free today?</summary><div class="faq-a">
   <div class="tiles">
     <div class="tile"><span class="tile-k">Your AI assistant</span><b class="sm">Free plan</b><span>Claude (the tested one) or ChatGPT. A free Claude plan should be enough.</span></div>
     <div class="tile"><span class="tile-k">Clay</span><b class="sm">About ⟦offers.clay_credits⟧ credits</b><span>On a new account created with the link in <a href="#s2">1. Set up, step 2</a>. Without the link: 100 credits a month.</span></div>
@@ -1476,10 +1551,8 @@ Use a different fact in every note. Then check them against a quality list and f
   </table></div>
   <p class="fine" style="margin-top:10px">lemlist's help center says it doesn't usually offer coupons on new monthly plans, so this startup offer is a special arrangement.</p>
 </div></details>
-</section>
-
-<section class="panel" aria-labelledby="vol-h">
-  <h2 id="vol-h">Cost by number of leads</h2>
+</div></details>
+<details class="faq" id="vol-h"><summary>What will it cost as I reach more people?</summary><div class="faq-a">
   <p>Pick the column closest to how many new people you plan to reach each month. Estimates, per month, one user.</p>
   <div class="scroll"><table class="vol">
     <thead><tr><th>Tool</th><th>20 leads<br><span>today</span></th><th>100 leads<br><span>a month</span></th><th>500 leads<br><span>a month</span></th><th>1,000 leads<br><span>a month</span></th></tr></thead>
@@ -1499,10 +1572,8 @@ Use a different fact in every note. Then check them against a quality list and f
     <li><b>Cheaper:</b> replace Clay with a free list tool (Apollo free, Prospeo free), and the 100-lead column drops to about $69 to $89.</li>
     <li>Annual billing is about 10 to 20% lower. Taxes and local prices may differ.</li>
   </ul></details>
-</section>
-
-<section class="panel" aria-labelledby="price-h">
-  <h2 id="price-h">Price list and alternatives</h2>
+</div></details>
+<details class="faq" id="price-h"><summary>What are the prices, and the cheaper alternatives?</summary><div class="faq-a">
   <div class="scroll"><table>
     <tr><th>Tool</th><th>Paid entry price</th><th>Cheaper or alternative</th></tr>
     <tr><td>Claude</td><td>Pro $20/mo ($17 annual). Team Standard $25/seat monthly</td><td>Free plan with one custom connector</td></tr>
@@ -1512,22 +1583,21 @@ Use a different fact in every note. Then check them against a quality list and f
     <tr><td><b>Stack</b></td><td><b>Same as the workshop: about $294 to $314/mo</b> (lemlist Multichannel + Clay Launch, assistant free or paid)<br><b>Keep going cheaply: about $69 to $89/mo</b> (lemlist Email + Clay Free, assistant free or paid). Email only, and Clay Free's 100 credits a month cover only a few leads</td><td>USD list prices, per user, monthly billing, no data add-ons</td></tr>
   </table></div>
   <p class="fine" style="margin-top:10px">ChatGPT prices and alternative-tool prices come from third-party pages, not vendor pricing pages. Treat them as indicative; local prices ⟦if home.name_the⟧in ⟦home.name_the⟧ ⟦end⟧may differ.</p>
-</section>
-
-<details class="fold"><summary>Details: connectors, region and the mailbox risk</summary><div class="foldbody">
+</div></details>
+<details class="faq" id="tools"><summary>Which assistant and connectors work, and in which country?</summary><div class="faq-a">
   <ul>
     <li><b>Claude Free:</b> Clay is in Claude's connector directory (a free Claude account is enough). lemlist goes in as a custom connector, and Free allows exactly <b>one</b> custom connector, so lemlist takes that slot. If it doesn’t connect, your assistant gives you the files to import into lemlist yourself.</li>
     <li><b>Use Claude (the free plan should work): it is the tested route.</b> ChatGPT chat and Codex take the same ZIP, but are not tested in a workshop yet: if a tool stalls there, drop the ZIP into Claude instead. If a connector won’t work, your assistant gives you the files to import yourself.</li>
     <li><b>Region:</b> ⟦if home.anthropic_supported⟧⟦home.name_the⟧ is on Anthropic's supported list.⟦else⟧⟦if home.name_the⟧check that ⟦home.name_the⟧ is on Anthropic's supported list before you start.⟦else⟧check that your country is on Anthropic's supported list before you start.⟦end⟧⟦end⟧</li>
     <li><b>Credits cover 20 leads with the link.</b> A new Clay account created through the link in <a href="#s2">1. Set up, step 2</a> gets about ⟦offers.clay_credits⟧ free credits, and Clay says each chat interaction uses 20 to 100. lemlist's startup offer for ⟦offers.lemlist_via⟧ attendees (link and code in <a href="#setup">1. Set up</a>) gives one month of Multichannel free. Sending costs no credits (lemlist blog).</li>
-    <li><b>Biggest real-world risk is the mailbox, not the AI plan.</b> Launching needs a work-domain mailbox connected to lemlist. Without one, stop at a validated, paused campaign; deliverability setup is out of scope for today.</li>
+    <li><b>Biggest real-world risk is the mailbox, not the AI plan.</b> Launching needs a work-domain mailbox connected to lemlist. Without one, stop at a validated, paused campaign; before you send more, read <a href="#mail">Your mailbox: send without burning it</a>.</li>
   </ul>
 </div></details>
-<details class="fold"><summary>Manual route: another way to connect Clay, and a one-line prompt</summary><div class="foldbody">
+<details class="faq" id="alt-connect"><summary>Is there another way to connect Clay and lemlist?</summary><div class="faq-a">
   <p>The full steps are in <a href="#s2">1. Set up, steps 2 and 3</a>; the skill walks you through them. In Claude you can also open <code>claude.com/connectors/clay</code> › Connect › sign in with the promo-link account. For lemlist, sign in and pick the team you created with the ⟦offers.lemlist_via⟧ link.</p>
   <p style="margin-top:10px"><b>Then ask</b> (in Claude, without the skill): <code>Find 20 [role] at [ICP companies] with Clay, get their work emails, and add them to a new lemlist campaign. Show me the credit cost and wait for my go first. Leave the campaign paused.</code></p>
 </div></details>
-<details class="fold"><summary>Sources</summary><div class="foldbody">
+<details class="faq" id="cost-sources"><summary>Where do these prices come from?</summary><div class="faq-a">
   <ul class="sources">
     <li><a href="https://claude.com/docs/connectors/custom/remote-mcp" target="_blank" rel="noopener">Claude: add a connector by URL</a> (Free plan: one custom connector)</li>
     <li><a href="https://www.clay.com/blog/clay-in-claude" target="_blank" rel="noopener">Clay: connector in Claude's directory</a> · <a href="https://university.clay.com/docs/using-clay-in-claude" target="_blank" rel="noopener">Clay: using Clay in Claude</a> and <a href="https://university.clay.com/docs/using-clay-in-chatgpt" target="_blank" rel="noopener">in ChatGPT</a> (free accounts enough)</li>
@@ -1539,8 +1609,7 @@ Use a different fact in every note. Then check them against a quality list and f
   </ul>
 </div></details>
 </div>
-
-<div class="pager"><a class="btn ghost" href="#more">← Back</a><a class="btn next" href="#start">Back to Start here ↑</a></div>
+<div class="pager"><a class="btn ghost" href="#⟦if has_launch_day⟧launch⟦else⟧skill⟦end⟧">← Back</a><a class="btn next" href="#start">Back to Start here ↑</a></div>
 </section>
 
 </main>
@@ -1573,7 +1642,7 @@ Use a different fact in every note. Then check them against a quality list and f
 <script>
 (function(){
   /* Tabs, driven by the URL hash so the browser back button works */
-  var TABS=['start','setup','skill','zip',⟦if has_launch_day⟧'launch',⟦end⟧'first','more','stack'];
+  var TABS=['start','setup','skill',⟦if has_launch_day⟧'launch',⟦end⟧'faq'];
   var panels={}, links={};
   TABS.forEach(function(t){panels[t]=document.getElementById('tab-'+t);links[t]=document.getElementById('t-'+t);});
   var current=null;
@@ -1588,7 +1657,7 @@ Use a different fact in every note. Then check them against a quality list and f
     var lr=l.getBoundingClientRect(), br=bar.getBoundingClientRect();
     bar.scrollLeft=Math.max(0,bar.scrollLeft+(lr.left-br.left)-bar.clientWidth/2+lr.width/2);
     if(target){
-      var d=target.closest('details'); if(d&&!d.open){d.open=true;}
+      for(var d=target.closest('details');d;d=d.parentElement&&d.parentElement.closest('details')){d.open=true;}
       target.scrollIntoView({block:'start'});
     }else if(current!==null){
       /* changing tab: bring the tab bar to the top of the screen */
@@ -1598,10 +1667,10 @@ Use a different fact in every note. Then check them against a quality list and f
       window.scrollTo(0,0);
     }
     current=tab;
-    if(tab==='more')pickPlaybook(target);
+    if(tab==='faq')pickPlaybook(target);
     if(typeof fade==='function')fade();
   }
-  /* Tab 4: only the selected playbook is visible */
+  /* FAQ, playbooks: only the selected playbook is visible */
   var PB=['expansion','research','signals','investors'];
   function pickPlaybook(target){
     var sel=null;
@@ -1643,6 +1712,26 @@ Use a different fact in every note. Then check them against a quality list and f
     if(a.getAttribute('href')===location.hash){e.preventDefault();route();}
   });
   route();
+
+
+  /* FAQ search: hide the questions that don't match every word typed */
+  var fq=document.getElementById('faq-q');
+  if(fq){
+    var items=[].slice.call(document.querySelectorAll('#tab-faq details.faq'));
+    var groups=[].slice.call(document.querySelectorAll('#tab-faq .faq-group'));
+    var words=items.map(function(d){return d.textContent.toLowerCase();});
+    fq.addEventListener('input',function(){
+      var w=fq.value.toLowerCase().trim().split(/\s+/).filter(Boolean), n=0;
+      items.forEach(function(d,i){
+        var ok=w.every(function(x){return words[i].indexOf(x)>-1;});
+        d.hidden=!ok; if(ok)n++;
+      });
+      groups.forEach(function(g){g.hidden=!g.querySelector('details.faq:not([hidden])');});
+      document.getElementById('faq-n').textContent=w.length?(n+(n===1?' answer':' answers')+' match'):'';
+      document.getElementById('faq-none').hidden=!(w.length&&n===0);
+      var nav=document.querySelector('#tab-faq .onthis'); if(nav)nav.hidden=!!w.length;
+    });
+  }
 
   /* Checklist, saved in this browser only */
   var KEY='⟦guide.storage_key⟧';
