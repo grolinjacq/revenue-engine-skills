@@ -473,7 +473,7 @@ details.more>*:not(summary){margin-top:8px}
 <a class="btn" href="⟦secret.clay_signup_url⟧" target="_blank" rel="noopener">Create my Clay account</a>
 <div class="copyrow"><code id="clay-code">⟦secret.clay_code⟧</code><button type="button" data-copy="clay-code">Copy code</button></div>
 <p class="note">Sign up here <b>before</b> you connect Clay to your assistant. Connecting first can create a new account without the ⟦offers.clay_credits⟧ credits.</p>
-<p class="muted small">The link already includes this code: paste it only if Clay asks. Already have a Clay account? Use it if it is your own company’s. The first campaign uses only a small, fixed number of credits.</p>
+<p class="muted small">The link already includes this code: paste it only if Clay asks. Back in the chat, type <code>done</code> and your new workspace’s name (for example <code>done Acme</code>). Already have a Clay account? Use it if it is your own company’s: the chat asks if it came from this link (not sure? that is fine, the host can check). The first campaign uses only a small, fixed number of credits.</p>
 <p><b>Connect it in Claude:</b> Customize (called Plugins in newer versions, or Settings), then Connectors. Search “Clay”, click Connect and sign in with the account you just created. Sign-in fails? ⟦p.Ask⟧. In Claude Code or Codex, the skill tells you what to do.</p>
 </div>
 </details>
@@ -485,7 +485,7 @@ details.more>*:not(summary){margin-top:8px}
 <summary><h2 id="s3">lemlist: free trial now, free month with the code</h2><span class="setfold-hint">Claude sends you here, after Clay. Tap to open when it asks.</span></summary>
 <div class="body">
 <ol>
-<li>Create your account through the ⟦offers.lemlist_via⟧ link with your <b>work email</b> (no company email? use a personal one):<br><a class="btn inl" href="⟦secret.lemlist_signup_url⟧" target="_blank" rel="noopener">lemlist offer</a><br>This starts lemlist’s free trial; no card needed. Don’t create a second account with the same email. Note your lemlist team name: you pick it when you connect lemlist below.</li>
+<li>Create your account through the ⟦offers.lemlist_via⟧ link with your <b>work email</b> (no company email? use a personal one):<br><a class="btn inl" href="⟦secret.lemlist_signup_url⟧" target="_blank" rel="noopener">lemlist offer</a><br>This starts lemlist’s free trial; no card needed. Don’t create a second account with the same email. Back in the chat, type <code>done</code> and your new team’s name (for example <code>done Acme</code>).</li>
 <li><b>Connect it in Claude:</b> same Connectors page, Add custom connector. Name: <b>lm</b>. URL: the address below (Copy address). Click Add, then sign in and pick the team you noted. Sign-in fails? Tell ⟦host.first⟧⟦p.in_chat⟧; the skill can still give you the leads as a CSV to import into lemlist yourself. In Claude Code or Codex, the skill tells you what to do.
 <div class="copyrow" style="margin-top:8px"><code id="lm-url">https://app.lemlist.com/mcp</code><button type="button" data-copy="lm-url">Copy address</button></div>
 <p class="note">Name it “lm”, not “lemlist”: a name containing “lemlist” breaks the sign-in. Named it “lemlist” already? Remove it and add it again as “lm”. Adding it is refused? You may already have another custom connector: remove that one, then add lm.</p></li>
@@ -558,7 +558,7 @@ details.more>*:not(summary){margin-top:8px}
 <summary class="stp-h"><span class="tag">Connect</span><h4>Create and connect Clay and lemlist, then check they are yours</h4></summary>
 <dl>
 <dt>Assistant</dt><dd>Walks you through Clay, then lemlist, one at a time: create the account with the workshop link (<a href="#s2">1. Set up, steps 2 and 3</a>), sign in, connect it. Then it reads each tool and names the account it found, for example “Clay, workspace Acme”. Already have your company’s account? It skips the sign-up.</dd>
-<dt>You</dt><dd>The assistant may ask permission to use Clay and lemlist: allow it, here and in steps 3 to 5 it only reads and searches. Read the account name. Answer A only if that account is your own company’s. If it is someone else’s, answer B: you sign up with the links in Set up instead. Asked to paste a code into the chat? Don’t: codes go only into Clay or lemlist.</dd>
+<dt>You</dt><dd>The assistant may ask permission to use Clay and lemlist: allow it, here and in steps 3 to 5 it only reads and searches. Read the account name it shows. Just signed up with the link and typed <code>done</code> with its name? A means yes, it is yours (on day 2 too, when it matches day 1). Was the account already there (on a shared laptop it can be someone else’s)? Then A means no or not sure and gets you a fresh sign-up; only B plus your company’s name confirms it is yours, so a quick A never uses someone else’s account. Asked to paste a code into the chat? Don’t: codes go only into Clay or lemlist.</dd>
 <dt>You get</dt><dd>Tools confirmed. A tool that won’t connect goes by CSV file, and the assistant tells you which steps change. Without lemlist you still get your leads and your sequence as files, and you create the campaign at home.</dd>
 </dl>
 </details></li>
