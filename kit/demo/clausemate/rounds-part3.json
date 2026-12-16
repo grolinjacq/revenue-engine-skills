@@ -150,6 +150,31 @@
    ],
    "foot": "Tagline: “Less outside-counsel spend on routine contracts for software companies”. Featured: unpin “Our HR chatbot launch” (it contradicts the campaign) and pin your case study page first. You make every edit yourself.",
    "others": "The other 4: 5 passes; 6 (old Featured item), 7 (tagline names no buyer) and 10 (no proof on the profile) get a fix."
-  }
+  },
+  "attach": [
+   {
+    "t": "pdf",
+    "name": "Profile.pdf",
+    "sub": "PDF · 3 pages"
+   },
+   {
+    "t": "img",
+    "name": "profile-top.png",
+    "sub": "PNG · 412 KB",
+    "shot": "top"
+   },
+   {
+    "t": "img",
+    "name": "featured.png",
+    "sub": "PNG · 298 KB",
+    "shot": "featured"
+   },
+   {
+    "t": "img",
+    "name": "company-page.png",
+    "sub": "PNG · 336 KB",
+    "shot": "company"
+   }
+  ]
  }
 }
