@@ -398,7 +398,7 @@ details.more>*:not(summary){margin-top:8px}
 <li><label><input type="checkbox" id="c1"><span>A laptop, charged</span></label></li>
 <li><label><input type="checkbox" id="c2"><span>Optional: notes on your ideal customer from an earlier session (a photo is fine)</span></label></li>
 <li><label><input type="checkbox" id="c3"><span>Access to your work email inbox, on your company domain, if you have one</span></label></li>
-<li><label><input type="checkbox" id="c4"><span>Signed in to your AI assistant on your laptop: Claude, or ChatGPT through Codex. A free plan should be enough.</span></label></li>
+<li><label><input type="checkbox" id="c4"><span>Signed in to your AI assistant on your laptop: Claude (the tested one) or ChatGPT. A free Claude plan should be enough.</span></label></li>
 <li><label><input type="checkbox" id="c8"><span>ZIP downloaded⟦if prework⟧ (step 1); dropped into a new chat with <b>start here</b> after the demo⟦else⟧ and dropped into a new chat with <b>start here</b> (step 1)⟦end⟧</span></label></li>
 <li><label><input type="checkbox" id="c5"><span>When Claude asks: Clay account created with the link below, then connected (step 2)</span></label></li>
 <li><label><input type="checkbox" id="c9"><span>When Claude asks, after Clay: lemlist account created with the ⟦offers.lemlist_via⟧ link, then connected (step 3)</span></label></li>
@@ -419,12 +419,12 @@ details.more>*:not(summary){margin-top:8px}
 <ol>
 <li>Download the skill (don’t unzip it):<br><a class="btn inl" href="https://github.com/grolinjacq/revenue-engine-skills/releases/download/⟦release.tag⟧/gtm-start.zip" target="_blank" rel="noopener">gtm-start.zip</a><br><span class="muted small">Safari unzipped it? Use Chrome, or right-click the folder &gt; Compress.</span></li>
 <li>In claude.ai, click your name (bottom left), then Settings, then Capabilities: turn on <b>Create and edit files</b> (on some accounts: Code execution and file creation) (can’t find it? ⟦p.ask⟧).</li>
-<li>⟦if prework⟧In the session, after the demo: open⟦else⟧Open⟦end⟧ a new chat, drop <b>gtm-start.zip</b> into the message box (or click + and add the file), type <b>start here</b> and send.⟦if prework⟧ Not before.⟦end⟧</li>
+<li>⟦if prework⟧In the session, after the demo: open⟦else⟧Open⟦end⟧ a new chat, drop <b>gtm-start.zip</b> into the message box (or click + and add the file), type <b>start here</b> and send.⟦if prework⟧ Not before.⟦end⟧ Claude says it can’t open the file? Check step 2, then send it again. Claude replies but no coach starts? Send: <b>open gtm-start.zip and follow its SKILL.md</b>.</li>
 </ol>
-<p class="note">No install now. After your first win, Claude offers once to keep it, so a new chat needs no ZIP: it asks what your sidebar shows (Plugins or Customize) and gives you the clicks.</p>
+<p class="note">No install now. After your first win, Claude offers once to keep it, so a new chat needs no ZIP: it asks what your sidebar shows (Plugins or Customize) and gives you the clicks. Skip it and you just drop the ZIP again next time.</p>
 </div>
 <div role="tabpanel" id="p-chatgpt" aria-labelledby="st-chatgpt" class="body" hidden>
-<p>The same ZIP works in ChatGPT. Clay and lemlist connect through their own ChatGPT apps, when the skill asks. This route is newer than the Claude one.</p>
+<p>The same ZIP, in ChatGPT chat. Not tested in a workshop yet: Claude is the tested route. Clay and lemlist connect through their own ChatGPT apps, when the skill asks.</p>
 <ol>
 <li>Download the skill (don’t unzip it):<br><a class="btn inl" href="https://github.com/grolinjacq/revenue-engine-skills/releases/download/⟦release.tag⟧/gtm-start.zip" target="_blank" rel="noopener">gtm-start.zip</a></li>
 <li>⟦if prework⟧In the session, after the demo: open⟦else⟧Open⟦end⟧ a new chat in ChatGPT, attach <b>gtm-start.zip</b> (+ or the paperclip), type <b>start here</b> and send.</li>
@@ -435,10 +435,10 @@ details.more>*:not(summary){margin-top:8px}
 <p>Needs Claude Code or Codex installed. Same ZIP, same words.</p>
 <ol>
 <li>Download <a href="https://github.com/grolinjacq/revenue-engine-skills/releases/download/⟦release.tag⟧/gtm-start.zip" target="_blank" rel="noopener">gtm-start.zip</a> into a new folder, for example <b>gtm</b> on your Desktop, and start Claude Code or Codex in that folder.</li>
-<li>⟦if prework⟧In the session, after the demo, type⟦else⟧Type⟦end⟧ <b>start here</b> (or drag the ZIP into the message). Claude unzips it and leads. Your files stay in that folder.</li>
-<li>Claude Code connects Clay and lemlist through your claude.ai account’s connectors: the skill tells you when. Codex: the skill tells you what works there.</li>
+<li>⟦if prework⟧In the session, after the demo, type⟦else⟧Type⟦end⟧ <b>start here</b> (or drag the ZIP into the message). The assistant unzips it and leads. Your files stay in that folder.</li>
+<li>Claude Code connects Clay and lemlist through your claude.ai account’s connectors: the skill tells you when. Codex is not tested in a workshop yet: if Clay or lemlist isn’t there, the skill gives you files to import, or use the Claude tab.</li>
 </ol>
-<details style="margin-top:12px"><summary><b>Advanced: the full workspace folder</b> (tested Clay plugin and lemlist server, for regular Claude Code or Codex users)</summary>
+<details style="margin-top:12px"><summary><b>Advanced: the full workspace folder</b> (most people skip this: it is a different download from gtm-start.zip)</summary>
 <p>Setup is <b>two parts, in this order</b>. The workspace’s rules, the lemlist server, the safety settings and the Clay plugin only load when a session <b>starts</b> on the folder.</p>
 <div class="twopart">
 <div class="part"><span class="pn">Part 1</span><h3>Get the folder</h3>
@@ -635,7 +635,7 @@ details.more>*:not(summary){margin-top:8px}
 </dl>
 </details></li>
 </ol>
-<p class="note">In Claude Code or Codex you start with <code>set me up</code> instead of <code>start here</code>. The steps are the same⟦if timed⟧; the assistant reads the clock itself⟦end⟧, and your files are saved in the <code>out</code> folder.</p>
+<p class="note">Claude Code and Codex use the same <code>start here</code> (only the advanced workspace folder uses <code>set me up</code>). The steps are the same⟦if timed⟧; the assistant reads the clock itself⟦end⟧, and your files are saved in the <code>out</code> folder.</p>
 </section>
 
 <section class="panel" aria-labelledby="cmds">
@@ -755,7 +755,7 @@ details.more>*:not(summary){margin-top:8px}
 <p class="eyebrow">With the skill: the only thing you paste</p>
 <h2 id="first-one">One prompt</h2>
 <div class="prompt big"><span class="lbl">Type in a new chat, with gtm-start.zip attached</span><button class="pcopy" type="button">Copy</button>start here</div>
-<p>The assistant then leads: one question per message, and you answer A. It works on your own company and leaves the campaign paused. What it asks at each step: <a href="#skill">⟦if has_launch_day⟧⟦ld.Day1⟧ · Build⟦else⟧How the workshop works⟦end⟧</a>. Same words in Claude Code or Codex (the workspace folder: <code>set me up</code>).</p>
+<p>The assistant then leads: one question per message, and you answer A. It works on your own company and leaves the campaign paused. What it asks at each step: <a href="#skill">⟦if has_launch_day⟧⟦ld.Day1⟧ · Build⟦else⟧How the workshop works⟦end⟧</a>. Same words everywhere; only the advanced workspace folder uses <code>set me up</code>.</p>
 <p class="note"><b>Started in the session?</b> Open a new chat, upload the files your assistant gave you (and the ZIP, unless you kept it) and type <code>resume</code> instead.</p>
 ⟦if has_launch_day⟧<p><b>Done for today</b> when your campaign shows Paused (or Draft) in lemlist. Not there yet when you stop? Download your files: the build finishes at the start of ⟦ld.day2⟧. Nothing is sending until you press Launch there yourself.</p>⟦else⟧<p><b>Done for today</b> when you have your scored prospect list and your sequence. <b>Done for good</b> when your campaign shows Paused (or Draft) in lemlist. Nothing is sending until you press Launch there yourself.</p>⟦end⟧
 </section>
@@ -1463,7 +1463,7 @@ Use a different fact in every note. Then check them against a quality list and f
 <section class="panel" aria-labelledby="free-h">
   <h2 id="free-h">Free today</h2>
   <div class="tiles">
-    <div class="tile"><span class="tile-k">Your AI assistant</span><b class="sm">Free plan</b><span>Claude, or ChatGPT through Codex. A free plan should be enough.</span></div>
+    <div class="tile"><span class="tile-k">Your AI assistant</span><b class="sm">Free plan</b><span>Claude (the tested one) or ChatGPT. A free Claude plan should be enough.</span></div>
     <div class="tile"><span class="tile-k">Clay</span><b class="sm">About ⟦offers.clay_credits⟧ credits</b><span>On a new account created with the link in <a href="#s2">1. Set up, step 2</a>. Without the link: 100 credits a month.</span></div>
     <div class="tile"><span class="tile-k">lemlist</span><b class="sm">14-day trial</b><span>No card. Or one free month of Multichannel with the workshop code (card needed).</span></div>
   </div>
@@ -1517,7 +1517,7 @@ Use a different fact in every note. Then check them against a quality list and f
 <details class="fold"><summary>Details: connectors, region and the mailbox risk</summary><div class="foldbody">
   <ul>
     <li><b>Claude Free:</b> Clay is in Claude's connector directory (a free Claude account is enough). lemlist goes in as a custom connector, and Free allows exactly <b>one</b> custom connector, so lemlist takes that slot. If it doesn’t connect, your assistant gives you the files to import into lemlist yourself.</li>
-    <li><b>Use Claude (the free plan should work) or Codex / Claude Code, not plain ChatGPT chat.</b> Plain ChatGPT chat can’t load the skill: use Codex, which comes with ChatGPT Free and Go. If a connector won’t work, your assistant gives you the files to import yourself.</li>
+    <li><b>Use Claude (the free plan should work): it is the tested route.</b> ChatGPT chat and Codex take the same ZIP, but are not tested in a workshop yet: if a tool stalls there, drop the ZIP into Claude instead. If a connector won’t work, your assistant gives you the files to import yourself.</li>
     <li><b>Region:</b> ⟦if home.anthropic_supported⟧⟦home.name_the⟧ is on Anthropic's supported list.⟦else⟧⟦if home.name_the⟧check that ⟦home.name_the⟧ is on Anthropic's supported list before you start.⟦else⟧check that your country is on Anthropic's supported list before you start.⟦end⟧⟦end⟧</li>
     <li><b>Credits cover 20 leads with the link.</b> A new Clay account created through the link in <a href="#s2">1. Set up, step 2</a> gets about ⟦offers.clay_credits⟧ free credits, and Clay says each chat interaction uses 20 to 100. lemlist's startup offer for ⟦offers.lemlist_via⟧ attendees (link and code in <a href="#setup">1. Set up</a>) gives one month of Multichannel free. Sending costs no credits (lemlist blog).</li>
     <li><b>Biggest real-world risk is the mailbox, not the AI plan.</b> Launching needs a work-domain mailbox connected to lemlist. Without one, stop at a validated, paused campaign; deliverability setup is out of scope for today.</li>

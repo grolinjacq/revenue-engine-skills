@@ -68,7 +68,7 @@ engine:                             # the lines of event.md the skills read
   hubspot_demo_portal: none
   hubspot_portal_shared: 'yes'
   hubspot_mcp_client_id: none
-  claude_access: any Claude plan, Free included (upload the gtm-start skill ZIP in claude.ai), or Claude Code (paid plan) or Codex (included in ChatGPT plans) on this repo
+  claude_access: any Claude plan, Free included (drop the gtm-start.zip into a new chat: claude.ai, Claude Code, ChatGPT or Codex), or Claude Code (paid plan) or Codex (included in ChatGPT plans) on this repo
   list_size: search about 20 companies, enrich and score all of them, keep up to 10 that score 5 (then 4s if needed, never lower; fewer is fine) x 2 people (about 20 people); if under 15 leads have an email, search and score 10 more companies, keeping at most 5 strong matches (at most twice)
   in_session_never: connect a mailbox (homework), start or launch a campaign, send anything, buy domains, mailboxes or credits
   lemlist_trial_before: workshop offer, 1 month free on any lemlist Multichannel plan for new teams, through the lemlist startup-team sign-up link and code on your workshop's access card
