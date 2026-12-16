@@ -7,8 +7,10 @@ claude.ai has no workspace folder: one uploaded skill carries everything. This s
     samples/          = the safe-mode data
     skills/<name>.md  = the step skills the flow reads (their SKILL.md bodies)
 
-Upload: claude.ai > Customize > Skills > + > Create skill > Upload a skill (Settings > Capabilities >
-"Create and edit files" must be on). Works on every Claude plan.
+Use: the ZIP drop. Attach the ZIP to a new chat (claude.ai, ChatGPT, Claude Code or Codex) and type
+"start here"; in claude.ai, Settings > Capabilities > "Create and edit files" must be on. Nothing is
+installed first: the skill offers once to keep itself (claude.ai: Plugins > Add > Upload plugin, or
+Customize > Skills > + > Create skill > Upload a skill). Works on every Claude plan.
 
   python3 scripts/build-claudeai.py
 dist/ is not committed: hand the ZIP to attendees from the workshop's access card or chat.
