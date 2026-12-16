@@ -308,7 +308,7 @@ details.more>*:not(summary){margin-top:8px}
 <div>
 <p class="eyebrow">⟦event.eyebrow⟧</p>
 <h1>⟦event.title⟧</h1>
-<p class="lead">⟦if prework⟧Before ⟦t.start⟧: do <a href="#s1">Set up, step 1</a> only (add the skill, a few minutes). Don’t type start here yet: after the demo, type it in a new chat, and Claude walks you through Clay and lemlist.⟦else⟧Do one thing here: <a href="#s1">Set up, step 1</a>. Then follow Claude in your chat: it tells you when to come back for a link or a code. Everything else on this page is reference.⟦end⟧ For this ⟦guide.group_word⟧ only: please don’t share this page or its links publicly.</p>
+<p class="lead">⟦if prework⟧Before ⟦t.start⟧: do <a href="#s1">Set up, step 1</a> only (download the ZIP, one setting, two minutes). Don’t drop it in a chat yet: after the demo, drop it into a new chat, type start here, and Claude walks you through Clay and lemlist.⟦else⟧Do one thing here: <a href="#s1">Set up, step 1</a>. Then follow Claude in your chat: it tells you when to come back for a link or a code. Everything else on this page is reference.⟦end⟧ For this ⟦guide.group_word⟧ only: please don’t share this page or its links publicly.</p>
 </div>
 ⟦if strip⟧<section class="strip" aria-label="Session details">
 ⟦if show.when⟧<div><p class="k">When</p><p class="v">⟦when.guide⟧</p></div>
@@ -343,7 +343,7 @@ details.more>*:not(summary){margin-top:8px}
 <section class="panel" aria-labelledby="follow-h">
 <h2 id="follow-h">Follow Claude, not this page</h2>
 <ol>
-<li><b>Now:</b> <a href="#s1">Set up, step 1</a>. Add the skill (the ZIP)⟦if prework⟧. Type <b>start here</b> in a new chat only in the session, after the demo.⟦else⟧ and type <b>start here</b> in a new chat.⟦end⟧</li>
+<li><b>Now:</b> <a href="#s1">Set up, step 1</a>. Download the ZIP⟦if prework⟧. Drop it into a new chat and type <b>start here</b> only in the session, after the demo.⟦else⟧, drop it into a new chat and type <b>start here</b>.⟦end⟧</li>
 <li><b>Then:</b> answer Claude, one question at a time. When it needs your Clay or lemlist account, it sends you to Set up, step 2 or 3, for the link or the code. Come back only then.</li>
 </ol>
 <p class="note">Don’t work ahead on this page: doing steps in parallel is how setups break. The other tabs are for looking things up: what happens in each session, then what to do after it. Claude didn’t send you to Clay after the questions about your company? Open <a href="#s2">Set up, step 2</a> yourself, or ask ⟦host.first⟧.</p>
@@ -390,7 +390,7 @@ details.more>*:not(summary){margin-top:8px}
 
 <!-- ================= TAB 1: SET UP ================= -->
 <section class="tab" id="tab-setup" data-tab="setup" role="tabpanel" aria-labelledby="t-setup" hidden>
-<div class="purpose"><p class="eyebrow">What this is for</p><p>⟦if prework⟧Before the session: step 1 only, add the skill (a few minutes). In the session, after the demo, type <b>start here</b>: the skill walks you through⟦else⟧Get set up in about ⟦guide.setup_minutes⟧ minutes. First the skill (the ZIP), then type <b>start here</b>: the skill walks you through⟦end⟧ creating, signing in to and connecting Clay and lemlist with the workshop codes. Steps 2 and 3 below hold the links and codes it sends you to.</p></div>
+<div class="purpose"><p class="eyebrow">What this is for</p><p>⟦if prework⟧Before the session: step 1 only, download the ZIP and turn on one setting (two minutes). In the session, after the demo, drop the ZIP into a new chat and type <b>start here</b>: the skill walks you through⟦else⟧Get set up in about ⟦guide.setup_minutes⟧ minutes. Drop the ZIP into a new chat and type <b>start here</b>: the skill walks you through⟦end⟧ creating, signing in to and connecting Clay and lemlist with the workshop codes. Steps 2 and 3 below hold the links and codes it sends you to.</p></div>
 
 <section class="panel" aria-labelledby="bring">
 <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap"><h2 id="bring">Your checklist</h2><span class="count" id="count">0 of 9 done</span></div>
@@ -398,8 +398,8 @@ details.more>*:not(summary){margin-top:8px}
 <li><label><input type="checkbox" id="c1"><span>A laptop, charged</span></label></li>
 <li><label><input type="checkbox" id="c2"><span>Optional: notes on your ideal customer from an earlier session (a photo is fine)</span></label></li>
 <li><label><input type="checkbox" id="c3"><span>Access to your work email inbox, on your company domain, if you have one</span></label></li>
-<li><label><input type="checkbox" id="c4"><span>Signed in to your AI assistant on your laptop: Claude, or ChatGPT through Codex. A free plan should be enough.</span></label></li>
-<li><label><input type="checkbox" id="c8"><span>Skill added⟦if prework⟧ (step 1); <b>start here</b> typed after the demo⟦else⟧ and <b>start here</b> typed (step 1)⟦end⟧</span></label></li>
+<li><label><input type="checkbox" id="c4"><span>Signed in to your AI assistant on your laptop: Claude (the tested one) or ChatGPT. A free Claude plan should be enough.</span></label></li>
+<li><label><input type="checkbox" id="c8"><span>ZIP downloaded⟦if prework⟧ (step 1); dropped into a new chat with <b>start here</b> after the demo⟦else⟧ and dropped into a new chat with <b>start here</b> (step 1)⟦end⟧</span></label></li>
 <li><label><input type="checkbox" id="c5"><span>When Claude asks: Clay account created with the link below, then connected (step 2)</span></label></li>
 <li><label><input type="checkbox" id="c9"><span>When Claude asks, after Clay: lemlist account created with the ⟦offers.lemlist_via⟧ link, then connected (step 3)</span></label></li>
 <li><label><input type="checkbox" id="c7"><span>Optional, can wait until home: Chrome with the <a href="https://chromewebstore.google.com/search/lemlist" target="_blank" rel="noopener">lemlist extension</a>, signed in to lemlist and your LinkedIn (needed for the LinkedIn steps to run)</span></label></li>
@@ -409,30 +409,37 @@ details.more>*:not(summary){margin-top:8px}
 <section class="panel setstep" aria-labelledby="s1">
 <span class="n" aria-hidden="true">1</span>
 <div class="body">
-<h2 id="s1">Add the skill (the ZIP)⟦if prework⟧; type start here in the session⟦else⟧, then type start here⟦end⟧</h2>
+<h2 id="s1">Drop the ZIP into a new chat⟦if prework⟧ in the session⟦end⟧ and type start here</h2>
 <div class="subtabs" role="tablist" aria-label="Assistant">
 <button type="button" role="tab" id="st-claude" aria-controls="p-claude" aria-selected="true">Claude</button>
-<button type="button" role="tab" id="st-chatgpt" aria-controls="p-chatgpt" aria-selected="false">ChatGPT (via Codex)</button>
+<button type="button" role="tab" id="st-chatgpt" aria-controls="p-chatgpt" aria-selected="false">ChatGPT</button>
 <button type="button" role="tab" id="st-code" aria-controls="p-code" aria-selected="false">Claude Code or Codex</button>
 </div>
 <div role="tabpanel" id="p-claude" aria-labelledby="st-claude" class="body">
 <ol>
 <li>Download the skill (don’t unzip it):<br><a class="btn inl" href="https://github.com/grolinjacq/revenue-engine-skills/releases/download/⟦release.tag⟧/gtm-start.zip" target="_blank" rel="noopener">gtm-start.zip</a><br><span class="muted small">Safari unzipped it? Use Chrome, or right-click the folder &gt; Compress.</span></li>
 <li>In claude.ai, click your name (bottom left), then Settings, then Capabilities: turn on <b>Create and edit files</b> (on some accounts: Code execution and file creation) (can’t find it? ⟦p.ask⟧).</li>
-<li>Customize (called Plugins in newer versions), then Skills, then +, Create skill, Upload a skill. Pick the ZIP and check its switch is on. Later, if <b>start here</b> does nothing, type / and pick gtm-start.</li>
-<li>⟦if prework⟧In the session, after the demo: open a new chat and type <b>start here</b>. Not before.⟦else⟧Open a new chat and type <b>start here</b>.⟦end⟧</li>
+<li>⟦if prework⟧In the session, after the demo: open⟦else⟧Open⟦end⟧ a new chat, drop <b>gtm-start.zip</b> into the message box (or click + and add the file), type <b>start here</b> and send.⟦if prework⟧ Not before.⟦end⟧ Claude says it can’t open the file? Check step 2, then send it again. Claude replies but no coach starts? Send: <b>open gtm-start.zip and follow its SKILL.md</b>.</li>
 </ol>
+<p class="note">No install now. After your first win, Claude offers once to keep it, so a new chat needs no ZIP: it asks what your sidebar shows (Plugins or Customize) and gives you the clicks. Skip it and you just drop the ZIP again next time.</p>
 </div>
 <div role="tabpanel" id="p-chatgpt" aria-labelledby="st-chatgpt" class="body" hidden>
-<p>With ChatGPT, the skill runs through <b>Codex</b>, which comes with ChatGPT plans, the free one included. Plain ChatGPT chat cannot load a skill ZIP (Clay there needs the <code>clay</code> command-line tool).</p>
+<p>The same ZIP, in ChatGPT chat. Not tested in a workshop yet: Claude is the tested route. Clay and lemlist connect through their own ChatGPT apps, when the skill asks.</p>
 <ol>
-<li><a href="https://developers.openai.com/codex" target="_blank" rel="noopener">Install Codex</a>. Download the skills folder (<a href="https://github.com/grolinjacq/revenue-engine-skills" target="_blank" rel="noopener">GitHub, Code, Download ZIP</a>), unzip it and open it in Codex. Trust the folder when asked.</li>
-<li>⟦if prework⟧In the session, type⟦else⟧Type⟦end⟧ <code>set me up</code>. The skill walks you through Clay, then lemlist, and tells you when to run <code>codex mcp login lm</code>.</li>
+<li>Download the skill (don’t unzip it):<br><a class="btn inl" href="https://github.com/grolinjacq/revenue-engine-skills/releases/download/⟦release.tag⟧/gtm-start.zip" target="_blank" rel="noopener">gtm-start.zip</a></li>
+<li>⟦if prework⟧In the session, after the demo: open⟦else⟧Open⟦end⟧ a new chat in ChatGPT, attach <b>gtm-start.zip</b> (+ or the paperclip), type <b>start here</b> and send.</li>
 </ol>
-<p class="note">Codex not working? ⟦p.Ask⟧, or use the Claude tab.</p>
+<p class="note">A tool won’t connect? Use the Claude tab with the same ZIP and your files, or ⟦p.ask⟧.</p>
 </div>
 <div role="tabpanel" id="p-code" aria-labelledby="st-code" class="body" hidden>
-<p>Needs Claude Code or Codex installed. Setup is <b>two parts, in this order</b>. The workspace’s rules, the lemlist server, the safety settings and the Clay plugin only load when a session <b>starts</b> on the folder.</p>
+<p>Needs Claude Code or Codex installed. Same ZIP, same words.</p>
+<ol>
+<li>Download <a href="https://github.com/grolinjacq/revenue-engine-skills/releases/download/⟦release.tag⟧/gtm-start.zip" target="_blank" rel="noopener">gtm-start.zip</a> into a new folder, for example <b>gtm</b> on your Desktop, and start Claude Code or Codex in that folder.</li>
+<li>⟦if prework⟧In the session, after the demo, type⟦else⟧Type⟦end⟧ <b>start here</b> (in Claude Code you can also drag the ZIP into the message). The assistant unzips it and leads. Your files stay in that folder.</li>
+<li>Claude Code connects Clay and lemlist through your claude.ai account’s connectors: the skill tells you when. Codex is not tested in a workshop yet: if Clay or lemlist isn’t there, the skill gives you files to import, or use the Claude tab.</li>
+</ol>
+<details style="margin-top:12px"><summary><b>Advanced: the full workspace folder</b> (most people skip this: it is a different download from gtm-start.zip)</summary>
+<p>Setup is <b>two parts, in this order</b>. The workspace’s rules, the lemlist server, the safety settings and the Clay plugin only load when a session <b>starts</b> on the folder.</p>
 <div class="twopart">
 <div class="part"><span class="pn">Part 1</span><h3>Get the folder</h3>
 <ol><li>Download the skills folder: <a href="https://github.com/grolinjacq/revenue-engine-skills" target="_blank" rel="noopener">GitHub, Code, Download ZIP</a>.</li><li>Unzip it somewhere you’ll find it, for example your Desktop.</li></ol></div>
@@ -441,6 +448,7 @@ details.more>*:not(summary){margin-top:8px}
 </div>
 <p class="note">Opened the app before unzipping, or on another folder? Claude will tell you the session is on the wrong folder. Do Part 2 again: a <code>cd</code> inside the chat isn’t enough.</p>
 <p><b>Codex:</b> start Codex in the folder (<code>cd</code> into it, then <code>codex</code>), trust the folder when asked, then type <code>set me up</code>. The skill tells you when to run <code>codex mcp login lm</code>.</p>
+</details>
 </div>
 <p><b>Then, whichever route:</b> ⟦if prework⟧in the session, ⟦end⟧the skill asks about your company first, then sends you to steps 2 and 3 one at a time, to create your Clay and lemlist accounts with the workshop links, sign in and connect them. Keep this page open next to the chat. What Claude asks and what to answer: <a href="#skill">⟦if has_launch_day⟧⟦ld.Day1⟧ · Build⟦else⟧How the workshop works⟦end⟧</a>.</p>
 </div>
@@ -627,7 +635,7 @@ details.more>*:not(summary){margin-top:8px}
 </dl>
 </details></li>
 </ol>
-<p class="note">In Claude Code or Codex you start with <code>set me up</code> instead of <code>start here</code>. The steps are the same⟦if timed⟧; the assistant reads the clock itself⟦end⟧, and your files are saved in the <code>out</code> folder.</p>
+<p class="note">Claude Code and Codex use the same <code>start here</code> (only the advanced workspace folder uses <code>set me up</code>). The steps are the same⟦if timed⟧; the assistant reads the clock itself⟦end⟧, and your files are saved in the <code>out</code> folder.</p>
 </section>
 
 <section class="panel" aria-labelledby="cmds">
@@ -675,7 +683,7 @@ details.more>*:not(summary){margin-top:8px}
 </section>⟦if has_launch_day⟧
 <!-- ================= DAY 2: LAUNCH (two-day format only) ================= -->
 <section class="tab" id="tab-launch" data-tab="launch" role="tabpanel" aria-labelledby="t-launch" hidden>
-<div class="purpose"><p class="eyebrow">What this is for</p><p>⟦ld.Yesterday⟧ you built it. Now it goes live, by your own click. Same chat, or a new chat with ⟦ld.yesterdays⟧ files uploaded: type <code>resume</code> (in Claude Code or Codex: open the same folder and type <code>resume</code>). No files? Open ⟦ld.yesterdays⟧ chat and download them first. Not paused yet? <code>resume</code> finishes your build first, then the launch steps. Missed ⟦ld.day1⟧? Set up first (tab 1), then type <code>start here</code>: you build up to the paused campaign today and launch now if time is left, otherwise at home by the date the assistant gives you.</p></div>
+<div class="purpose"><p class="eyebrow">What this is for</p><p>⟦ld.Yesterday⟧ you built it. Now it goes live, by your own click. Same chat, or a new chat with ⟦ld.yesterdays⟧ files uploaded and the ZIP dropped again (not needed if you kept it): type <code>resume</code> (in Claude Code or Codex: open the same folder and type <code>resume</code>). No files? Open ⟦ld.yesterdays⟧ chat and download them first. Not paused yet? <code>resume</code> finishes your build first, then the launch steps. Missed ⟦ld.day1⟧? Set up first (tab 1), then type <code>start here</code>: you build up to the paused campaign today and launch now if time is left, otherwise at home by the date the assistant gives you.</p></div>
 
 <section class="panel" aria-labelledby="d2-h">
 <h2 id="d2-h">⟦ld.Day2⟧ · Launch: six steps</h2>
@@ -732,7 +740,7 @@ details.more>*:not(summary){margin-top:8px}
 <h3 class="phase">Part 3 · Your LinkedIn profile, about 15 minutes</h3>
 <p>Every LinkedIn invite shows your photo, your name and about the first 60 characters of your headline, and curious prospects click through to your profile. Type <code>profile check</code>. On your own LinkedIn profile, click More, then Save to PDF, and upload the PDF with 3 screenshots: the top of your profile, your Featured section and your company page. Or paste your headline and About as text. The assistant runs 10 checks in the order a prospect sees them. Six are musts: a photo of you alone, your buyer in the first 60 characters, no "Open to work", your message 1's promise in the headline or About, nothing that contradicts the campaign, and the same profile that sends in lemlist. Then it gives you text to paste. You make every edit in LinkedIn yourself. Turn off "Share profile updates with your network" first. The assistant never opens LinkedIn, and checks the framing of your photo, never your looks. If you have no time left today, it goes on your 7-day card. Two or more of you on LinkedIn? A 5-minute team pass checks that every headline names the company the same way and carries the same promise for your buyer, and that nothing conflicts. Paste each person's headline; each person edits their own.</p>
 <h3 class="phase">The 7 days after launch</h3>
-<p>Every day, 10 minutes: open a new chat, upload your newest <code>team-profile.md</code>, <code>dnc.csv</code> and <code>daily-log.md</code>, and type <code>daily check</code> (in Claude Code or Codex: open the same folder; your do-not-contact file is <code>out/suppress.csv</code>). Opt-outs come first, then the replies to answer. The assistant drafts; you send every answer. Someone says stop? They go on your do-not-contact list at once; type <code>go, unsubscribe &lt;name&gt;</code> to stop them in lemlist too, because until then the remaining steps may still send. 7 days after launch, type <code>day 7 review</code>: it reads back your rule and proposes one change for your next campaign. Nobody sends you a reminder, so put those 10 minutes in your calendar now.</p>
+<p>Every day, 10 minutes: open a new chat, upload your newest <code>team-profile.md</code>, <code>dnc.csv</code> and <code>daily-log.md</code> (and the ZIP, unless you kept it), and type <code>daily check</code> (in Claude Code or Codex: open the same folder; your do-not-contact file is <code>out/suppress.csv</code>). Opt-outs come first, then the replies to answer. The assistant drafts; you send every answer. Someone says stop? They go on your do-not-contact list at once; type <code>go, unsubscribe &lt;name&gt;</code> to stop them in lemlist too, because until then the remaining steps may still send. 7 days after launch, type <code>day 7 review</code>: it reads back your rule and proposes one change for your next campaign. Nobody sends you a reminder, so put those 10 minutes in your calendar now.</p>
 <p class="note">Not ready today? The assistant gives you a launch-by date and what’s left; come back any time with your files and type <code>resume</code>. Asked to approve a launch, a start, a resume, a send, a mailbox connection or a purchase? Click Deny: launching is always your own click in lemlist.</p>
 </section>
 
@@ -746,9 +754,9 @@ details.more>*:not(summary){margin-top:8px}
 <section class="panel one" aria-labelledby="first-one">
 <p class="eyebrow">With the skill: the only thing you paste</p>
 <h2 id="first-one">One prompt</h2>
-<div class="prompt big"><span class="lbl">Paste in a new chat with your assistant</span><button class="pcopy" type="button">Copy</button>start here</div>
-<p>The assistant then leads: one question per message, and you answer A. It works on your own company and leaves the campaign paused. What it asks at each step: <a href="#skill">⟦if has_launch_day⟧⟦ld.Day1⟧ · Build⟦else⟧How the workshop works⟦end⟧</a>. In Claude Code or Codex, type <code>set me up</code> instead.</p>
-<p class="note"><b>Started in the session?</b> Open a new chat, upload the files your assistant gave you and type <code>resume</code> instead.</p>
+<div class="prompt big"><span class="lbl">Type in a new chat, with gtm-start.zip attached</span><button class="pcopy" type="button">Copy</button>start here</div>
+<p>The assistant then leads: one question per message, and you answer A. It works on your own company and leaves the campaign paused. What it asks at each step: <a href="#skill">⟦if has_launch_day⟧⟦ld.Day1⟧ · Build⟦else⟧How the workshop works⟦end⟧</a>. Same words everywhere; only the advanced workspace folder uses <code>set me up</code>.</p>
+<p class="note"><b>Started in the session?</b> Open a new chat, upload the files your assistant gave you (and the ZIP, unless you kept it) and type <code>resume</code> instead.</p>
 ⟦if has_launch_day⟧<p><b>Done for today</b> when your campaign shows Paused (or Draft) in lemlist. Not there yet when you stop? Download your files: the build finishes at the start of ⟦ld.day2⟧. Nothing is sending until you press Launch there yourself.</p>⟦else⟧<p><b>Done for today</b> when you have your scored prospect list and your sequence. <b>Done for good</b> when your campaign shows Paused (or Draft) in lemlist. Nothing is sending until you press Launch there yourself.</p>⟦end⟧
 </section>
 <section class="panel" aria-labelledby="first-steps">
@@ -997,7 +1005,7 @@ Don't change anything in the CRM. Tell me how many rows you removed, for each re
     <span>Pick the market</span><i>→</i><span>Pick the segment</span><i>→</i><span>Clay list</span><i>→</i><span>CRM check</span><i>→</i><span>Local-language sequence</span><i>→</i><span>lemlist, paused</span><i>→</i><span>Entry plan</span>
   </div>
 
-  <div class="one"><div class="prompt big"><span class="lbl">The one prompt: paste it in your chat</span><button class="pcopy" type="button">Copy</button>Use gtm-start. Switch to the international expansion playbook.</div><p class="muted small" style="margin:0">Paste it in the chat where you ran your first campaign. In a new chat, upload your files first; the assistant then asks about your company and checks your tools. Answer A at each step. Type <code>go</code> only when the assistant shows how many Clay credits a search will use.</p></div>
+  <div class="one"><div class="prompt big"><span class="lbl">The one prompt: paste it in your chat</span><button class="pcopy" type="button">Copy</button>Use gtm-start. Switch to the international expansion playbook.</div><p class="muted small" style="margin:0">Paste it in the chat where you ran your first campaign. In a new chat, drop the ZIP (unless you kept it) and your files first; the assistant then asks about your company and checks your tools. Answer A at each step. Type <code>go</code> only when the assistant shows how many Clay credits a search will use.</p></div>
   <details class="fold"><summary>Manual route, without the skill: the 8 steps as separate prompts</summary><div class="foldbody">
   <details><summary>Guardrails for this playbook (from test runs)</summary><ul><li>If step 1 finds sanctions, a rule that data must stay in the country, or a consent rule for cold email, the assistant recommends stopping. Pick another country, or confirm in your own words that you checked with a lawyer, before step 3. The assistant is not a lawyer.</li><li>If Clay finds fewer than 12 companies, the assistant says how many and offers options (wider industry or size, a neighbouring country, 3 people per company). It never pads the list.</li><li>Mixed languages (⟦guide.mixed_lang_example⟧): the assistant searches both, says which language it writes in and why, and lists rows where it is unsure.</li></ul></details>
 
@@ -1108,7 +1116,7 @@ Under each email, give an English translation so I can check it. Then list anyth
     <span>Scoring rubric</span><i>→</i><span>Account list</span><i>→</i><span>Why-now research</span><i>→</i><span>Right person</span><i>→</i><span>Score and tiers</span><i>→</i><span>Ranked table and openers</span>
   </div>
 
-  <div class="one"><div class="prompt big"><span class="lbl">The one prompt: paste it in your chat</span><button class="pcopy" type="button">Copy</button>Use gtm-start. Switch to the account research playbook.</div><p class="muted small" style="margin:0">Paste it in the chat where you ran your first campaign. In a new chat, upload your files first; the assistant then asks about your company and checks your tools. Answer A at each step. Type <code>go</code> only when the assistant shows how many Clay credits a search will use.</p></div>
+  <div class="one"><div class="prompt big"><span class="lbl">The one prompt: paste it in your chat</span><button class="pcopy" type="button">Copy</button>Use gtm-start. Switch to the account research playbook.</div><p class="muted small" style="margin:0">Paste it in the chat where you ran your first campaign. In a new chat, drop the ZIP (unless you kept it) and your files first; the assistant then asks about your company and checks your tools. Answer A at each step. Type <code>go</code> only when the assistant shows how many Clay credits a search will use.</p></div>
   <details class="fold"><summary>Manual route, without the skill: the 7 steps as separate prompts</summary><div class="foldbody">
   <details><summary>Guardrails for this playbook (from test runs)</summary><ul><li>Pasted more than 20 accounts? The assistant first screens them on your file only, with no credits, proposes the best 20 and parks the rest until you say OK.</li><li>Companies outside your hard limits (for example under 20 trucks) are removed at step 2, before any research or credit spend.</li><li>Old news is not a signal: anything older than 6 months shows as "no signal found (older: what, date)" and is never tier A. No web search and no Clay? You paste company, event, link and date by hand.</li></ul></details>
 
@@ -1217,7 +1225,7 @@ If I later want a campaign for tier A, create it in lemlist as paused, show it t
     <span>Pick 2 or 3 signals</span><i>→</i><span>Find events</span><i>→</i><span>Event to lead</span><i>→</i><span>Clean list</span><i>→</i><span>One sequence per signal</span><i>→</i><span>lemlist, paused</span><i>→</i><span>Weekly routine</span>
   </div>
 
-  <div class="one"><div class="prompt big"><span class="lbl">The one prompt: paste it in your chat</span><button class="pcopy" type="button">Copy</button>Use gtm-start. Switch to the signal-based outreach playbook.</div><p class="muted small" style="margin:0">Paste it in the chat where you ran your first campaign. In a new chat, upload your files first; the assistant then asks about your company and checks your tools. Answer A at each step. Type <code>go</code> only when the assistant shows how many Clay credits a search will use.</p></div>
+  <div class="one"><div class="prompt big"><span class="lbl">The one prompt: paste it in your chat</span><button class="pcopy" type="button">Copy</button>Use gtm-start. Switch to the signal-based outreach playbook.</div><p class="muted small" style="margin:0">Paste it in the chat where you ran your first campaign. In a new chat, drop the ZIP (unless you kept it) and your files first; the assistant then asks about your company and checks your tools. Answer A at each step. Type <code>go</code> only when the assistant shows how many Clay credits a search will use.</p></div>
   <details class="fold"><summary>Manual route, without the skill: the 7 steps as separate prompts</summary><div class="foldbody">
   <details><summary>Guardrails for this playbook (from test runs)</summary><ul><li>Watches and saved signals in Clay may need a paid plan. On the free plan, skip the watch and repeat the step 2 search each week for the last 7 days.</li><li>One company with two signals gets one row and one campaign (order: new leader, funding, expansion, hiring). The second event goes in personalization.</li><li>Weekly routine: once you launch a campaign, it is running. New leads go into a new paused campaign named "Signal - [TYPE] - week [N]", never into the running one. Remove anyone already in any lemlist campaign or contacted in the last 90 days. Judge a signal only after 30 or more leads were contacted.</li></ul></details>
 
@@ -1329,7 +1337,7 @@ Show the new leads, then wait for "go" before putting them into a NEW paused cam
     <span>Define the ask</span><i>→</i><span>Clay list</span><i>→</i><span>Qualify with sources</span><i>→</i><span>Warm paths</span><i>→</i><span>Personal notes</span><i>→</i><span>Send path</span><i>→</i><span>CRM pipeline</span>
   </div>
 
-  <div class="one"><div class="prompt big"><span class="lbl">The one prompt: paste it in your chat</span><button class="pcopy" type="button">Copy</button>Use gtm-start. Switch to the investors and partners playbook.</div><p class="muted small" style="margin:0">Paste it in the chat where you ran your first campaign. In a new chat, upload your files first; the assistant then asks about your company and checks your tools. Answer A at each step. Type <code>go</code> only when the assistant shows how many Clay credits a search will use.</p></div>
+  <div class="one"><div class="prompt big"><span class="lbl">The one prompt: paste it in your chat</span><button class="pcopy" type="button">Copy</button>Use gtm-start. Switch to the investors and partners playbook.</div><p class="muted small" style="margin:0">Paste it in the chat where you ran your first campaign. In a new chat, drop the ZIP (unless you kept it) and your files first; the assistant then asks about your company and checks your tools. Answer A at each step. Type <code>go</code> only when the assistant shows how many Clay credits a search will use.</p></div>
   <details class="fold"><summary>Manual route, without the skill: the 7 steps as separate prompts</summary><div class="foldbody">
   <details><summary>Guardrails for this playbook (from test runs)</summary><ul><li>Anyone already in conversation, or with an intro being arranged (through the accelerator, a mentor or a contact), gets no cold note and no lemlist row. Track them as "Warm intro asked".</li><li>A fund that backed a direct competitor is on hold until you type "keep". Notes never name a competitor.</li><li>One run is 15 to 30 targets. Asked for 200, the assistant says no, explains why, and offers the best 20. Investors and partners go in separate campaigns and separate pipeline files. A fact goes in a note only if it has a source.</li></ul></details>
 
@@ -1455,7 +1463,7 @@ Use a different fact in every note. Then check them against a quality list and f
 <section class="panel" aria-labelledby="free-h">
   <h2 id="free-h">Free today</h2>
   <div class="tiles">
-    <div class="tile"><span class="tile-k">Your AI assistant</span><b class="sm">Free plan</b><span>Claude, or ChatGPT through Codex. A free plan should be enough.</span></div>
+    <div class="tile"><span class="tile-k">Your AI assistant</span><b class="sm">Free plan</b><span>Claude (the tested one) or ChatGPT. A free Claude plan should be enough.</span></div>
     <div class="tile"><span class="tile-k">Clay</span><b class="sm">About ⟦offers.clay_credits⟧ credits</b><span>On a new account created with the link in <a href="#s2">1. Set up, step 2</a>. Without the link: 100 credits a month.</span></div>
     <div class="tile"><span class="tile-k">lemlist</span><b class="sm">14-day trial</b><span>No card. Or one free month of Multichannel with the workshop code (card needed).</span></div>
   </div>
@@ -1509,7 +1517,7 @@ Use a different fact in every note. Then check them against a quality list and f
 <details class="fold"><summary>Details: connectors, region and the mailbox risk</summary><div class="foldbody">
   <ul>
     <li><b>Claude Free:</b> Clay is in Claude's connector directory (a free Claude account is enough). lemlist goes in as a custom connector, and Free allows exactly <b>one</b> custom connector, so lemlist takes that slot. If it doesn’t connect, your assistant gives you the files to import into lemlist yourself.</li>
-    <li><b>Use Claude (the free plan should work) or Codex / Claude Code, not plain ChatGPT chat.</b> Plain ChatGPT chat can’t load the skill: use Codex, which comes with ChatGPT Free and Go. If a connector won’t work, your assistant gives you the files to import yourself.</li>
+    <li><b>Use Claude (the free plan should work): it is the tested route.</b> ChatGPT chat and Codex take the same ZIP, but are not tested in a workshop yet: if a tool stalls there, drop the ZIP into Claude instead. If a connector won’t work, your assistant gives you the files to import yourself.</li>
     <li><b>Region:</b> ⟦if home.anthropic_supported⟧⟦home.name_the⟧ is on Anthropic's supported list.⟦else⟧⟦if home.name_the⟧check that ⟦home.name_the⟧ is on Anthropic's supported list before you start.⟦else⟧check that your country is on Anthropic's supported list before you start.⟦end⟧⟦end⟧</li>
     <li><b>Credits cover 20 leads with the link.</b> A new Clay account created through the link in <a href="#s2">1. Set up, step 2</a> gets about ⟦offers.clay_credits⟧ free credits, and Clay says each chat interaction uses 20 to 100. lemlist's startup offer for ⟦offers.lemlist_via⟧ attendees (link and code in <a href="#setup">1. Set up</a>) gives one month of Multichannel free. Sending costs no credits (lemlist blog).</li>
     <li><b>Biggest real-world risk is the mailbox, not the AI plan.</b> Launching needs a work-domain mailbox connected to lemlist. Without one, stop at a validated, paused campaign; deliverability setup is out of scope for today.</li>

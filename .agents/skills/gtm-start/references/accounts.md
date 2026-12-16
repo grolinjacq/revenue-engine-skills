@@ -1,6 +1,6 @@
 # Accounts: sign up, sign in, connect, redeem (Connect step)
 
-Read this at the Connect step whenever Clay or lemlist isn't connected yet, and again whenever the lemlist code goes in (Launch step 5 in a two-session event, or the homework at Wrap up). It ranks with `SKILL.md` (above `chat-rules.md`). The founder added the skill before creating any account, so this is where they create their Clay and lemlist accounts, sign in and connect them, guided by you, one tool at a time, Clay first, then lemlist.
+Read this at the Connect step whenever Clay or lemlist isn't connected yet, and again whenever the lemlist code goes in (Launch step 5 in a two-session event, or the homework at Wrap up). It ranks with `SKILL.md` (above `chat-rules.md`). The founder dropped the ZIP (or opened the workspace) before creating any account, so this is where they create their Clay and lemlist accounts, sign in and connect them, guided by you, one tool at a time, Clay first, then lemlist.
 
 The links and codes are never in this skill or in `event.md`. They are on the workshop guide page the host shared (the Starter Kit, also called the access card), in its Set up tab: step 2 is Clay (button "Create my Clay account", and its code), step 3 is lemlist (button "lemlist offer", the connector address, and the code). Steps 2 and 3 are folded on the page: tell the founder to tap the step's heading to open it. Send them there by the button's name. Never ask for a code or link in the chat. If one is pasted anyway, don't use, repeat or store it: say in one line that it goes only into Clay or lemlist, typed by them, and point to the Copy code button. No guide page? Ask the host named in `help`.
 
@@ -10,7 +10,7 @@ The links and codes are never in this skill or in `event.md`. They are on the wo
 - One action per message, each ending with the closing line from "How you talk" (what to type, and where it leads). "Account first, then connect" is fixed for Clay: connecting before signing up through the workshop link can create an account without the workshop's free credits.
 - After each action, check it yourself where you can (the tool's read call). A step you can't check (a sign-up page): trust `done` and check at the next read call.
 - The founder says it isn't working (a sign-up, a sign-in, a connector that won't add): ask the Connect step's question, worded as there: "A: try again (a sign-up still in progress; or ask the host); B: go on, and run the steps that need it by file (CSV route)". Record the tool as `pending`.
-- Just connected, but the tool's tools don't show in this chat: ask them to turn it on for this chat (the tools or + menu under the message box, where Claude shows connectors), then check again; still missing: give `team-profile.md`, ask them to open a new chat, upload it and type `resume`.
+- Just connected, but the tool's tools don't show in this chat: ask them to turn it on for this chat (the tools or + menu under the message box, where Claude shows connectors), then check again; still missing: give `team-profile.md`, ask them to open a new chat, upload it with the ZIP (unless they kept it) and type `resume`.
 - Never sign up, sign in, pay or click for them. Every click and every browser sign-in is the founder's (in a workspace, you may start `clay login` or `/mcp`; they complete the sign-in in their browser).
 
 ## Clay
